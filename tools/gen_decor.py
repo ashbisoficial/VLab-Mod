@@ -169,9 +169,9 @@ def model(name, elements, textures_used, particle):
        {"textures": texs, "elements": elements})
     wj(os.path.join(A, "models", "item", name + ".json"),
        {"parent": f"{MOD}:block/decor/{name}", "display": {
-           "gui": {"rotation": [30, 225, 0], "scale": 0.62},
-           "ground": {"scale": 0.5}, "fixed": {"scale": 0.7},
-           "thirdperson_righthand": {"scale": 0.4}, "firstperson_righthand": {"scale": 0.4}}})
+           "gui": {"rotation": [30, 225, 0], "scale": [0.62, 0.62, 0.62]},
+           "ground": {"scale": [0.5, 0.5, 0.5]}, "fixed": {"scale": [0.7, 0.7, 0.7]},
+           "thirdperson_righthand": {"scale": [0.4, 0.4, 0.4]}, "firstperson_righthand": {"scale": [0.4, 0.4, 0.4]}}})
 
 
 def used(els):

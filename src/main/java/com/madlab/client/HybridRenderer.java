@@ -133,6 +133,9 @@ public class HybridRenderer extends EntityRenderer<HybridEntity> {
                 axis = 2;
                 float amp = flying ? 0.7F : 0.12F;
                 ang = (float) Math.sin(age * 1.1F) * amp * (second ? 1.0F : -1.0F);
+            } else if (g == 8) { // varillas del Blaze: giran alrededor del cuerpo
+                axis = 1;
+                ang = age * 0.14F;
             } else if (g == 4) {
                 axis = 1;
                 ang = (float) Math.sin(age * 0.25F) * (0.2F + 0.4F * limbAmt);
