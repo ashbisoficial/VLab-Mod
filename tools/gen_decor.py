@@ -201,7 +201,7 @@ def t_grate(img, rnd):
     fill(img, rnd, (84, 90, 100), 4)
     d = ImageDraw.Draw(img)
     for x in range(2, 15, 4):
-        for y in range(2, 15, 4): d.rectangle((x, y, x + 1, y + 1), fill=(14, 16, 20, 255))
+        for y in range(2, 15, 4): d.rectangle((x, y, x + 1, y + 1), fill=(0, 0, 0, 0))
 
 
 def t_crate(img, rnd):
@@ -418,8 +418,9 @@ wj(os.path.join(D, "minecraft", "tags", "blocks", "mineable", "pickaxe_decor.jso
 # ------------------------------------------------------------ bloques cubo completos
 CUBES = {"lab_tile": "tile", "lab_tile_dark": "tile_dark", "lab_grate": "grate"}
 for n, t in CUBES.items():
-    wj(os.path.join(A, "models", "block", "decor", n + ".json"),
-       {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MOD}:block/decor/{t}"}})
+    cm = {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MOD}:block/decor/{t}"}}
+    if n == "lab_grate": cm["render_type"] = "minecraft:cutout"
+    wj(os.path.join(A, "models", "block", "decor", n + ".json"), cm)
     wj(os.path.join(A, "models", "item", n + ".json"), {"parent": f"{MOD}:block/decor/{n}"})
     wj(os.path.join(A, "blockstates", n + ".json"), {"variants": {"": {"model": f"{MOD}:block/decor/{n}"}}})
     wj(os.path.join(D, MOD, "loot_tables", "blocks", n + ".json"),

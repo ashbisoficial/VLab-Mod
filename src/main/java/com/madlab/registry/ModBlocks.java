@@ -118,8 +118,13 @@ public final class ModBlocks {
         machine("cloner", 7, com.madlab.block.MachineBlock.Kind.CLONER, new double[]{0, 0, 0, 16, 16, 16});
         machine("dna_analyzer", 4, com.madlab.block.MachineBlock.Kind.ANALYZER, new double[]{2, 0, 3, 14, 15, 13});
         for (String n : new String[]{"lab_tile", "lab_tile_dark", "lab_grate"}) {
-            DECOR.put(n, BLOCKS.register(n, () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
-                    .strength(1.5F, 6.0F).sound(SoundType.METAL))));
+            final boolean grate = n.equals("lab_grate");
+            DECOR.put(n, BLOCKS.register(n, () -> {
+                BlockBehaviour.Properties pr = BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                        .strength(1.5F, 6.0F).sound(SoundType.METAL);
+                if (grate) pr = pr.noOcclusion().isViewBlocking((st, lv, ps) -> false).isSuffocating((st, lv, ps) -> false);
+                return new Block(pr);
+            }));
         }
         DECOR.put("output_capsule", BLOCKS.register("output_capsule", () -> new com.madlab.block.OutputCapsuleBlock(
                 BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F, 8.0F)
