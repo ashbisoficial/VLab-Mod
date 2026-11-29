@@ -13,6 +13,25 @@
   "madlab:tool_rack",
   "madlab:lab_shelf",
   "madlab:lab_microscope",
-  "madlab:lab_pipe"
+  "madlab:lab_pipe",
+  "madlab:mutation_tank",
+  "madlab:lab_cage",
+  "madlab:lab_chair",
+  "madlab:lab_stool",
+  "madlab:blueprint_board",
+  "madlab:hazard_sign",
+  "madlab:gauge_panel",
+  "madlab:lab_cabinet",
+  "madlab:lab_sink",
+  "madlab:cable_spool",
+  "madlab:lab_crate",
+  "madlab:skull_specimen",
+  "madlab:mutator",
+  "madlab:cloner",
+  "madlab:dna_analyzer",
+  "madlab:lab_tile",
+  "madlab:lab_tile_dark",
+  "madlab:lab_grate",
+  "madlab:output_capsule"
  ]
 }

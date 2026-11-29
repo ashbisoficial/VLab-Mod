@@ -32,6 +32,16 @@ public class ContainmentChamberBlockEntity extends BlockEntity {
         super(ModBlockEntities.CHAMBER.get(), pos, state);
     }
 
+    protected ContainmentChamberBlockEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,
+                                            BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    /** Dónde aparece el mob al soltarlo. */
+    protected net.minecraft.world.phys.Vec3 releasePos() {
+        return new net.minecraft.world.phys.Vec3(worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5);
+    }
+
     public boolean hasMob() {
         return mob != null;
     }
@@ -67,7 +77,8 @@ public class ContainmentChamberBlockEntity extends BlockEntity {
         if (mob == null || !(level instanceof ServerLevel serverLevel)) return false;
         final BlockPos p = worldPosition;
         Entity entity = EntityType.loadEntityRecursive(mob, serverLevel, e -> {
-            e.moveTo(p.getX() + 0.5, p.getY() + 1.0, p.getZ() + 0.5, e.getYRot(), e.getXRot());
+            net.minecraft.world.phys.Vec3 at = releasePos();
+            e.moveTo(at.x, at.y, at.z, e.getYRot(), e.getXRot());
             return e;
         });
         if (entity == null) return false;
@@ -100,7 +111,7 @@ public class ContainmentChamberBlockEntity extends BlockEntity {
 
         BlockState state = getBlockState();
         boolean filled = mob != null;
-        if (state.getBlock() instanceof ContainmentChamberBlock && state.getValue(ContainmentChamberBlock.FILLED) != filled) {
+        if (state.hasProperty(ContainmentChamberBlock.FILLED) && state.getValue(ContainmentChamberBlock.FILLED) != filled) {
             // El cambio de estado se envía siempre a los clientes y arrastra los datos del bloque.
             level.setBlock(worldPosition, state.setValue(ContainmentChamberBlock.FILLED, filled), 3);
         }

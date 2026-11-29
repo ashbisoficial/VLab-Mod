@@ -81,8 +81,11 @@ public final class FusionLogic {
             for (ContainmentChamberBlockEntity c : com.madlab.network.WireNetwork
                     .findBlockEntities(level, corePos, ContainmentChamberBlockEntity.class)) {
                 if (c != chamberA && c != chamberB && !c.hasMob()) {
-                    output = c;
-                    break;
+                    if (c instanceof com.madlab.blockentity.OutputCapsuleBlockEntity) { // la cápsula de salida va primero
+                        output = c;
+                        break;
+                    }
+                    if (output == null) output = c;
                 }
             }
             if (output != null) {

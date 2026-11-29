@@ -139,6 +139,82 @@ def t_glow(img, rnd):
     d.ellipse((3, 3, 12, 12), outline=(255, 255, 255, 255))
 
 
+
+def t_tank(img, rnd):
+    fill(img, rnd, (50, 160, 105), 9)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=(30, 100, 66, 255))
+    d.ellipse((5, 4, 11, 10), fill=(32, 90, 62, 255)); d.line((6, 10, 5, 14), fill=(32, 90, 62, 255)); d.line((9, 10, 10, 14), fill=(32, 90, 62, 255))
+    for _ in range(8):
+        x, y = rnd.randint(1, 14), rnd.randint(1, 14); img.putpixel((x, y), (200, 255, 220, 255))
+
+
+def t_blueprint(img, rnd):
+    fill(img, rnd, (30, 72, 130), 4)
+    d = ImageDraw.Draw(img)
+    for k in range(0, 16, 4):
+        d.line((k, 0, k, 15), fill=(60, 110, 180, 255)); d.line((0, k, 15, k), fill=(60, 110, 180, 255))
+    d.rectangle((3, 3, 12, 12), outline=(235, 240, 255, 255)); d.ellipse((6, 6, 9, 9), outline=(235, 240, 255, 255))
+    d.line((3, 8, 12, 8), fill=(235, 240, 255, 255)); d.line((8, 3, 8, 12), fill=(235, 240, 255, 255))
+    d.rectangle((0, 0, 15, 15), outline=(200, 170, 110, 255))
+
+
+def t_gauges(img, rnd):
+    fill(img, rnd, (52, 56, 66), 4)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=(26, 28, 34, 255))
+    for cx in (4, 11):
+        d.ellipse((cx - 3, 3, cx + 3, 9), fill=(225, 228, 220, 255), outline=(150, 154, 160, 255))
+        d.line((cx, 6, cx + 2, 4), fill=(210, 40, 40, 255))
+    d.rectangle((2, 11, 13, 13), fill=(30, 34, 40, 255)); d.line((3, 12, 8, 12), fill=(70, 230, 110, 255))
+
+
+def t_cabinet(img, rnd):
+    fill(img, rnd, (150, 158, 168), 6)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=(90, 96, 108, 255))
+    for y in (5, 10): d.line((1, y, 14, y), fill=(90, 96, 108, 255))
+    for y in (2, 7, 12): d.line((6, y, 9, y), fill=(40, 42, 50, 255))
+
+
+def t_bone(img, rnd):
+    fill(img, rnd, (226, 220, 196), 6)
+    d = ImageDraw.Draw(img)
+    d.rectangle((3, 5, 6, 8), fill=(40, 36, 32, 255)); d.rectangle((9, 5, 12, 8), fill=(40, 36, 32, 255))
+    d.rectangle((7, 9, 8, 11), fill=(70, 64, 56, 255))
+    for x in (4, 6, 9, 11): d.line((x, 12, x, 14), fill=(70, 64, 56, 255))
+
+
+def t_tile(img, rnd):
+    fill(img, rnd, (228, 233, 238), 4)
+    d = ImageDraw.Draw(img)
+    for k in (0, 8): d.line((k, 0, k, 15), fill=(170, 178, 188, 255)); d.line((0, k, 15, k), fill=(170, 178, 188, 255))
+
+
+def t_tile_dark(img, rnd):
+    fill(img, rnd, (52, 58, 70), 4)
+    d = ImageDraw.Draw(img)
+    for k in (0, 8): d.line((k, 0, k, 15), fill=(28, 32, 40, 255)); d.line((0, k, 15, k), fill=(28, 32, 40, 255))
+
+
+def t_grate(img, rnd):
+    fill(img, rnd, (84, 90, 100), 4)
+    d = ImageDraw.Draw(img)
+    for x in range(2, 15, 4):
+        for y in range(2, 15, 4): d.rectangle((x, y, x + 1, y + 1), fill=(14, 16, 20, 255))
+
+
+def t_crate(img, rnd):
+    fill(img, rnd, (122, 90, 54), 7)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=(70, 50, 30, 255)); d.line((0, 0, 15, 15), fill=(86, 62, 36, 255)); d.line((0, 15, 15, 0), fill=(86, 62, 36, 255))
+
+
+def t_leather(img, rnd):
+    fill(img, rnd, (110, 44, 40), 6)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=(70, 26, 24, 255))
+
 TEXTURES = {
     "wood": t_wood, "steel": t_steel, "dark": t_dark, "copper": t_copper,
     "liquid_green": liquid((70, 220, 90), (200, 255, 200)),
@@ -148,6 +224,8 @@ TEXTURES = {
     "liquid_yellow": liquid((235, 210, 50), (255, 250, 190)),
     "hazard": t_hazard, "barrel": t_barrel, "screen": t_screen, "board": t_board,
     "lamp": t_lamp, "pipe": t_pipe, "specimen": t_specimen, "glow": t_glow,
+    "tank": t_tank, "blueprint": t_blueprint, "gauges": t_gauges, "cabinet": t_cabinet, "bone": t_bone,
+    "tile": t_tile, "tile_dark": t_tile_dark, "grate": t_grate, "crate": t_crate, "leather": t_leather,
 }
 for i, (n, f) in enumerate(TEXTURES.items()):
     tex(n, f, i + 1)
@@ -162,7 +240,33 @@ def box(a, b, t, **faces):
     return {"from": list(a), "to": list(b), "faces": fs}
 
 
+DIRS = {"up": (1, 1), "down": (1, 0), "north": (2, 0), "south": (2, 1), "east": (0, 1), "west": (0, 0)}
+
+
+def vol(e):
+    return (e["to"][0] - e["from"][0]) * (e["to"][1] - e["from"][1]) * (e["to"][2] - e["from"][2])
+
+
+def fix_zfight(els):
+    """Si dos cubos comparten una cara coplanar de la misma dirección, mete 0.02 px hacia dentro el más pequeño."""
+    for _ in range(40):
+        changed = False
+        for i in range(len(els)):
+            for j in range(i + 1, len(els)):
+                a, b = els[i], els[j]
+                for d, (ax, hi) in DIRS.items():
+                    key = "to" if hi else "from"
+                    if abs(a[key][ax] - b[key][ax]) > 1e-6: continue
+                    o = [k for k in range(3) if k != ax]
+                    if all(min(a["to"][k], b["to"][k]) - max(a["from"][k], b["from"][k]) > 1e-6 for k in o):
+                        small = a if vol(a) < vol(b) else b
+                        small[key][ax] += -0.02 if hi else 0.02
+                        changed = True
+        if not changed: return
+
+
 def model(name, elements, textures_used, particle):
+    fix_zfight(elements)
     texs = {t: f"{MOD}:block/decor/{t}" for t in textures_used}
     texs["particle"] = f"{MOD}:block/decor/{particle}"
     wj(os.path.join(A, "models", "block", "decor", name + ".json"),
@@ -245,6 +349,49 @@ M["lab_pipe"] = [box((5, 0, 5), (11, 16, 11), "pipe"), box((4, 0, 4), (12, 2, 12
 PART = {"lab_table": "wood", "lab_table_tools": "wood", "test_tube_rack": "wood", "lab_flask": "liquid_green",
         "chemical_barrel": "barrel", "specimen_jar": "specimen", "lab_monitor": "dark", "tesla_coil": "copper",
         "lab_lamp": "lamp", "tool_rack": "board", "lab_shelf": "wood", "lab_microscope": "steel", "lab_pipe": "pipe"}
+
+def bars(x0, z0, x1, z1, y0, y1, n, t):
+    out = []
+    for i in range(n):
+        x = x0 + (x1 - x0) * i / (n - 1)
+        out.append(box((x - 0.5, y0, z0 - 0.5), (x + 0.5, y1, z0 + 0.5), t))
+        out.append(box((x - 0.5, y0, z1 - 0.5), (x + 0.5, y1, z1 + 0.5), t))
+    return out
+
+
+M["mutation_tank"] = [box((0, 0, 0), (16, 3, 16), "dark"), box((0, 13, 0), (16, 16, 16), "dark"),
+                      box((1, 3, 1), (15, 13, 15), "tank"),
+                      box((0, 3, 0), (2, 13, 2), "steel"), box((14, 3, 0), (16, 13, 2), "steel"),
+                      box((0, 3, 14), (2, 13, 16), "steel"), box((14, 3, 14), (16, 13, 16), "steel")]
+M["lab_cage"] = [box((1, 0, 1), (15, 2, 15), "dark"), box((1, 14, 1), (15, 16, 15), "dark")] + \
+    bars(2, 2, 14, 14, 2, 14, 5, "steel") + [box((1.5, 2, 3.5), (2.5, 14, 4.5), "steel"), box((13.5, 2, 3.5), (14.5, 14, 4.5), "steel")]
+M["lab_chair"] = [box((3, 7, 3), (13, 9, 13), "leather"), box((3, 9, 11), (13, 16, 13), "leather"),
+                  box((3, 0, 3), (5, 7, 5), "steel"), box((11, 0, 3), (13, 7, 5), "steel"),
+                  box((3, 0, 11), (5, 7, 13), "steel"), box((11, 0, 11), (13, 7, 13), "steel")]
+M["lab_stool"] = [box((3, 10, 3), (13, 12, 13), "leather"), box((7, 2, 7), (9, 10, 9), "steel"), box((4, 0, 4), (12, 2, 12), "dark")]
+M["blueprint_board"] = [box((0, 0, 15), (16, 16, 16), "dark", north="blueprint"), box((0, 14, 14), (16, 16, 15), "wood"),
+                        box((0, 0, 14), (16, 2, 15), "wood")]
+M["hazard_sign"] = [box((3, 3, 15), (13, 13, 16), "dark", north="hazard"), box((5, 5, 14.5), (11, 11, 15), "dark")]
+M["gauge_panel"] = [box((1, 1, 14), (15, 15, 16), "dark", north="gauges"), box((3, 2, 13), (5, 4, 14), "copper"), box((11, 2, 13), (13, 4, 14), "copper")]
+M["lab_cabinet"] = [box((0, 0, 1), (16, 16, 16), "steel", north="cabinet"), box((0, 0, 0), (16, 1, 1), "dark")]
+M["lab_sink"] = [box((0, 0, 2), (16, 9, 16), "steel", north="cabinet"), box((1, 9, 3), (15, 10, 15), "dark"),
+                 box((3, 10, 5), (13, 10.6, 13), "liquid_blue"), box((7, 10, 13), (9, 14, 15), "steel"), box((7, 13, 10), (9, 14, 13), "steel")]
+M["cable_spool"] = [box((2, 0, 2), (14, 2, 14), "wood"), box((2, 10, 2), (14, 12, 14), "wood"), box((4, 2, 4), (12, 10, 12), "copper")]
+M["lab_crate"] = [box((1, 0, 1), (15, 14, 15), "crate"), box((0.5, 5, 0.5), (15.5, 8, 15.5), "hazard")]
+M["skull_specimen"] = [box((4, 0, 4), (12, 3, 12), "dark"), box((7, 3, 7), (9, 8, 9), "steel"), box((5, 8, 5), (11, 14, 11), "bone")]
+M["mutator"] = [box((0, 0, 0), (16, 3, 16), "dark"), box((1, 3, 1), (15, 4, 15), "steel"), box((3, 4, 3), (13, 13, 13), "liquid_purple"),
+                box((2, 13, 2), (14, 16, 14), "steel"), box((0, 3, 6), (3, 13, 10), "copper"), box((13, 3, 6), (16, 13, 10), "copper"),
+                box((7, 16, 7), (9, 16, 9), "glow") if False else box((6, 13, 1), (10, 15, 2), "glow")]
+M["cloner"] = [box((0, 0, 0), (16, 2, 16), "dark"), box((1, 2, 1), (15, 14, 15), "tank"), box((0, 14, 0), (16, 16, 16), "dark"),
+               box((0, 2, 0), (2, 14, 2), "steel"), box((14, 2, 0), (16, 14, 2), "steel"),
+               box((0, 2, 14), (2, 14, 16), "steel"), box((14, 2, 14), (16, 14, 16), "steel"), box((6, 15, -0.5), (10, 16, 0), "glow")]
+M["dna_analyzer"] = [box((2, 0, 3), (14, 2, 13), "dark"), box((3, 2, 6), (13, 9, 13), "steel"),
+                     box((3, 9, 8), (13, 15, 12), "dark", north="screen"), box((11, 2, 3), (13, 5, 5), "liquid_green")]
+PART.update({"mutation_tank": "tank", "lab_cage": "steel", "lab_chair": "leather", "lab_stool": "leather",
+             "blueprint_board": "blueprint", "hazard_sign": "hazard", "gauge_panel": "gauges", "lab_cabinet": "cabinet",
+             "lab_sink": "steel", "cable_spool": "copper", "lab_crate": "crate", "skull_specimen": "bone",
+             "mutator": "steel", "cloner": "tank", "dna_analyzer": "steel"})
+
 for n, els in M.items():
     model(n, els, used(els), PART[n])
 
@@ -265,7 +412,70 @@ for n in M:
 
 wj(os.path.join(D, "minecraft", "tags", "blocks", "mineable", "pickaxe_decor.json") if False else
    os.path.join(D, "minecraft", "tags", "blocks", "mineable", "axe.json"),
-   {"replace": False, "values": [f"{MOD}:{n}" for n in M]})
+   {"replace": False, "values": [f"{MOD}:{n}" for n in list(M) + ["lab_tile", "lab_tile_dark", "lab_grate", "output_capsule"]]})
+
+
+# ------------------------------------------------------------ bloques cubo completos
+CUBES = {"lab_tile": "tile", "lab_tile_dark": "tile_dark", "lab_grate": "grate"}
+for n, t in CUBES.items():
+    wj(os.path.join(A, "models", "block", "decor", n + ".json"),
+       {"parent": "minecraft:block/cube_all", "textures": {"all": f"{MOD}:block/decor/{t}"}})
+    wj(os.path.join(A, "models", "item", n + ".json"), {"parent": f"{MOD}:block/decor/{n}"})
+    wj(os.path.join(A, "blockstates", n + ".json"), {"variants": {"": {"model": f"{MOD}:block/decor/{n}"}}})
+    wj(os.path.join(D, MOD, "loot_tables", "blocks", n + ".json"),
+       {"type": "minecraft:block", "pools": [{"rolls": 1.0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{n}"}],
+                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
+# ------------------------------------------------------------ cápsula de salida (puertas corredizas + botón)
+def t_capsule_glass(img, rnd):
+    img.putpixel((0, 0), (0, 0, 0, 0))
+    for y in range(16):
+        for x in range(16):
+            img.putpixel((x, y), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=(120, 200, 235, 255))
+    for k in range(3, 14, 5):
+        img.putpixel((k, 4), (190, 235, 255, 255)); img.putpixel((k + 1, 5), (190, 235, 255, 255))
+    d.line((2, 2, 5, 2), fill=(220, 245, 255, 255))
+
+
+def t_capsule_door(img, rnd):
+    fill(img, rnd, (150, 158, 168), 5)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=(80, 86, 98, 255))
+    d.rectangle((3, 3, 12, 8), fill=(0, 0, 0, 0))          # ventanita (se ve el mob)
+    d.rectangle((3, 3, 12, 8), outline=(60, 66, 78, 255))
+    d.line((2, 11, 13, 11), fill=(232, 196, 28, 255)); d.line((2, 12, 13, 12), fill=(30, 30, 30, 255))
+
+
+for n, f in (("capsule_glass", t_capsule_glass), ("capsule_door", t_capsule_door)):
+    tex(n, f, 90)
+
+CAP_BASE = [box((0, 0, 0), (16, 2, 16), "dark"), box((0, 14, 0), (16, 16, 16), "dark"),
+            box((0, 2, 0), (2, 14, 2), "steel"), box((14, 2, 0), (16, 14, 2), "steel"),
+            box((0, 2, 14), (2, 14, 16), "steel"), box((14, 2, 14), (16, 14, 16), "steel"),
+            box((2, 2, 14.2), (14, 14, 15), "capsule_glass"), box((0.2, 2, 2), (1, 14, 14), "capsule_glass"),
+            box((15, 2, 2), (15.8, 14, 14), "capsule_glass"),
+            box((14.3, 6, -0.6), (15.7, 8, 0), "glow"), box((14.3, 10, -0.6), (15.7, 11.4, 0), "liquid_green")]
+CAP_CLOSED = CAP_BASE + [box((2, 2, 1), (8, 14, 2), "capsule_door"), box((8, 2, 1), (14, 14, 2), "capsule_door")]
+CAP_OPEN = CAP_BASE + [box((2, 2, 1), (3.5, 14, 2), "capsule_door"), box((12.5, 2, 1), (14, 14, 2), "capsule_door")]
+for nm_, els in (("output_capsule", CAP_CLOSED), ("output_capsule_open", CAP_OPEN)):
+    fix_zfight(els)
+    texs = {t: f"{MOD}:block/decor/{t}" for t in used(els)}
+    texs["particle"] = f"{MOD}:block/decor/steel"
+    wj(os.path.join(A, "models", "block", "decor", nm_ + ".json"),
+       {"render_type": "minecraft:cutout", "textures": texs, "elements": els})
+wj(os.path.join(A, "models", "item", "output_capsule.json"), {"parent": f"{MOD}:block/decor/output_capsule"})
+st = {}
+for f, r in ROT.items():
+    for filled in ("true", "false"):
+        for op in ("true", "false"):
+            st[f"facing={f},filled={filled},open={op}"] = {
+                "model": f"{MOD}:block/decor/output_capsule" + ("_open" if op == "true" else ""), "y": r}
+wj(os.path.join(A, "blockstates", "output_capsule.json"), {"variants": st})
+wj(os.path.join(D, MOD, "loot_tables", "blocks", "output_capsule.json"),
+   {"type": "minecraft:block", "pools": [{"rolls": 1.0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:output_capsule"}],
+                                          "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
 NAMES = {
     "lab_table": ("Mesa de Trabajo", "Lab Work Table"),
@@ -281,6 +491,25 @@ NAMES = {
     "lab_shelf": ("Estantería de Laboratorio", "Lab Shelf"),
     "lab_microscope": ("Microscopio", "Microscope"),
     "lab_pipe": ("Tubería de Laboratorio", "Lab Pipe"),
+    "mutation_tank": ("Tanque de Mutación", "Mutation Tank"),
+    "lab_cage": ("Jaula de Laboratorio", "Lab Cage"),
+    "lab_chair": ("Silla de Laboratorio", "Lab Chair"),
+    "lab_stool": ("Taburete de Laboratorio", "Lab Stool"),
+    "blueprint_board": ("Pizarra de Planos", "Blueprint Board"),
+    "hazard_sign": ("Letrero de Peligro", "Hazard Sign"),
+    "gauge_panel": ("Panel de Medidores", "Gauge Panel"),
+    "lab_cabinet": ("Armario de Laboratorio", "Lab Cabinet"),
+    "lab_sink": ("Lavamanos de Laboratorio", "Lab Sink"),
+    "cable_spool": ("Carrete de Cable", "Cable Spool"),
+    "lab_crate": ("Caja de Suministros", "Supply Crate"),
+    "skull_specimen": ("Cráneo de Espécimen", "Specimen Skull"),
+    "mutator": ("Mutador", "Mutator"),
+    "cloner": ("Clonadora", "Cloner"),
+    "dna_analyzer": ("Analizador de ADN", "DNA Analyzer"),
+    "lab_tile": ("Azulejo de Laboratorio", "Lab Tile"),
+    "lab_tile_dark": ("Azulejo Oscuro de Laboratorio", "Dark Lab Tile"),
+    "lab_grate": ("Rejilla Metálica", "Metal Grate"),
+    "output_capsule": ("Cápsula de Salida", "Output Capsule"),
 }
 for lang, idx in (("es_es", 0), ("es_cl", 0), ("es_mx", 0), ("es_ar", 0), ("en_us", 1)):
     p = os.path.join(A, "lang", lang + ".json")
@@ -289,3 +518,24 @@ for lang, idx in (("es_es", 0), ("es_cl", 0), ("es_mx", 0), ("es_ar", 0), ("en_u
         d[f"block.{MOD}.{n}"] = v[idx]
     json.dump(d, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 print("decor ok", len(M))
+
+
+def zfight_report():
+    """Avisa de caras de la misma dirección en el mismo plano que se solapan (parpadeo / z-fighting)."""
+    dirs = {"up": (1, 1), "down": (1, 0), "north": (2, 0), "south": (2, 1), "east": (0, 1), "west": (0, 0)}
+    bad = 0
+    for n, els in M.items():
+        for i in range(len(els)):
+            for j in range(i + 1, len(els)):
+                a, b = els[i], els[j]
+                for d, (ax, hi) in dirs.items():
+                    pa = a["to" if hi else "from"][ax]; pb = b["to" if hi else "from"][ax]
+                    if abs(pa - pb) > 1e-6: continue
+                    o = [k for k in range(3) if k != ax]
+                    ov = all(min(a["to"][k], b["to"][k]) - max(a["from"][k], b["from"][k]) > 1e-6 for k in o)
+                    if ov:
+                        print("Z-FIGHT", n, i, j, d); bad += 1
+    print("zfight", bad)
+
+
+zfight_report()

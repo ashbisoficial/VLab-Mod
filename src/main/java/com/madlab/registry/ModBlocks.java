@@ -81,6 +81,12 @@ public final class ModBlocks {
                         .sound(SoundType.METAL).noOcclusion().lightLevel(s -> light), boxes)));
     }
 
+    private static void machine(String name, int light, com.madlab.block.MachineBlock.Kind kind, double[]... boxes) {
+        DECOR.put(name, BLOCKS.register(name, () -> new com.madlab.block.MachineBlock(
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F, 8.0F)
+                        .sound(SoundType.METAL).noOcclusion().lightLevel(s -> light), boxes, kind)));
+    }
+
     static {
         double[][] table = {{0, 13, 0, 16, 16, 16}, {1, 0, 1, 3, 13, 3}, {13, 0, 1, 15, 13, 3},
                 {1, 0, 13, 3, 13, 15}, {13, 0, 13, 15, 13, 15}};
@@ -96,6 +102,28 @@ public final class ModBlocks {
         decor("tool_rack", 0, new double[]{0, 0, 12, 16, 16, 16});
         decor("lab_shelf", 0, new double[]{0, 0, 3, 16, 16, 16});
         decor("lab_microscope", 0, new double[]{4, 0, 3, 12, 16, 12});
+        decor("mutation_tank", 9, new double[]{0, 0, 0, 16, 16, 16});
+        decor("lab_cage", 0, new double[]{1, 0, 1, 15, 16, 15});
+        decor("lab_chair", 0, new double[]{3, 0, 3, 13, 16, 13});
+        decor("lab_stool", 0, new double[]{3, 0, 3, 13, 12, 13});
+        decor("blueprint_board", 0, new double[]{0, 0, 14, 16, 16, 16});
+        decor("hazard_sign", 0, new double[]{3, 3, 15, 13, 13, 16});
+        decor("gauge_panel", 2, new double[]{1, 1, 14, 15, 15, 16});
+        decor("lab_cabinet", 0, new double[]{0, 0, 1, 16, 16, 16});
+        decor("lab_sink", 0, new double[]{0, 0, 2, 16, 14, 16});
+        decor("cable_spool", 0, new double[]{2, 0, 2, 14, 12, 14});
+        decor("lab_crate", 0, new double[]{1, 0, 1, 15, 14, 15});
+        decor("skull_specimen", 0, new double[]{4, 0, 4, 12, 14, 12});
+        machine("mutator", 8, com.madlab.block.MachineBlock.Kind.MUTATOR, new double[]{0, 0, 0, 16, 16, 16});
+        machine("cloner", 7, com.madlab.block.MachineBlock.Kind.CLONER, new double[]{0, 0, 0, 16, 16, 16});
+        machine("dna_analyzer", 4, com.madlab.block.MachineBlock.Kind.ANALYZER, new double[]{2, 0, 3, 14, 15, 13});
+        for (String n : new String[]{"lab_tile", "lab_tile_dark", "lab_grate"}) {
+            DECOR.put(n, BLOCKS.register(n, () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(1.5F, 6.0F).sound(SoundType.METAL))));
+        }
+        DECOR.put("output_capsule", BLOCKS.register("output_capsule", () -> new com.madlab.block.OutputCapsuleBlock(
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F, 8.0F)
+                        .sound(SoundType.METAL).noOcclusion().lightLevel(s -> 5))));
         DECOR.put("lab_pipe", BLOCKS.register("lab_pipe", () -> new net.minecraft.world.level.block.RotatedPillarBlock(
                 BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F)
                         .sound(SoundType.COPPER).noOcclusion())));

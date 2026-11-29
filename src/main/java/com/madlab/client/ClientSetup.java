@@ -19,6 +19,7 @@ public final class ClientSetup {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(com.madlab.registry.ModEntities.HYBRID.get(), HybridRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CHAMBER.get(), ChamberRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.OUTPUT_CAPSULE.get(), ChamberRenderer::new);
     }
 
     @SubscribeEvent

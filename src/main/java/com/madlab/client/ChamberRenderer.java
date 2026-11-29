@@ -28,11 +28,14 @@ public class ChamberRenderer implements BlockEntityRenderer<ContainmentChamberBl
 
         float width = Math.max(entity.getBbWidth(), 0.1F);
         float height = Math.max(entity.getBbHeight(), 0.1F);
-        float scale = Math.min(1.0F, Math.min(INNER_WIDTH / width, INNER_HEIGHT / height));
+        boolean small = chamber instanceof com.madlab.blockentity.OutputCapsuleBlockEntity;
+        float innerW = small ? 0.75F : INNER_WIDTH;
+        float innerH = small ? 0.8F : INNER_HEIGHT;
+        float scale = Math.min(1.0F, Math.min(innerW / width, innerH / height));
         float spin = (chamber.getLevel().getGameTime() + partialTick) * 2.0F;
 
         pose.pushPose();
-        pose.translate(0.5, 1.0, 0.5);
+        pose.translate(0.5, small ? 0.15 : 1.0, 0.5);
         pose.scale(scale, scale, scale);
         pose.mulPose(Axis.YP.rotationDegrees(spin));
         Minecraft.getInstance().getEntityRenderDispatcher()

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " B ",
+  "BBB",
+  " I "
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bone"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "madlab:skull_specimen",
+  "count": 1
+ }
+}

@@ -51,7 +51,8 @@ public class FusionCoreBlockEntity extends BlockEntity {
         if (running) return Component.translatable("msg.madlab.already_running");
 
         List<ContainmentChamberBlockEntity> connected = WireNetwork
-                .findBlockEntities(serverLevel, worldPosition, ContainmentChamberBlockEntity.class);
+                .findBlockEntities(serverLevel, worldPosition, ContainmentChamberBlockEntity.class).stream()
+                .filter(c -> !(c instanceof OutputCapsuleBlockEntity)).toList();
         List<ContainmentChamberBlockEntity> filled = connected.stream()
                 .filter(ContainmentChamberBlockEntity::hasMob).limit(2).toList();
         if (filled.size() < 2) {
@@ -110,7 +111,8 @@ public class FusionCoreBlockEntity extends BlockEntity {
         }
         if (level == null) return base;
         List<ContainmentChamberBlockEntity> chambers =
-                WireNetwork.findBlockEntities(level, worldPosition, ContainmentChamberBlockEntity.class);
+                WireNetwork.findBlockEntities(level, worldPosition, ContainmentChamberBlockEntity.class).stream()
+                        .filter(c -> !(c instanceof OutputCapsuleBlockEntity)).toList();
         long withMob = chambers.stream().filter(ContainmentChamberBlockEntity::hasMob).count();
         long panels = WireNetwork.findMachines(level, worldPosition).stream()
                 .filter(p -> level.getBlockState(p).getBlock() instanceof ControlPanelBlock).count();

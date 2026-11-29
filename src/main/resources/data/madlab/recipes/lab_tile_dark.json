@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SS",
+  "SS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:polished_deepslate"
+  }
+ },
+ "result": {
+  "item": "madlab:lab_tile_dark",
+  "count": 4
+ }
+}
