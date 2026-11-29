@@ -1,0 +1,6 @@
+{
+  "a": "minecraft:creeper",
+  "b": "minecraft:cow",
+  "useful": "minecraft:mooshroom",
+  "hostile": "minecraft:ravager"
+}

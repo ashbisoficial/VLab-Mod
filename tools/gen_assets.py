@@ -653,7 +653,7 @@ ES = {
     "msg.madlab.power_lost": "Fusión abortada: se cortó la energía.",
     "msg.madlab.chamber_lost": "Fusión abortada: una cámara quedó vacía o se desconectó.",
     "msg.madlab.fusion_done": "¡Fusión completada!",
-    "msg.madlab.fusion_pending": "Ciclo terminado. La lógica de fusión aún no está implementada: los mobs siguen en sus cámaras.",
+    "msg.madlab.fusion_pending": "No se pudo completar la fusión (no hay espacio libre alrededor del núcleo). Los mobs siguen en sus cámaras.",
     "msg.madlab.status_idle": "Núcleo en reposo.",
     "msg.madlab.status_running": "Fusionando... %s%% (modo %s)",
 }
@@ -696,7 +696,7 @@ EN = {
     "msg.madlab.power_lost": "Fusion aborted: power cut.",
     "msg.madlab.chamber_lost": "Fusion aborted: a chamber was emptied or disconnected.",
     "msg.madlab.fusion_done": "Fusion complete!",
-    "msg.madlab.fusion_pending": "Cycle finished. Fusion logic is not implemented yet: mobs remain in their chambers.",
+    "msg.madlab.fusion_pending": "Fusion failed (no free space around the core). The mobs remain in their chambers.",
     "msg.madlab.status_idle": "Core idle.",
     "msg.madlab.status_running": "Fusing... %s%% (mode %s)",
 }

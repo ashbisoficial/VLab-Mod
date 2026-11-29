@@ -1,0 +1,6 @@
+{
+  "a": "minecraft:spider",
+  "b": "minecraft:chicken",
+  "useful": "minecraft:parrot",
+  "hostile": "minecraft:cave_spider"
+}

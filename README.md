@@ -40,10 +40,22 @@ Conecta con cables (o pegados) **1 Núcleo + 1 Panel + 2 Cámaras**.
 - Fila de palancas: **ENERGÍA** (roja) · lámpara "en marcha" · **MODO** (azul: útil / hostil).
 - Hay que subir la palanca de energía para poder iniciar. Si se baja con la máquina en marcha, se aborta.
 
-## Dónde meter la lógica de fusión
-`src/main/java/com/madlab/FusionLogic.java` → método `fuse(...)`. El núcleo lo llama al terminar
-la barra de progreso (10 s, constante `FUSION_TICKS` en `FusionCoreBlockEntity`). Ahora devuelve
-`false` (los mobs se quedan en las cámaras). Recibe las dos cámaras y el modo (`UTIL` / `HOSTILE`).
+## Cómo funciona la fusión
+Al terminar el ciclo (10 s, `FUSION_TICKS`) los dos mobs **se consumen** y sale uno nuevo junto al núcleo
+(a los lados, o encima si no hay hueco). Si no hay espacio libre, los mobs se conservan.
+
+1. **Receta**: si existe un JSON en `data/<namespace>/fusion_recipes/`, sale el mob de la receta según el modo:
+   ```json
+   { "a": "minecraft:creeper", "b": "minecraft:cow",
+     "useful": "minecraft:mooshroom", "hostile": "minecraft:ravager" }
+   ```
+   El orden de `a`/`b` no importa. Se recargan con `/reload` (también puedes añadir recetas con un datapack,
+   sin recompilar). Vienen 5 de ejemplo en `src/main/resources/data/madlab/fusion_recipes/`.
+2. **Híbrido** (si no hay receta): sale el tipo de uno de los dos (prefiere uno hostil si el modo es HOSTIL,
+   uno no hostil si es ÚTIL) con vida = 75 % de la suma, el mayor daño y la mayor velocidad.
+
+**Comportamiento** (`FusionBehavior.java`): HOSTIL persigue y ataca jugadores; ÚTIL nunca ataca jugadores y
+defiende la zona contra monstruos. Ambos son persistentes (no desaparecen).
 
 ## Assets
 Todo (texturas, modelos, blockstates, idiomas) lo genera `tools/gen_assets.py`:

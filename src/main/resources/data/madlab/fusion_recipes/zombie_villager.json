@@ -1,0 +1,6 @@
+{
+  "a": "minecraft:zombie",
+  "b": "minecraft:villager",
+  "useful": "minecraft:iron_golem",
+  "hostile": "minecraft:zombie_villager"
+}

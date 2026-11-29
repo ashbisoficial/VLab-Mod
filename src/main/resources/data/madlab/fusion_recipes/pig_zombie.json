@@ -1,0 +1,6 @@
+{
+  "a": "minecraft:pig",
+  "b": "minecraft:zombie",
+  "useful": "minecraft:hoglin",
+  "hostile": "minecraft:zombified_piglin"
+}
