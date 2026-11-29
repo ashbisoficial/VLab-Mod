@@ -18,7 +18,7 @@ public final class PowerNetwork {
                 if (s.getValue(ContainmentChamberBlock.POWERED) != powered) {
                     level.setBlock(p, s.setValue(ContainmentChamberBlock.POWERED, powered), 3);
                 }
-                StructureType.CHAMBER.setPowered(level, p, powered);
+                StructureType.of(s.getBlock()).setPowered(level, p, powered);
             } else if (s.getBlock() instanceof FusionCoreBlock) {
                 if (s.getValue(FusionCoreBlock.POWERED) != powered) {
                     level.setBlock(p, s.setValue(FusionCoreBlock.POWERED, powered), 3);

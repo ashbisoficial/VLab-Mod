@@ -23,7 +23,7 @@ public final class ModBlockEntities {
 
     public static final RegistryObject<BlockEntityType<com.madlab.blockentity.OutputCapsuleBlockEntity>> OUTPUT_CAPSULE =
             BLOCK_ENTITIES.register("output_capsule", () -> BlockEntityType.Builder
-                    .of(com.madlab.blockentity.OutputCapsuleBlockEntity::new, ModBlocks.DECOR.get("output_capsule").get()).build(null));
+                    .of(com.madlab.blockentity.OutputCapsuleBlockEntity::new, ModBlocks.OUTPUT_CAPSULE.get()).build(null));
 
     public static final RegistryObject<BlockEntityType<StructurePartBlockEntity>> STRUCTURE_PART =
             BLOCK_ENTITIES.register("lab_structure_part", () -> BlockEntityType.Builder

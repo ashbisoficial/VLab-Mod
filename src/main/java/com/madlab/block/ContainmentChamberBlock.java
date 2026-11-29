@@ -44,6 +44,10 @@ public class ContainmentChamberBlock extends BaseEntityBlock implements WireConn
         builder.add(ACTIVE, POWERED, FILLED);
     }
 
+    protected StructureType structureType() {
+        return StructureType.CHAMBER;
+    }
+
     @Override
     public RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
@@ -122,13 +126,13 @@ public class ContainmentChamberBlock extends BaseEntityBlock implements WireConn
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
         super.onPlace(state, level, pos, oldState, moving);
         if (!level.isClientSide && !oldState.is(state.getBlock())) {
-            StructureType.CHAMBER.build(level, pos);
+            structureType().build(level, pos);
         }
     }
 
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        StructureType.dismantle(level, StructureType.CHAMBER, pos, pos);
+        StructureType.dismantle(level, structureType(), pos, pos);
         super.playerWillDestroy(level, pos, state, player);
     }
 
@@ -138,7 +142,7 @@ public class ContainmentChamberBlock extends BaseEntityBlock implements WireConn
             if (level.getBlockEntity(pos) instanceof ContainmentChamberBlockEntity chamber) {
                 chamber.releaseMob();
             }
-            StructureType.dismantle(level, StructureType.CHAMBER, pos, pos);
+            StructureType.dismantle(level, structureType(), pos, pos);
         }
         super.onRemove(state, level, pos, newState, moving);
     }

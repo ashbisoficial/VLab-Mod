@@ -25,6 +25,8 @@ import java.util.Set;
 public enum StructureType {
     /** Cápsula de cristal donde se guarda el mob. */
     CHAMBER,
+    /** Cápsula de salida: igual de grande, con puertas corredizas y botones. */
+    OUTPUT,
     /** Máquina central con columna de energía. */
     CORE;
 
@@ -35,6 +37,7 @@ public enum StructureType {
 
     @Nullable
     public static StructureType of(Block block) {
+        if (block instanceof com.madlab.block.OutputCapsuleBlock) return OUTPUT;
         if (block instanceof ContainmentChamberBlock) return CHAMBER;
         if (block instanceof FusionCoreBlock) return CORE;
         return null;
@@ -50,6 +53,15 @@ public enum StructureType {
         boolean edgeX = Math.abs(dx) == RADIUS;
         boolean edgeZ = Math.abs(dz) == RADIUS;
         switch (this) {
+            case OUTPUT: {
+                if (edgeX && edgeZ) return PartKind.PILLAR;
+                boolean ns = edgeZ; // cara norte/sur: el eje de la pared es X
+                int off = ns ? dx : dz;
+                if (off == 0 && dy >= 1 && dy <= 3) return ns ? PartKind.DOOR_NS : PartKind.DOOR_EW;
+                if (dy == 2 && off == -1) return ns ? PartKind.BUTTON_NS : PartKind.BUTTON_EW;
+                if (dy == 2 && off == 1) return PartKind.PORT;
+                return PartKind.GLASS;
+            }
             case CHAMBER:
                 if (edgeX && edgeZ) return PartKind.PILLAR;
                 if (edgeX || edgeZ) {
@@ -122,6 +134,20 @@ public enum StructureType {
             BlockState s = level.getBlockState(p);
             if (s.getBlock() instanceof StructurePartBlock && s.getValue(StructurePartBlock.ACTIVE) != active) {
                 level.setBlock(p, s.setValue(StructurePartBlock.ACTIVE, active), 3);
+            }
+        }
+    }
+
+    /** Abre / cierra las puertas corredizas (y hunde los botones) de una cápsula de salida. */
+    public void setOpen(Level level, BlockPos controller, boolean open) {
+        for (BlockPos p : positions(controller)) {
+            if (p.equals(controller)) continue;
+            BlockState s = level.getBlockState(p);
+            if (s.getBlock() instanceof StructurePartBlock && s.getValue(StructurePartBlock.OPEN) != open) {
+                PartKind k = s.getValue(StructurePartBlock.KIND);
+                if (k == PartKind.DOOR_NS || k == PartKind.DOOR_EW || k == PartKind.BUTTON_NS || k == PartKind.BUTTON_EW) {
+                    level.setBlock(p, s.setValue(StructurePartBlock.OPEN, open), 3);
+                }
             }
         }
     }

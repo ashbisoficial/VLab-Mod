@@ -34,15 +34,17 @@ public class StructurePartBlock extends BaseEntityBlock implements WireConnectab
     public static final EnumProperty<PartKind> KIND = EnumProperty.create("kind", PartKind.class);
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
+    /** Puerta abierta / botón hundido (cápsula de salida). */
+    public static final BooleanProperty OPEN = BooleanProperty.create("open");
 
     public StructurePartBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(KIND, PartKind.BASE).setValue(ACTIVE, false).setValue(POWERED, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(KIND, PartKind.BASE).setValue(ACTIVE, false).setValue(POWERED, false).setValue(OPEN, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(KIND, ACTIVE, POWERED);
+        builder.add(KIND, ACTIVE, POWERED, OPEN);
     }
 
     @Override
@@ -93,6 +95,12 @@ public class StructurePartBlock extends BaseEntityBlock implements WireConnectab
                                  InteractionHand hand, BlockHitResult hit) {
         BlockPos ctrl = resolveController(level, pos);
         if (ctrl == null) return InteractionResult.PASS;
+        PartKind kind = state.getValue(KIND);
+        if ((kind == PartKind.BUTTON_NS || kind == PartKind.BUTTON_EW)
+                && level.getBlockState(ctrl).getBlock() instanceof OutputCapsuleBlock capsule) {
+            if (!level.isClientSide) capsule.pressButton(level, ctrl, player);
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         BlockHitResult redirected = new BlockHitResult(hit.getLocation(), hit.getDirection(), ctrl, hit.isInside());
         return level.getBlockState(ctrl).use(level, player, hand, redirected);
     }
@@ -133,6 +141,13 @@ public class StructurePartBlock extends BaseEntityBlock implements WireConnectab
             }
         }
         super.onRemove(state, level, pos, newState, moving);
+    }
+
+    @Override
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        PartKind k = state.getValue(KIND);
+        if ((k == PartKind.DOOR_NS || k == PartKind.DOOR_EW) && state.getValue(OPEN)) return Shapes.empty();
+        return super.getCollisionShape(state, level, pos, ctx);
     }
 
     // --- Aspecto de cristal para las piezas GLASS ---

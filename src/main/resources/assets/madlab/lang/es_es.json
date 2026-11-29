@@ -101,5 +101,6 @@
   "mutation.madlab.vigor": "Vigor (+50% vida)",
   "mutation.madlab.swift": "Veloz (+30% velocidad)",
   "mutation.madlab.brutal": "Brutal (+40% daño)",
-  "mutation.madlab.glow": "Brillante"
+  "mutation.madlab.glow": "Brillante",
+  "msg.madlab.capsule_press_button": "Contiene: %s. Pulsa un botón de la pared para abrir las puertas."
 }

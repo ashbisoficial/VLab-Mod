@@ -18,6 +18,9 @@ public final class ModItems {
     public static final RegistryObject<Item> FUSION_CORE = ITEMS.register("fusion_core",
             () -> new StructureBlockItem(ModBlocks.FUSION_CORE.get(), new Item.Properties().rarity(Rarity.EPIC), StructureType.CORE));
 
+    public static final RegistryObject<Item> OUTPUT_CAPSULE = ITEMS.register("output_capsule",
+            () -> new StructureBlockItem(ModBlocks.OUTPUT_CAPSULE.get(), new Item.Properties().rarity(Rarity.RARE), StructureType.OUTPUT));
+
     public static final RegistryObject<Item> CONTAINMENT_CHAMBER = ITEMS.register("containment_chamber",
             () -> new StructureBlockItem(ModBlocks.CONTAINMENT_CHAMBER.get(), new Item.Properties().rarity(Rarity.RARE), StructureType.CHAMBER));
 

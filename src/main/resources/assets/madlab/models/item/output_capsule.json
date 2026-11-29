@@ -1,3 +1,1 @@
-{
- "parent": "madlab:block/decor/output_capsule"
-}
+{"parent": "madlab:block/containment_chamber_item"}

@@ -2,11 +2,8 @@ package com.madlab.block;
 
 import com.madlab.blockentity.ContainmentChamberBlockEntity;
 import com.madlab.blockentity.OutputCapsuleBlockEntity;
-import com.madlab.item.DnaSampleItem;
-import com.madlab.item.MobCapsuleItem;
+import com.madlab.structure.StructureType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -15,48 +12,37 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Cápsula de salida con puertas corredizas. Se conecta con cable al núcleo: el híbrido fusionado nace dentro.
- * Botón (clic derecho con la mano vacía): las puertas se abren y el mob sale por el frente; luego se cierran.
- * También acepta Cápsula (llena / vacía) para meter o sacar el mob.
+ * Cápsula de salida: misma estructura 5x5x7 que la cámara de contención, con puertas corredizas.
+ * Los botones de las paredes abren las puertas: el mob sale y las puertas se cierran solas.
  */
-public class OutputCapsuleBlock extends BaseEntityBlock implements WireConnectable {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+public class OutputCapsuleBlock extends ContainmentChamberBlock {
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
+    private static final int OPEN_TICKS = 60;
 
     public OutputCapsuleBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false)
-                .setValue(ContainmentChamberBlock.FILLED, false));
+        registerDefaultState(defaultBlockState().setValue(OPEN, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, OPEN, ContainmentChamberBlock.FILLED);
+        super.createBlockStateDefinition(builder);
+        builder.add(OPEN);
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-    }
-
-    @Override
-    public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+    protected StructureType structureType() {
+        return StructureType.OUTPUT;
     }
 
     @Override
@@ -67,71 +53,43 @@ public class OutputCapsuleBlock extends BaseEntityBlock implements WireConnectab
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
                                  InteractionHand hand, BlockHitResult hit) {
-        if (level.isClientSide) return InteractionResult.SUCCESS;
-        if (!(level.getBlockEntity(pos) instanceof ContainmentChamberBlockEntity cap)) return InteractionResult.PASS;
-        ItemStack held = player.getItemInHand(hand);
-
-        if (held.getItem() instanceof MobCapsuleItem) {
-            if (MobCapsuleItem.hasMob(held)) {
-                if (cap.hasMob()) {
-                    player.displayClientMessage(Component.translatable("msg.madlab.chamber_full"), true);
-                } else {
-                    cap.setMob(MobCapsuleItem.getMob(held));
-                    MobCapsuleItem.clearMob(held);
-                    level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 0.8F);
-                    player.displayClientMessage(Component.translatable("msg.madlab.inserted", cap.getMobName()), true);
-                }
-            } else if (cap.hasMob()) {
-                Component name = cap.getMobName();
-                MobCapsuleItem.setMob(held, cap.takeMob());
-                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 0.8F);
-                player.displayClientMessage(Component.translatable("msg.madlab.extracted", name), true);
-            } else {
-                player.displayClientMessage(Component.translatable("msg.madlab.chamber_empty"), true);
+        if (player.getItemInHand(hand).isEmpty()) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof ContainmentChamberBlockEntity cap) {
+                player.displayClientMessage(cap.hasMob()
+                        ? Component.translatable("msg.madlab.capsule_press_button", cap.getMobName())
+                        : Component.translatable("msg.madlab.chamber_empty"), true);
             }
-            return InteractionResult.CONSUME;
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (held.getItem() instanceof DnaSampleItem) {
-            String dna = DnaSampleItem.getDna(held);
-            if (dna != null && !cap.hasMob()) {
-                CompoundTag tag = new CompoundTag();
-                tag.putString("id", dna);
-                cap.setMob(tag);
-                if (!player.getAbilities().instabuild) held.shrink(1);
-                level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.2F);
-            }
-            return InteractionResult.CONSUME;
-        }
+        return super.use(state, level, pos, player, hand, hit);
+    }
 
-        // Botón: abrir las puertas y soltar al mob.
+    /** Un botón de la pared fue pulsado. */
+    public void pressButton(Level level, BlockPos pos, Player player) {
+        BlockState state = level.getBlockState(pos);
+        if (!(level.getBlockEntity(pos) instanceof ContainmentChamberBlockEntity cap)) return;
+        if (state.getValue(OPEN)) return;
         if (!cap.hasMob()) {
             player.displayClientMessage(Component.translatable("msg.madlab.chamber_empty"), true);
-            return InteractionResult.CONSUME;
+            level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.5F, 0.6F);
+            return;
         }
-        if (state.getValue(OPEN)) return InteractionResult.CONSUME;
         level.setBlock(pos, state.setValue(OPEN, true), 3);
-        level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.8F, 1.3F);
+        StructureType.OUTPUT.setOpen(level, pos, true);
+        level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.6F, 1.0F);
+        level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.9F, 1.3F);
         if (cap.releaseMob()) {
             level.playSound(null, pos, SoundEvents.ENDERMAN_TELEPORT, SoundSource.BLOCKS, 0.5F, 1.4F);
         }
-        level.scheduleTick(pos, this, 50);
-        return InteractionResult.CONSUME;
+        level.scheduleTick(pos, this, OPEN_TICKS);
     }
 
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(OPEN)) {
             level.setBlock(pos, state.setValue(OPEN, false), 3);
-            level.playSound(null, pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.8F, 1.3F);
+            StructureType.OUTPUT.setOpen(level, pos, false);
+            level.playSound(null, pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.9F, 1.3F);
         }
-    }
-
-    @Override
-    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!state.is(newState.getBlock()) && !level.isClientSide
-                && level.getBlockEntity(pos) instanceof ContainmentChamberBlockEntity cap) {
-            cap.releaseMob();
-        }
-        super.onRemove(state, level, pos, newState, moving);
     }
 }

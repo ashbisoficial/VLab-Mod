@@ -37,6 +37,15 @@ public final class ModBlocks {
                     .lightLevel(state -> state.getValue(ContainmentChamberBlock.ACTIVE) ? 11
                             : state.getValue(ContainmentChamberBlock.POWERED) ? 8 : 2)));
 
+    public static final RegistryObject<Block> OUTPUT_CAPSULE = BLOCKS.register("output_capsule",
+            () -> new com.madlab.block.OutputCapsuleBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.0F, 1200.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(ContainmentChamberBlock.ACTIVE) ? 11
+                            : state.getValue(ContainmentChamberBlock.POWERED) ? 8 : 2)));
+
     public static final RegistryObject<Block> CONTROL_PANEL = BLOCKS.register("control_panel",
             () -> new ControlPanelBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
@@ -126,9 +135,6 @@ public final class ModBlocks {
                 return new Block(pr);
             }));
         }
-        DECOR.put("output_capsule", BLOCKS.register("output_capsule", () -> new com.madlab.block.OutputCapsuleBlock(
-                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F, 8.0F)
-                        .sound(SoundType.METAL).noOcclusion().lightLevel(s -> 5))));
         DECOR.put("lab_pipe", BLOCKS.register("lab_pipe", () -> new net.minecraft.world.level.block.RotatedPillarBlock(
                 BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F)
                         .sound(SoundType.COPPER).noOcclusion())));

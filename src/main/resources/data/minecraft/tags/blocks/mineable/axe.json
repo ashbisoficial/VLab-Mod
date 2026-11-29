@@ -31,7 +31,6 @@
   "madlab:dna_analyzer",
   "madlab:lab_tile",
   "madlab:lab_tile_dark",
-  "madlab:lab_grate",
-  "madlab:output_capsule"
+  "madlab:lab_grate"
  ]
 }

@@ -20,6 +20,7 @@ public final class ModCreativeTabs {
                     .displayItems((params, output) -> {
                         output.accept(ModItems.FUSION_CORE.get());
                         output.accept(ModItems.CONTAINMENT_CHAMBER.get());
+                        output.accept(ModItems.OUTPUT_CAPSULE.get());
                         output.accept(ModItems.CONTROL_PANEL.get());
                         output.accept(ModItems.LAB_CABLE.get());
                         output.accept(ModItems.MOB_CAPSULE.get());

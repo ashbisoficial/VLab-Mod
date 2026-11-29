@@ -1,68 +1,52 @@
 {
  "variants": {
-  "facing=north,filled=true,open=true": {
-   "model": "madlab:block/decor/output_capsule_open",
-   "y": 0
+  "active=false,filled=false,open=false,powered=false": {
+   "model": "madlab:block/containment_chamber"
   },
-  "facing=north,filled=true,open=false": {
-   "model": "madlab:block/decor/output_capsule",
-   "y": 0
+  "active=false,filled=false,open=false,powered=true": {
+   "model": "madlab:block/containment_chamber_powered"
   },
-  "facing=north,filled=false,open=true": {
-   "model": "madlab:block/decor/output_capsule_open",
-   "y": 0
+  "active=false,filled=false,open=true,powered=false": {
+   "model": "madlab:block/containment_chamber"
   },
-  "facing=north,filled=false,open=false": {
-   "model": "madlab:block/decor/output_capsule",
-   "y": 0
+  "active=false,filled=false,open=true,powered=true": {
+   "model": "madlab:block/containment_chamber_powered"
   },
-  "facing=east,filled=true,open=true": {
-   "model": "madlab:block/decor/output_capsule_open",
-   "y": 90
+  "active=false,filled=true,open=false,powered=false": {
+   "model": "madlab:block/containment_chamber"
   },
-  "facing=east,filled=true,open=false": {
-   "model": "madlab:block/decor/output_capsule",
-   "y": 90
+  "active=false,filled=true,open=false,powered=true": {
+   "model": "madlab:block/containment_chamber_powered"
   },
-  "facing=east,filled=false,open=true": {
-   "model": "madlab:block/decor/output_capsule_open",
-   "y": 90
+  "active=false,filled=true,open=true,powered=false": {
+   "model": "madlab:block/containment_chamber"
   },
-  "facing=east,filled=false,open=false": {
-   "model": "madlab:block/decor/output_capsule",
-   "y": 90
+  "active=false,filled=true,open=true,powered=true": {
+   "model": "madlab:block/containment_chamber_powered"
   },
-  "facing=south,filled=true,open=true": {
-   "model": "madlab:block/decor/output_capsule_open",
-   "y": 180
+  "active=true,filled=false,open=false,powered=false": {
+   "model": "madlab:block/containment_chamber_active"
   },
-  "facing=south,filled=true,open=false": {
-   "model": "madlab:block/decor/output_capsule",
-   "y": 180
+  "active=true,filled=false,open=false,powered=true": {
+   "model": "madlab:block/containment_chamber_active"
   },
-  "facing=south,filled=false,open=true": {
-   "model": "madlab:block/decor/output_capsule_open",
-   "y": 180
+  "active=true,filled=false,open=true,powered=false": {
+   "model": "madlab:block/containment_chamber_active"
   },
-  "facing=south,filled=false,open=false": {
-   "model": "madlab:block/decor/output_capsule",
-   "y": 180
+  "active=true,filled=false,open=true,powered=true": {
+   "model": "madlab:block/containment_chamber_active"
   },
-  "facing=west,filled=true,open=true": {
-   "model": "madlab:block/decor/output_capsule_open",
-   "y": 270
+  "active=true,filled=true,open=false,powered=false": {
+   "model": "madlab:block/containment_chamber_active"
   },
-  "facing=west,filled=true,open=false": {
-   "model": "madlab:block/decor/output_capsule",
-   "y": 270
+  "active=true,filled=true,open=false,powered=true": {
+   "model": "madlab:block/containment_chamber_active"
   },
-  "facing=west,filled=false,open=true": {
-   "model": "madlab:block/decor/output_capsule_open",
-   "y": 270
+  "active=true,filled=true,open=true,powered=false": {
+   "model": "madlab:block/containment_chamber_active"
   },
-  "facing=west,filled=false,open=false": {
-   "model": "madlab:block/decor/output_capsule",
-   "y": 270
+  "active=true,filled=true,open=true,powered=true": {
+   "model": "madlab:block/containment_chamber_active"
   }
  }
 }

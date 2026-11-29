@@ -412,7 +412,7 @@ for n in M:
 
 wj(os.path.join(D, "minecraft", "tags", "blocks", "mineable", "pickaxe_decor.json") if False else
    os.path.join(D, "minecraft", "tags", "blocks", "mineable", "axe.json"),
-   {"replace": False, "values": [f"{MOD}:{n}" for n in list(M) + ["lab_tile", "lab_tile_dark", "lab_grate", "output_capsule"]]})
+   {"replace": False, "values": [f"{MOD}:{n}" for n in list(M) + ["lab_tile", "lab_tile_dark", "lab_grate"]]})
 
 
 # ------------------------------------------------------------ bloques cubo completos
@@ -427,56 +427,6 @@ for n, t in CUBES.items():
        {"type": "minecraft:block", "pools": [{"rolls": 1.0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{n}"}],
                                               "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
-# ------------------------------------------------------------ cápsula de salida (puertas corredizas + botón)
-def t_capsule_glass(img, rnd):
-    img.putpixel((0, 0), (0, 0, 0, 0))
-    for y in range(16):
-        for x in range(16):
-            img.putpixel((x, y), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, 15, 15), outline=(120, 200, 235, 255))
-    for k in range(3, 14, 5):
-        img.putpixel((k, 4), (190, 235, 255, 255)); img.putpixel((k + 1, 5), (190, 235, 255, 255))
-    d.line((2, 2, 5, 2), fill=(220, 245, 255, 255))
-
-
-def t_capsule_door(img, rnd):
-    fill(img, rnd, (150, 158, 168), 5)
-    d = ImageDraw.Draw(img)
-    d.rectangle((0, 0, 15, 15), outline=(80, 86, 98, 255))
-    d.rectangle((3, 3, 12, 8), fill=(0, 0, 0, 0))          # ventanita (se ve el mob)
-    d.rectangle((3, 3, 12, 8), outline=(60, 66, 78, 255))
-    d.line((2, 11, 13, 11), fill=(232, 196, 28, 255)); d.line((2, 12, 13, 12), fill=(30, 30, 30, 255))
-
-
-for n, f in (("capsule_glass", t_capsule_glass), ("capsule_door", t_capsule_door)):
-    tex(n, f, 90)
-
-CAP_BASE = [box((0, 0, 0), (16, 2, 16), "dark"), box((0, 14, 0), (16, 16, 16), "dark"),
-            box((0, 2, 0), (2, 14, 2), "steel"), box((14, 2, 0), (16, 14, 2), "steel"),
-            box((0, 2, 14), (2, 14, 16), "steel"), box((14, 2, 14), (16, 14, 16), "steel"),
-            box((2, 2, 14.2), (14, 14, 15), "capsule_glass"), box((0.2, 2, 2), (1, 14, 14), "capsule_glass"),
-            box((15, 2, 2), (15.8, 14, 14), "capsule_glass"),
-            box((14.3, 6, -0.6), (15.7, 8, 0), "glow"), box((14.3, 10, -0.6), (15.7, 11.4, 0), "liquid_green")]
-CAP_CLOSED = CAP_BASE + [box((2, 2, 1), (8, 14, 2), "capsule_door"), box((8, 2, 1), (14, 14, 2), "capsule_door")]
-CAP_OPEN = CAP_BASE + [box((2, 2, 1), (3.5, 14, 2), "capsule_door"), box((12.5, 2, 1), (14, 14, 2), "capsule_door")]
-for nm_, els in (("output_capsule", CAP_CLOSED), ("output_capsule_open", CAP_OPEN)):
-    fix_zfight(els)
-    texs = {t: f"{MOD}:block/decor/{t}" for t in used(els)}
-    texs["particle"] = f"{MOD}:block/decor/steel"
-    wj(os.path.join(A, "models", "block", "decor", nm_ + ".json"),
-       {"render_type": "minecraft:cutout", "textures": texs, "elements": els})
-wj(os.path.join(A, "models", "item", "output_capsule.json"), {"parent": f"{MOD}:block/decor/output_capsule"})
-st = {}
-for f, r in ROT.items():
-    for filled in ("true", "false"):
-        for op in ("true", "false"):
-            st[f"facing={f},filled={filled},open={op}"] = {
-                "model": f"{MOD}:block/decor/output_capsule" + ("_open" if op == "true" else ""), "y": r}
-wj(os.path.join(A, "blockstates", "output_capsule.json"), {"variants": st})
-wj(os.path.join(D, MOD, "loot_tables", "blocks", "output_capsule.json"),
-   {"type": "minecraft:block", "pools": [{"rolls": 1.0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:output_capsule"}],
-                                          "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
 
 NAMES = {
     "lab_table": ("Mesa de Trabajo", "Lab Work Table"),

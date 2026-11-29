@@ -11,7 +11,11 @@ public enum PartKind implements StringRepresentable {
     GLASS,
     TOP,
     GLOW,
-    PORT;
+    PORT,
+    DOOR_NS,
+    DOOR_EW,
+    BUTTON_NS,
+    BUTTON_EW;
 
     @Override
     public String getSerializedName() {
