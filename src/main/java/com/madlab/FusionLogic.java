@@ -97,41 +97,20 @@ public final class FusionLogic {
         EntityType<?> typeA = optA.get();
         EntityType<?> typeB = optB.get();
 
-        // Cuerpo del híbrido: si solo uno de los dos vuela, el cuerpo es el otro y gana alas.
-        boolean flierA = FusionBehavior.isFlier(typeA);
-        boolean flierB = FusionBehavior.isFlier(typeB);
-        EntityType<?> chosen;
-        if (flierA != flierB) {
-            chosen = flierA ? typeB : typeA;
-        } else {
-            List<EntityType<?>> pool = new ArrayList<>(List.of(typeA, typeB));
-            boolean wantMonster = mode == FusionMode.HOSTILE;
-            List<EntityType<?>> preferred = pool.stream()
-                    .filter(t -> (t.getCategory() == MobCategory.MONSTER) == wantMonster).toList();
-            if (!preferred.isEmpty()) {
-                pool = new ArrayList<>(preferred);
-            }
-            chosen = pool.get(level.random.nextInt(pool.size()));
-        }
+        com.madlab.entity.HybridEntity living = com.madlab.registry.ModEntities.HYBRID.get().create(level);
+        if (living == null) return null;
+        living.setParents(typeA, typeB);
 
-        Entity result = chosen.create(level);
-        if (!(result instanceof LivingEntity living)) return result;
-
-        // Alas y vuelo: el híbrido hereda la capacidad de volar de un padre volador.
-        boolean winged = (flierA || flierB) && !FusionBehavior.isFlier(chosen);
-        if (winged) {
+        // Vuelo: si alguno de los padres vuela, el híbrido también.
+        if (FusionBehavior.isFlier(typeA) || FusionBehavior.isFlier(typeB)) {
             living.addTag(FusionBehavior.TAG_FLY);
             living.setNoGravity(true);
         }
 
-        // Identidad del híbrido: nombre combinado visible, brillo y ataques de ambos padres.
-        // La clave de traducción le dice al cliente si debe dibujarle alas.
-        living.setCustomName(Component.translatable(winged ? "madlab.hybrid.winged" : "madlab.hybrid",
-                typeA.getDescription(), typeB.getDescription()));
+        living.setCustomName(Component.translatable("madlab.hybrid", typeA.getDescription(), typeB.getDescription()));
         living.setCustomNameVisible(true);
-        living.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION,
-                0, false, false));
         FusionBehavior.inheritTraits(living, typeA, typeB);
+        Entity result = living;
 
         Entity parentA = EntityType.create(tagA, level).orElse(null);
         Entity parentB = EntityType.create(tagB, level).orElse(null);

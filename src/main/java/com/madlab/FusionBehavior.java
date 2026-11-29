@@ -71,6 +71,13 @@ public final class FusionBehavior {
             "minecraft:stray", "slow",
             "minecraft:blaze", "fire");
 
+    private static final Map<String, String> ABILITIES = Map.of(
+            "minecraft:creeper", "explode",
+            "minecraft:skeleton", "shoot",
+            "minecraft:stray", "shoot",
+            "minecraft:pillager", "shoot",
+            "minecraft:wither_skeleton", "shoot");
+
     private FusionBehavior() {}
 
     public static boolean isFlier(EntityType<?> type) {
@@ -85,6 +92,10 @@ public final class FusionBehavior {
             String trait = id == null ? null : TRAITS.get(id.toString());
             if (trait != null) {
                 result.addTag(HIT_PREFIX + trait);
+            }
+            String ability = id == null ? null : ABILITIES.get(id.toString());
+            if (ability != null) {
+                result.addTag(HIT_PREFIX + ability);
             }
         }
     }
@@ -160,7 +171,28 @@ public final class FusionBehavior {
         double reach = mob.getBbWidth() * 2.0F + target.getBbWidth();
         boolean inReach = mob.distanceToSqr(target) <= reach * reach;
 
-        if (fly) {
+        Set<String> tags = mob.getTags();
+        boolean shooter = tags.contains(HIT_PREFIX + "shoot");
+        double distSqr = mob.distanceToSqr(target);
+        boolean holdFire = shooter && distSqr <= 100.0 && mob.hasLineOfSight(target);
+        if (shooter && distSqr <= 256.0 && mob.tickCount % 30 == 0 && mob.hasLineOfSight(target)) {
+            net.minecraft.world.entity.projectile.Arrow arrow = new net.minecraft.world.entity.projectile.Arrow(level, mob);
+            double dx = target.getX() - mob.getX();
+            double dy = target.getEyeY() - 1.1 - arrow.getY();
+            double dz = target.getZ() - mob.getZ();
+            arrow.shoot(dx, dy + Math.sqrt(dx * dx + dz * dz) * 0.2, dz, 1.6F, 4.0F);
+            level.addFreshEntity(arrow);
+        }
+        if (tags.contains(HIT_PREFIX + "explode") && inReach) {
+            level.explode(mob, mob.getX(), mob.getY(), mob.getZ(), 2.5F,
+                    net.minecraft.world.level.Level.ExplosionInteraction.MOB);
+            mob.discard();
+            return;
+        }
+
+        if (holdFire) {
+            mob.getNavigation().stop();
+        } else if (fly) {
             flyToward(mob, target);
         } else if (!inReach && mob.tickCount % 5 == 0) {
             mob.getNavigation().moveTo(target, 1.3);

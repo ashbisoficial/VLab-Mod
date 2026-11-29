@@ -22,6 +22,9 @@ public class MadLab {
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModBlockEntities.BLOCK_ENTITIES.register(bus);
+        com.madlab.registry.ModEntities.ENTITIES.register(bus);
+        bus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent ev) ->
+                ev.put(com.madlab.registry.ModEntities.HYBRID.get(), com.madlab.entity.HybridEntity.createAttributes().build()));
         ModCreativeTabs.TABS.register(bus);
     }
 }
