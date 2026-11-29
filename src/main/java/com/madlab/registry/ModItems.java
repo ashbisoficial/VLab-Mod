@@ -38,7 +38,9 @@ public final class ModItems {
 
     static {
         for (java.util.Map.Entry<String, RegistryObject<net.minecraft.world.level.block.Block>> e : ModBlocks.DECOR.entrySet()) {
-            DECOR.add(ITEMS.register(e.getKey(), () -> new BlockItem(e.getValue().get(), new Item.Properties())));
+            DECOR.add(ITEMS.register(e.getKey(), () -> e.getValue().get() instanceof com.madlab.block.BigDecorBlock big
+                    ? new com.madlab.item.BigDecorItem(big, new Item.Properties())
+                    : new BlockItem(e.getValue().get(), new Item.Properties())));
         }
     }
 

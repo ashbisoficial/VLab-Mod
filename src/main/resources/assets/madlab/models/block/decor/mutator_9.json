@@ -1,0 +1,32 @@
+{
+ "textures": {
+  "copper": "madlab:block/decor/copper",
+  "dark": "madlab:block/decor/dark",
+  "glow": "madlab:block/decor/glow",
+  "liquid_purple": "madlab:block/decor/liquid_purple",
+  "steel": "madlab:block/decor/steel",
+  "particle": "madlab:block/decor/steel"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#liquid_purple"
+    },
+    "west": {
+     "texture": "#liquid_purple"
+    }
+   }
+  }
+ ]
+}

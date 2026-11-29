@@ -393,7 +393,115 @@ PART.update({"mutation_tank": "tank", "lab_cage": "steel", "lab_chair": "leather
              "mutator": "steel", "cloner": "tank", "dna_analyzer": "steel"})
 
 for n, els in M.items():
-    model(n, els, used(els), PART[n])
+    if n not in ("lab_table",) or True:
+        model(n, els, used(els), PART[n])
+
+
+# ------------------------------------------------------------ tamaño real (multibloque)
+import json as _json, copy as _copy
+BIG = {  # nombre: (ancho X, alto Y, fondo Z) en bloques; el frente mira al norte
+    "lab_table": (2, 1, 1), "lab_table_tools": (2, 1, 1), "chemical_barrel": (1, 2, 1), "specimen_jar": (1, 2, 1),
+    "tesla_coil": (1, 3, 1), "lab_lamp": (2, 1, 1), "tool_rack": (2, 2, 1), "lab_shelf": (2, 2, 1),
+    "mutation_tank": (3, 4, 3), "lab_cage": (2, 2, 2), "blueprint_board": (3, 2, 1), "gauge_panel": (2, 2, 1),
+    "lab_cabinet": (2, 2, 1), "lab_sink": (2, 1, 1), "cable_spool": (2, 2, 2), "lab_crate": (2, 2, 2),
+    "skull_specimen": (2, 2, 2), "mutator": (3, 3, 3), "cloner": (3, 4, 3), "dna_analyzer": (3, 2, 2),
+}
+
+
+def _ax(f, t, n):
+    S = 16 * n
+    ex = S - 16
+    if n == 1: return f, t
+    k = S / 16
+    if f <= 3 and t >= 13: return f, t + ex
+    if t - f >= 7: return f * k, t * k
+    c = (f + t) / 2
+    if c <= 5: return f, t
+    if c >= 11: return f + ex, t + ex
+    return f + ex / 2, t + ex / 2
+
+
+def autoscale(els, size):
+    out = _copy.deepcopy(els)
+    for e in out:
+        for a in range(3):
+            e["from"][a], e["to"][a] = _ax(e["from"][a], e["to"][a], size[a])
+    return out
+
+
+def cage_elements(W, H, D):
+    SX, SY, SZ = 16 * W, 16 * H, 16 * D
+    els = [box((1, 0, 1), (SX - 1, 2, SZ - 1), "dark"), box((1, SY - 2, 1), (SX - 1, SY, SZ - 1), "dark")]
+    nx, nz = 4 * W + 1, 4 * D + 1
+    for i in range(nx):
+        x = 2 + (SX - 4) * i / (nx - 1)
+        els.append(box((x - 0.5, 2, 1.5), (x + 0.5, SY - 2, 2.5), "steel"))
+        els.append(box((x - 0.5, 2, SZ - 2.5), (x + 0.5, SY - 2, SZ - 1.5), "steel"))
+    for i in range(1, nz - 1):
+        z = 2 + (SZ - 4) * i / (nz - 1)
+        els.append(box((1.5, 2, z - 0.5), (2.5, SY - 2, z + 0.5), "steel"))
+        els.append(box((SX - 2.5, 2, z - 0.5), (SX - 1.5, SY - 2, z + 0.5), "steel"))
+    els.append(box((1, SY * 0.5 - 1, 1), (SX - 1, SY * 0.5, SZ - 1), "steel") if False else box((1, SY - 4, 1), (SX - 1, SY - 2, 2), "steel"))
+    return els
+
+
+def clip_cells(els, size, name):
+    """Devuelve {celda: [elementos recortados]} y {celda: [cajas]} (coordenadas locales 0..16)."""
+    W, H, D = size
+    models, shapes = {}, {}
+    for j in range(H):
+        for k in range(D):
+            for i in range(W):
+                c = i + W * (k + D * j)
+                lo = (i * 16, j * 16, k * 16)
+                outs, boxes = [], []
+                for e in els:
+                    f, t = e["from"], e["to"]
+                    nf = [max(f[a], lo[a]) - lo[a] for a in range(3)]
+                    nt = [min(t[a], lo[a] + 16) - lo[a] for a in range(3)]
+                    if any(nt[a] - nf[a] <= 1e-6 for a in range(3)): continue
+                    faces = {}
+                    for side, (ax, hi) in DIRS.items():
+                        if side not in e["faces"]: continue
+                        cut = (t[ax] > lo[ax] + 16 + 1e-6) if hi else (f[ax] < lo[ax] - 1e-6)
+                        if not cut: faces[side] = e["faces"][side]
+                    if not faces: continue
+                    outs.append({"from": nf, "to": nt, "faces": faces})
+                    boxes.append([round(v, 3) for v in nf + nt])
+                models[c], shapes[c] = outs, boxes
+    return models, shapes
+
+
+SHAPES = {}
+for n, size in BIG.items():
+    els = cage_elements(*size) if n == "lab_cage" else autoscale(M[n], size)
+    fix_zfight(els)
+    BW, BH, BD = size
+    texs = {t: f"{MOD}:block/decor/{t}" for t in used(els)}
+    texs["particle"] = f"{MOD}:block/decor/{PART[n]}"
+    cm, cs = clip_cells(els, size, n)
+    for c, outs in cm.items():
+        wj(os.path.join(A, "models", "block", "decor", f"{n}_{c}.json"), {"textures": texs, "elements": outs})
+    SHAPES[n] = {"size": list(size), "cells": {str(c): v for c, v in cs.items()}}
+    bp = os.path.join(A, "models", "block", "decor", n + ".json")
+    if os.path.exists(bp): os.remove(bp)
+    sc = 16.0 / max(16 * BW, 16 * BH, 16 * BD)
+    small = []
+    for e in els:
+        small.append({"from": [v * sc for v in e["from"]], "to": [v * sc for v in e["to"]], "faces": e["faces"]})
+    wj(os.path.join(A, "models", "item", n + ".json"),
+       {"textures": texs, "elements": small, "display": {
+           "gui": {"rotation": [30, 225, 0], "scale": [0.85, 0.85, 0.85]},
+           "ground": {"scale": [0.5, 0.5, 0.5]}, "fixed": {"scale": [0.8, 0.8, 0.8]},
+           "thirdperson_righthand": {"scale": [0.5, 0.5, 0.5]}, "firstperson_righthand": {"scale": [0.5, 0.5, 0.5]}}})
+    ROT_ = {"north": 0, "east": 90, "south": 180, "west": 270}
+    wj(os.path.join(A, "blockstates", n + ".json"),
+       {"variants": {f"facing={f}": {"model": f"{MOD}:block/decor/{n}_0", "y": r} for f, r in ROT_.items()}})
+    wj(os.path.join(A, "blockstates", n + "_part.json"),
+       {"variants": {f"cell={c},facing={f}": {"model": f"{MOD}:block/decor/" + (f"{n}_{c}" if c < BW * BH * BD else "empty"), "y": r}
+                     for c in range(36) for f, r in ROT_.items()}})
+wj(os.path.join(A, "big_shapes.json"), SHAPES)
+wj(os.path.join(A, "models", "block", "decor", "empty.json"), {"textures": {"particle": f"{MOD}:block/decor/steel"}, "elements": []})
 
 # ------------------------------------------------------------ blockstates
 ROT = {"north": 0, "east": 90, "south": 180, "west": 270}
@@ -403,9 +511,12 @@ for n in M:
             "axis=y": {"model": f"{MOD}:block/decor/{n}"},
             "axis=x": {"model": f"{MOD}:block/decor/{n}", "x": 90, "y": 90},
             "axis=z": {"model": f"{MOD}:block/decor/{n}", "x": 90}}}
+    elif n in BIG:
+        st = None
     else:
         st = {"variants": {f"facing={f}": {"model": f"{MOD}:block/decor/{n}", "y": r} for f, r in ROT.items()}}
-    wj(os.path.join(A, "blockstates", n + ".json"), st)
+    if st is not None:
+        wj(os.path.join(A, "blockstates", n + ".json"), st)
     wj(os.path.join(D, MOD, "loot_tables", "blocks", n + ".json"),
        {"type": "minecraft:block", "pools": [{"rolls": 1.0, "entries": [{"type": "minecraft:item", "name": f"{MOD}:{n}"}],
                                               "conditions": [{"condition": "minecraft:survives_explosion"}]}]})

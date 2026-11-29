@@ -1,0 +1,92 @@
+{
+ "textures": {
+  "dark": "madlab:block/decor/dark",
+  "liquid_green": "madlab:block/decor/liquid_green",
+  "screen": "madlab:block/decor/screen",
+  "steel": "madlab:block/decor/steel",
+  "particle": "madlab:block/decor/steel"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    14,
+    2,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    },
+    "north": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    4.0,
+    12.0
+   ],
+   "to": [
+    13,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    2,
+    3
+   ],
+   "to": [
+    13,
+    5,
+    5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#liquid_green"
+    },
+    "down": {
+     "texture": "#liquid_green"
+    },
+    "north": {
+     "texture": "#liquid_green"
+    },
+    "south": {
+     "texture": "#liquid_green"
+    },
+    "east": {
+     "texture": "#liquid_green"
+    },
+    "west": {
+     "texture": "#liquid_green"
+    }
+   }
+  }
+ ]
+}

@@ -27,7 +27,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.UUID;
 
 /** Máquinas del staff que trabajan con Cápsulas y muestras de ADN. Sin receta. */
-public class MachineBlock extends DecorBlock {
+public class MachineBlock extends BigDecorBlock {
     public enum Kind { MUTATOR, CLONER, ANALYZER }
 
     private static final UUID MUT_HP = UUID.fromString("5b7d0c8e-1111-4a6e-9a11-0a1b2c3d4e01");
@@ -36,8 +36,8 @@ public class MachineBlock extends DecorBlock {
 
     private final Kind kind;
 
-    public MachineBlock(Properties properties, double[][] boxes, Kind kind) {
-        super(properties, boxes);
+    public MachineBlock(Properties properties, BigDecorSpec spec, Kind kind) {
+        super(properties, spec);
         this.kind = kind;
     }
 

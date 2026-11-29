@@ -1,0 +1,58 @@
+{
+ "textures": {
+  "crate": "madlab:block/decor/crate",
+  "hazard": "madlab:block/decor/hazard",
+  "particle": "madlab:block/decor/crate"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "down": {
+     "texture": "#crate"
+    },
+    "north": {
+     "texture": "#crate"
+    },
+    "west": {
+     "texture": "#crate"
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    13.0,
+    0.5
+   ],
+   "to": [
+    16,
+    16.0,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#hazard"
+    },
+    "down": {
+     "texture": "#hazard"
+    },
+    "north": {
+     "texture": "#hazard"
+    },
+    "west": {
+     "texture": "#hazard"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "textures": {
+  "copper": "madlab:block/decor/copper",
+  "wood": "madlab:block/decor/wood",
+  "particle": "madlab:block/decor/copper"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    10,
+    2
+   ],
+   "to": [
+    16,
+    12,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#wood"
+    },
+    "down": {
+     "texture": "#wood"
+    },
+    "north": {
+     "texture": "#wood"
+    },
+    "west": {
+     "texture": "#wood"
+    }
+   }
+  },
+  {
+   "from": [
+    8.0,
+    0,
+    8.0
+   ],
+   "to": [
+    16,
+    4.0,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#copper"
+    },
+    "north": {
+     "texture": "#copper"
+    },
+    "west": {
+     "texture": "#copper"
+    }
+   }
+  }
+ ]
+}

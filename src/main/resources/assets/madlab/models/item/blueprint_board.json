@@ -1,5 +1,108 @@
 {
- "parent": "madlab:block/decor/blueprint_board",
+ "textures": {
+  "blueprint": "madlab:block/decor/blueprint",
+  "dark": "madlab:block/decor/dark",
+  "wood": "madlab:block/decor/wood",
+  "particle": "madlab:block/decor/blueprint"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    16.0,
+    10.666666666666666,
+    5.333333333333333
+   ],
+   "faces": {
+    "north": {
+     "texture": "#blueprint"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    },
+    "west": {
+     "texture": "#dark"
+    },
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    10.0,
+    4.666666666666666
+   ],
+   "to": [
+    16.0,
+    10.666666666666666,
+    5.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#wood"
+    },
+    "south": {
+     "texture": "#wood"
+    },
+    "east": {
+     "texture": "#wood"
+    },
+    "west": {
+     "texture": "#wood"
+    },
+    "up": {
+     "texture": "#wood"
+    },
+    "down": {
+     "texture": "#wood"
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    0.0,
+    4.666666666666666
+   ],
+   "to": [
+    16.0,
+    0.6666666666666666,
+    5.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#wood"
+    },
+    "south": {
+     "texture": "#wood"
+    },
+    "east": {
+     "texture": "#wood"
+    },
+    "west": {
+     "texture": "#wood"
+    },
+    "up": {
+     "texture": "#wood"
+    },
+    "down": {
+     "texture": "#wood"
+    }
+   }
+  }
+ ],
  "display": {
   "gui": {
    "rotation": [
@@ -8,9 +111,9 @@
     0
    ],
    "scale": [
-    0.62,
-    0.62,
-    0.62
+    0.85,
+    0.85,
+    0.85
    ]
   },
   "ground": {
@@ -22,23 +125,23 @@
   },
   "fixed": {
    "scale": [
-    0.7,
-    0.7,
-    0.7
+    0.8,
+    0.8,
+    0.8
    ]
   },
   "thirdperson_righthand": {
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.5,
+    0.5,
+    0.5
    ]
   },
   "firstperson_righthand": {
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.5,
+    0.5,
+    0.5
    ]
   }
  }

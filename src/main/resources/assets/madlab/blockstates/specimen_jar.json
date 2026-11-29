@@ -1,19 +1,19 @@
 {
  "variants": {
   "facing=north": {
-   "model": "madlab:block/decor/specimen_jar",
+   "model": "madlab:block/decor/specimen_jar_0",
    "y": 0
   },
   "facing=east": {
-   "model": "madlab:block/decor/specimen_jar",
+   "model": "madlab:block/decor/specimen_jar_0",
    "y": 90
   },
   "facing=south": {
-   "model": "madlab:block/decor/specimen_jar",
+   "model": "madlab:block/decor/specimen_jar_0",
    "y": 180
   },
   "facing=west": {
-   "model": "madlab:block/decor/specimen_jar",
+   "model": "madlab:block/decor/specimen_jar_0",
    "y": 270
   }
  }

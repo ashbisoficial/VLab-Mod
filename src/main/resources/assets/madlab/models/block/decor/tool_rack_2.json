@@ -1,0 +1,69 @@
+{
+ "textures": {
+  "board": "madlab:block/decor/board",
+  "dark": "madlab:block/decor/dark",
+  "hazard": "madlab:block/decor/hazard",
+  "steel": "madlab:block/decor/steel",
+  "particle": "madlab:block/decor/board"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "north": {
+     "texture": "#board"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "west": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    10,
+    12
+   ],
+   "to": [
+    5,
+    12,
+    14
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  }
+ ]
+}

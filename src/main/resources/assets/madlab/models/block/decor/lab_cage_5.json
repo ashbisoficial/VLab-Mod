@@ -1,0 +1,319 @@
+{
+ "textures": {
+  "dark": "madlab:block/decor/dark",
+  "steel": "madlab:block/decor/steel",
+  "particle": "madlab:block/decor/steel"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    14,
+    1
+   ],
+   "to": [
+    15,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    },
+    "north": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    1.5
+   ],
+   "to": [
+    0.5,
+    13.98,
+    2.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    0,
+    1.5
+   ],
+   "to": [
+    4.0,
+    13.98,
+    2.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    0,
+    1.5
+   ],
+   "to": [
+    7.5,
+    13.98,
+    2.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    10.0,
+    0,
+    1.5
+   ],
+   "to": [
+    11.0,
+    13.98,
+    2.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    0,
+    1.5
+   ],
+   "to": [
+    14.5,
+    13.98,
+    2.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    0,
+    5.0
+   ],
+   "to": [
+    14.5,
+    14,
+    6.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    0,
+    8.5
+   ],
+   "to": [
+    14.5,
+    14,
+    9.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    0,
+    12.0
+   ],
+   "to": [
+    14.5,
+    14,
+    13.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    0,
+    15.5
+   ],
+   "to": [
+    14.5,
+    14,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    1
+   ],
+   "to": [
+    15,
+    14,
+    2
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    }
+   }
+  }
+ ]
+}

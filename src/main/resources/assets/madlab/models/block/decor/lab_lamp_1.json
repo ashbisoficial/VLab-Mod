@@ -1,0 +1,67 @@
+{
+ "textures": {
+  "dark": "madlab:block/decor/dark",
+  "lamp": "madlab:block/decor/lamp",
+  "particle": "madlab:block/decor/lamp"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    14,
+    6
+   ],
+   "to": [
+    15,
+    16,
+    10
+   ],
+   "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    },
+    "north": {
+     "texture": "#dark"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    12,
+    7
+   ],
+   "to": [
+    14,
+    14,
+    9
+   ],
+   "faces": {
+    "up": {
+     "texture": "#lamp"
+    },
+    "down": {
+     "texture": "#lamp"
+    },
+    "north": {
+     "texture": "#lamp"
+    },
+    "south": {
+     "texture": "#lamp"
+    },
+    "east": {
+     "texture": "#lamp"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "textures": {
+  "copper": "madlab:block/decor/copper",
+  "dark": "madlab:block/decor/dark",
+  "gauges": "madlab:block/decor/gauges",
+  "particle": "madlab:block/decor/gauges"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    14
+   ],
+   "to": [
+    15,
+    15,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "north": {
+     "texture": "#gauges"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    }
+   }
+  }
+ ]
+}

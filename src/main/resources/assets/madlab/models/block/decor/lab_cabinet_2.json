@@ -1,0 +1,36 @@
+{
+ "textures": {
+  "cabinet": "madlab:block/decor/cabinet",
+  "dark": "madlab:block/decor/dark",
+  "steel": "madlab:block/decor/steel",
+  "particle": "madlab:block/decor/cabinet"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#cabinet"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  }
+ ]
+}

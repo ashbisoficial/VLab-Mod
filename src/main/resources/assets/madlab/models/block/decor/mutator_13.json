@@ -1,0 +1,11 @@
+{
+ "textures": {
+  "copper": "madlab:block/decor/copper",
+  "dark": "madlab:block/decor/dark",
+  "glow": "madlab:block/decor/glow",
+  "liquid_purple": "madlab:block/decor/liquid_purple",
+  "steel": "madlab:block/decor/steel",
+  "particle": "madlab:block/decor/steel"
+ },
+ "elements": []
+}

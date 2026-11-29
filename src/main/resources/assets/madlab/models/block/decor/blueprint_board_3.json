@@ -1,0 +1,65 @@
+{
+ "textures": {
+  "blueprint": "madlab:block/decor/blueprint",
+  "dark": "madlab:block/decor/dark",
+  "wood": "madlab:block/decor/wood",
+  "particle": "madlab:block/decor/blueprint"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "north": {
+     "texture": "#blueprint"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "west": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14,
+    14
+   ],
+   "to": [
+    16,
+    16,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#wood"
+    },
+    "down": {
+     "texture": "#wood"
+    },
+    "north": {
+     "texture": "#wood"
+    },
+    "south": {
+     "texture": "#wood"
+    },
+    "west": {
+     "texture": "#wood"
+    }
+   }
+  }
+ ]
+}

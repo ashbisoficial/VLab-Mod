@@ -1,0 +1,71 @@
+{
+ "textures": {
+  "liquid_green": "madlab:block/decor/liquid_green",
+  "specimen": "madlab:block/decor/specimen",
+  "steel": "madlab:block/decor/steel",
+  "particle": "madlab:block/decor/specimen"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    14,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    14,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#liquid_green"
+    },
+    "north": {
+     "texture": "#specimen"
+    },
+    "south": {
+     "texture": "#specimen"
+    },
+    "east": {
+     "texture": "#specimen"
+    },
+    "west": {
+     "texture": "#specimen"
+    }
+   }
+  }
+ ]
+}

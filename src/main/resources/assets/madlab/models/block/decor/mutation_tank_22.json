@@ -1,0 +1,9 @@
+{
+ "textures": {
+  "dark": "madlab:block/decor/dark",
+  "steel": "madlab:block/decor/steel",
+  "tank": "madlab:block/decor/tank",
+  "particle": "madlab:block/decor/tank"
+ },
+ "elements": []
+}

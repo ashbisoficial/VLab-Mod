@@ -1,5 +1,75 @@
 {
- "parent": "madlab:block/decor/lab_lamp",
+ "textures": {
+  "dark": "madlab:block/decor/dark",
+  "lamp": "madlab:block/decor/lamp",
+  "particle": "madlab:block/decor/lamp"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    7.0,
+    3.0
+   ],
+   "to": [
+    15.5,
+    8.0,
+    5.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    },
+    "west": {
+     "texture": "#dark"
+    },
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    6.0,
+    3.5
+   ],
+   "to": [
+    15.0,
+    7.0,
+    4.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lamp"
+    },
+    "south": {
+     "texture": "#lamp"
+    },
+    "east": {
+     "texture": "#lamp"
+    },
+    "west": {
+     "texture": "#lamp"
+    },
+    "up": {
+     "texture": "#lamp"
+    },
+    "down": {
+     "texture": "#lamp"
+    }
+   }
+  }
+ ],
  "display": {
   "gui": {
    "rotation": [
@@ -8,9 +78,9 @@
     0
    ],
    "scale": [
-    0.62,
-    0.62,
-    0.62
+    0.85,
+    0.85,
+    0.85
    ]
   },
   "ground": {
@@ -22,23 +92,23 @@
   },
   "fixed": {
    "scale": [
-    0.7,
-    0.7,
-    0.7
+    0.8,
+    0.8,
+    0.8
    ]
   },
   "thirdperson_righthand": {
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.5,
+    0.5,
+    0.5
    ]
   },
   "firstperson_righthand": {
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.5,
+    0.5,
+    0.5
    ]
   }
  }

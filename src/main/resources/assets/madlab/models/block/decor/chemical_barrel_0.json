@@ -1,0 +1,71 @@
+{
+ "textures": {
+  "barrel": "madlab:block/decor/barrel",
+  "dark": "madlab:block/decor/dark",
+  "hazard": "madlab:block/decor/hazard",
+  "particle": "madlab:block/decor/barrel"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "down": {
+     "texture": "#barrel"
+    },
+    "north": {
+     "texture": "#barrel"
+    },
+    "south": {
+     "texture": "#barrel"
+    },
+    "east": {
+     "texture": "#barrel"
+    },
+    "west": {
+     "texture": "#barrel"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    13.0,
+    1.5
+   ],
+   "to": [
+    14.5,
+    16.0,
+    14.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#hazard"
+    },
+    "down": {
+     "texture": "#hazard"
+    },
+    "north": {
+     "texture": "#hazard"
+    },
+    "south": {
+     "texture": "#hazard"
+    },
+    "east": {
+     "texture": "#hazard"
+    },
+    "west": {
+     "texture": "#hazard"
+    }
+   }
+  }
+ ]
+}

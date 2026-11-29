@@ -1,5 +1,108 @@
 {
- "parent": "madlab:block/decor/skull_specimen",
+ "textures": {
+  "bone": "madlab:block/decor/bone",
+  "dark": "madlab:block/decor/dark",
+  "steel": "madlab:block/decor/steel",
+  "particle": "madlab:block/decor/bone"
+ },
+ "elements": [
+  {
+   "from": [
+    4.0,
+    0.0,
+    4.0
+   ],
+   "to": [
+    12.0,
+    1.5,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    },
+    "west": {
+     "texture": "#dark"
+    },
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    5.5,
+    7.5
+   ],
+   "to": [
+    8.5,
+    8.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    12.0,
+    6.5
+   ],
+   "to": [
+    9.5,
+    15.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bone"
+    },
+    "south": {
+     "texture": "#bone"
+    },
+    "east": {
+     "texture": "#bone"
+    },
+    "west": {
+     "texture": "#bone"
+    },
+    "up": {
+     "texture": "#bone"
+    },
+    "down": {
+     "texture": "#bone"
+    }
+   }
+  }
+ ],
  "display": {
   "gui": {
    "rotation": [
@@ -8,9 +111,9 @@
     0
    ],
    "scale": [
-    0.62,
-    0.62,
-    0.62
+    0.85,
+    0.85,
+    0.85
    ]
   },
   "ground": {
@@ -22,23 +125,23 @@
   },
   "fixed": {
    "scale": [
-    0.7,
-    0.7,
-    0.7
+    0.8,
+    0.8,
+    0.8
    ]
   },
   "thirdperson_righthand": {
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.5,
+    0.5,
+    0.5
    ]
   },
   "firstperson_righthand": {
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.5,
+    0.5,
+    0.5
    ]
   }
  }

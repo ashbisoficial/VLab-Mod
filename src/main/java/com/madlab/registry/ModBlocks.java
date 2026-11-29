@@ -84,16 +84,35 @@ public final class ModBlocks {
     /** Bloques decorativos del laboratorio, en orden de pestaña. */
     public static final java.util.Map<String, RegistryObject<Block>> DECOR = new java.util.LinkedHashMap<>();
 
+    /** Piezas (celdas extra) de los decorados multibloque. */
+    public static final java.util.Map<String, RegistryObject<Block>> BIG_PARTS = new java.util.LinkedHashMap<>();
+
     private static void decor(String name, int light, double[]... boxes) {
+        if (com.madlab.block.BigDecorSpec.has(name)) {
+            big(name, light, null, 1.5F, 6.0F);
+            return;
+        }
         DECOR.put(name, BLOCKS.register(name, () -> new com.madlab.block.DecorBlock(
                 BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F)
                         .sound(SoundType.METAL).noOcclusion().lightLevel(s -> light), boxes)));
     }
 
     private static void machine(String name, int light, com.madlab.block.MachineBlock.Kind kind, double[]... boxes) {
-        DECOR.put(name, BLOCKS.register(name, () -> new com.madlab.block.MachineBlock(
-                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F, 8.0F)
-                        .sound(SoundType.METAL).noOcclusion().lightLevel(s -> light), boxes, kind)));
+        big(name, light, kind, 2.0F, 8.0F);
+    }
+
+    private static void big(String name, int light, com.madlab.block.MachineBlock.Kind kind, float hardness, float resist) {
+        final com.madlab.block.BigDecorSpec spec = new com.madlab.block.BigDecorSpec(name);
+        DECOR.put(name, BLOCKS.register(name, () -> {
+            BlockBehaviour.Properties pr = BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(hardness, resist).sound(SoundType.METAL).noOcclusion().lightLevel(s -> light);
+            return kind == null ? new com.madlab.block.BigDecorBlock(pr, spec)
+                    : new com.madlab.block.MachineBlock(pr, spec, kind);
+        }));
+        BIG_PARTS.put(name, BLOCKS.register(name + "_part", () -> new com.madlab.block.BigDecorPartBlock(
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(hardness, resist)
+                        .sound(SoundType.METAL).noOcclusion().lightLevel(s -> light)
+                        .isViewBlocking((st, lv, ps) -> false).isSuffocating((st, lv, ps) -> false), spec)));
     }
 
     static {
