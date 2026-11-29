@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "madlab:block/containment_chamber"
+    },
+    "active=true": {
+      "model": "madlab:block/containment_chamber_active"
+    }
+  }
+}

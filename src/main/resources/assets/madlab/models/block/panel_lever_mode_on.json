@@ -1,0 +1,140 @@
+{
+  "textures": {
+    "metal": "madlab:block/metal",
+    "dark": "madlab:block/metal_dark",
+    "glow": "madlab:block/core_glow",
+    "glass": "madlab:block/chamber_glass",
+    "ctop": "madlab:block/chamber_top",
+    "cable": "madlab:block/cable",
+    "ccore": "madlab:block/cable_core",
+    "ptop": "madlab:block/panel_top",
+    "pfront": "madlab:block/panel_front",
+    "pscreen": "madlab:block/panel_screen",
+    "green": "madlab:block/btn_green",
+    "yellow": "madlab:block/btn_yellow",
+    "red": "madlab:block/btn_red",
+    "lbase": "madlab:block/lever_base",
+    "lstick": "madlab:block/lever_stick",
+    "kred": "madlab:block/lever_knob_red",
+    "kblue": "madlab:block/lever_knob_blue",
+    "lampoff": "madlab:block/lamp_off",
+    "lampon": "madlab:block/lamp_on",
+    "particle": "madlab:block/metal"
+  },
+  "elements": [
+    {
+      "from": [
+        2.0,
+        9,
+        6
+      ],
+      "to": [
+        6.0,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lbase"
+        },
+        "south": {
+          "texture": "#lbase"
+        },
+        "east": {
+          "texture": "#lbase"
+        },
+        "west": {
+          "texture": "#lbase"
+        },
+        "up": {
+          "texture": "#lbase"
+        },
+        "down": {
+          "texture": "#lbase"
+        }
+      }
+    },
+    {
+      "from": [
+        3.25,
+        10,
+        7.25
+      ],
+      "to": [
+        4.75,
+        15,
+        8.75
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lstick"
+        },
+        "south": {
+          "texture": "#lstick"
+        },
+        "east": {
+          "texture": "#lstick"
+        },
+        "west": {
+          "texture": "#lstick"
+        },
+        "up": {
+          "texture": "#lstick"
+        },
+        "down": {
+          "texture": "#lstick"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.0,
+          10,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    },
+    {
+      "from": [
+        2.75,
+        15,
+        6.75
+      ],
+      "to": [
+        5.25,
+        17.25,
+        9.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#kblue"
+        },
+        "south": {
+          "texture": "#kblue"
+        },
+        "east": {
+          "texture": "#kblue"
+        },
+        "west": {
+          "texture": "#kblue"
+        },
+        "up": {
+          "texture": "#kblue"
+        },
+        "down": {
+          "texture": "#kblue"
+        }
+      },
+      "rotation": {
+        "origin": [
+          4.0,
+          10,
+          8
+        ],
+        "axis": "x",
+        "angle": 45
+      }
+    }
+  ]
+}

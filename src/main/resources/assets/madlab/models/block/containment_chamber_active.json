@@ -1,0 +1,8 @@
+{
+  "parent": "madlab:block/containment_chamber",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "glass": "madlab:block/chamber_glass_active",
+    "ctop": "madlab:block/chamber_top_active"
+  }
+}

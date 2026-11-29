@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "running=false": {
+      "model": "madlab:block/fusion_core"
+    },
+    "running=true": {
+      "model": "madlab:block/fusion_core_running"
+    }
+  }
+}
