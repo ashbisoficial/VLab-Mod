@@ -470,20 +470,43 @@ def panel_item_elements():
 
 
 def make_models():
-    # núcleo
+    # controladores (bloque central de la base de cada estructura 5x5x7)
     write_json("models/block/fusion_core.json",
-               model(core_elements(), parent="minecraft:block/block"))
+               model([cube((0, 0, 0), (16, 16, 16), "ccore", {"up": "glow", "down": "dark"})],
+                     parent="minecraft:block/block", particle="metal"))
     write_json("models/block/fusion_core_running.json",
                {"parent": f"{MOD}:block/fusion_core",
                 "textures": {"glow": tex("core_glow_active")}})
-    # cámara (render translúcido por el cristal)
     write_json("models/block/containment_chamber.json",
-               model(chamber_elements(), parent="minecraft:block/block", particle="metal",
-                     extra={"render_type": "minecraft:translucent"}))
+               model([cube((0, 0, 0), (16, 16, 16), "ctop", {"up": "metal", "down": "dark"})],
+                     parent="minecraft:block/block", particle="metal"))
     write_json("models/block/containment_chamber_active.json",
                {"parent": f"{MOD}:block/containment_chamber",
-                "render_type": "minecraft:translucent",
-                "textures": {"glass": tex("chamber_glass_active"), "ctop": tex("chamber_top_active")}})
+                "textures": {"ctop": tex("chamber_top_active")}})
+    # maquetas pequeñas que se ven en el inventario
+    write_json("models/block/fusion_core_item.json",
+               model(core_elements(), parent="minecraft:block/block"))
+    write_json("models/block/containment_chamber_item.json",
+               model(chamber_elements(), parent="minecraft:block/block", particle="metal",
+                     extra={"render_type": "minecraft:translucent"}))
+    # piezas de las estructuras grandes
+    full = (0, 0, 0), (16, 16, 16)
+    write_json("models/block/part_base.json",
+               model([cube(*full, "dark", {"up": "metal"})], particle="dark"))
+    write_json("models/block/part_pillar.json", model([cube(*full, "metal")]))
+    write_json("models/block/part_glass.json",
+               model([cube(*full, "glass")], particle="metal", extra={"render_type": "minecraft:translucent"}))
+    write_json("models/block/part_glass_active.json",
+               {"parent": f"{MOD}:block/part_glass", "render_type": "minecraft:translucent",
+                "textures": {"glass": tex("chamber_glass_active")}})
+    write_json("models/block/part_top.json",
+               model([cube(*full, "metal", {"up": "ctop", "down": "dark"})]))
+    write_json("models/block/part_top_active.json",
+               {"parent": f"{MOD}:block/part_top", "textures": {"ctop": tex("chamber_top_active")}})
+    write_json("models/block/part_glow.json", model([cube(*full, "glow", shade=False)], particle="glow"))
+    write_json("models/block/part_glow_active.json",
+               {"parent": f"{MOD}:block/part_glow", "textures": {"glow": tex("core_glow_active")}})
+    write_json("models/block/part_port.json", model([cube(*full, "ccore")], particle="ccore"))
     # cable
     write_json("models/block/cable_core.json", model(cable_core_elements(), particle="cable"))
     write_json("models/block/cable_arm.json", model(cable_arm_elements(), particle="cable"))
@@ -506,8 +529,8 @@ def make_models():
                model(panel_item_elements(), parent="minecraft:block/block"))
 
     # items
-    write_json("models/item/fusion_core.json", {"parent": f"{MOD}:block/fusion_core"})
-    write_json("models/item/containment_chamber.json", {"parent": f"{MOD}:block/containment_chamber"})
+    write_json("models/item/fusion_core.json", {"parent": f"{MOD}:block/fusion_core_item"})
+    write_json("models/item/containment_chamber.json", {"parent": f"{MOD}:block/containment_chamber_item"})
     write_json("models/item/control_panel.json", {"parent": f"{MOD}:block/control_panel_item"})
     write_json("models/item/lab_cable.json", {"parent": f"{MOD}:block/cable_item"})
     write_json("models/item/mob_capsule.json",
@@ -526,6 +549,13 @@ def make_blockstates():
         "active=false": {"model": f"{MOD}:block/containment_chamber"},
         "active=true": {"model": f"{MOD}:block/containment_chamber_active"},
     }})
+
+    variants = {}
+    for kind in ("base", "pillar", "glass", "top", "glow", "port"):
+        for active in ("false", "true"):
+            name = f"part_{kind}_active" if (active == "true" and kind in ("glass", "top", "glow")) else f"part_{kind}"
+            variants[f"active={active},kind={kind}"] = {"model": f"{MOD}:block/{name}"}
+    write_json("blockstates/lab_structure_part.json", {"variants": variants})
 
     # cable: núcleo + un brazo por cada dirección conectada
     arms = [("north", {}), ("east", {"y": 90}), ("south", {"y": 180}), ("west", {"y": 270}),
@@ -564,6 +594,25 @@ def make_blockstates():
 
 
 # ----------------------------------------------------------------------------
+# DATA (loot tables y tags)
+# ----------------------------------------------------------------------------
+def make_data():
+    droppers = ["fusion_core", "containment_chamber", "control_panel", "lab_cable"]
+    for name in droppers:
+        loot = {"type": "minecraft:block", "pools": [{
+            "rolls": 1.0,
+            "entries": [{"type": "minecraft:item", "name": f"{MOD}:{name}"}],
+            "conditions": [{"condition": "minecraft:survives_explosion"}]}]}
+        p = os.path.join(ROOT, "src", "main", "resources", "data", MOD, "loot_tables", "blocks", name + ".json")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        json.dump(loot, open(p, "w", encoding="utf-8"), indent=2)
+    tag = {"replace": False, "values": [f"{MOD}:{n}" for n in droppers + ["lab_structure_part"]]}
+    p = os.path.join(ROOT, "src", "main", "resources", "data", "minecraft", "tags", "blocks", "mineable", "pickaxe.json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(tag, open(p, "w", encoding="utf-8"), indent=2)
+
+
+# ----------------------------------------------------------------------------
 # IDIOMAS
 # ----------------------------------------------------------------------------
 ES = {
@@ -572,6 +621,8 @@ ES = {
     "block.madlab.containment_chamber": "Cámara de Contención",
     "block.madlab.control_panel": "Panel de Control del Científico",
     "block.madlab.lab_cable": "Cable de Laboratorio",
+    "block.madlab.lab_structure_part": "Estructura del Laboratorio",
+    "msg.madlab.no_space": "No hay espacio: se necesita un área libre de 5x5 y 7 de alto.",
     "item.madlab.mob_capsule": "Cápsula de Captura",
     "tooltip.madlab.capsule_empty": "Vacía. Clic derecho sobre un mob para capturarlo.",
     "tooltip.madlab.capsule_full": "Contiene: %s",
@@ -613,6 +664,8 @@ EN = {
     "block.madlab.containment_chamber": "Containment Chamber",
     "block.madlab.control_panel": "Scientist's Control Panel",
     "block.madlab.lab_cable": "Lab Cable",
+    "block.madlab.lab_structure_part": "Lab Structure",
+    "msg.madlab.no_space": "Not enough room: a free 5x5 area, 7 blocks tall, is required.",
     "item.madlab.mob_capsule": "Capture Capsule",
     "tooltip.madlab.capsule_empty": "Empty. Right-click a mob to capture it.",
     "tooltip.madlab.capsule_full": "Contains: %s",
@@ -661,5 +714,6 @@ if __name__ == "__main__":
     make_textures()
     make_models()
     make_blockstates()
+    make_data()
     make_lang()
     print("Assets generados en", os.path.normpath(ASSETS))

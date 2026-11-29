@@ -1,10 +1,13 @@
 package com.madlab.network;
 
 import com.madlab.block.CableBlock;
+import com.madlab.block.StructurePartBlock;
 import com.madlab.block.WireConnectable;
+import com.madlab.structure.StructureType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -22,16 +25,34 @@ import java.util.Set;
  * atraviesan). Dos máquinas pegadas también quedan conectadas entre sí.
  */
 public final class WireNetwork {
-    public static final int MAX_NODES = 512;
+    public static final int MAX_NODES = 2048;
 
     private WireNetwork() {}
 
+    /**
+     * Devuelve las posiciones de los controladores (núcleo / cámaras) y paneles
+     * alcanzables por cable desde "origin". Un cable puede tocar CUALQUIER pieza
+     * de una estructura grande.
+     */
     public static Set<BlockPos> findMachines(Level level, BlockPos origin) {
         Set<BlockPos> machines = new LinkedHashSet<>();
         Set<BlockPos> visited = new HashSet<>();
+        Set<BlockPos> own = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        visited.add(origin);
-        queue.add(origin);
+
+        StructureType type = StructureType.of(level.getBlockState(origin).getBlock());
+        if (type == null) {
+            own.add(origin);
+        } else {
+            for (BlockPos p : type.positions(origin)) {
+                Block b = level.getBlockState(p).getBlock();
+                if (p.equals(origin) || b instanceof StructurePartBlock) {
+                    own.add(p);
+                }
+            }
+        }
+        visited.addAll(own);
+        queue.addAll(own);
 
         while (!queue.isEmpty() && visited.size() <= MAX_NODES) {
             BlockPos current = queue.poll();
@@ -48,8 +69,14 @@ public final class WireNetwork {
                 visited.add(next);
                 if (nextState.getBlock() instanceof CableBlock) {
                     queue.add(next);
-                } else {
-                    machines.add(next);
+                    continue;
+                }
+                BlockPos target = next;
+                if (nextState.getBlock() instanceof StructurePartBlock) {
+                    target = StructurePartBlock.resolveController(level, next);
+                }
+                if (target != null && !own.contains(target)) {
+                    machines.add(target);
                 }
             }
         }

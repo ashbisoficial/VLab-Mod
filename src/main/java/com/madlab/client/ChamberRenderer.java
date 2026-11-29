@@ -11,8 +11,9 @@ import net.minecraft.world.entity.Entity;
 
 /** Dibuja el mob guardado dentro del tubo de cristal, girando lentamente. */
 public class ChamberRenderer implements BlockEntityRenderer<ContainmentChamberBlockEntity> {
-    /** Alto/ancho útil del interior del tubo, en bloques. */
-    private static final float INNER_SIZE = 0.65F;
+    /** Interior de la cápsula: 3 de ancho y 5 de alto (en bloques). */
+    private static final float INNER_WIDTH = 2.6F;
+    private static final float INNER_HEIGHT = 4.6F;
 
     public ChamberRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -23,12 +24,13 @@ public class ChamberRenderer implements BlockEntityRenderer<ContainmentChamberBl
         Entity entity = chamber.getRenderEntity();
         if (entity == null || chamber.getLevel() == null) return;
 
-        float largest = Math.max(Math.max(entity.getBbWidth(), entity.getBbHeight()), 0.1F);
-        float scale = Math.min(1.0F, INNER_SIZE / largest);
+        float width = Math.max(entity.getBbWidth(), 0.1F);
+        float height = Math.max(entity.getBbHeight(), 0.1F);
+        float scale = Math.min(1.0F, Math.min(INNER_WIDTH / width, INNER_HEIGHT / height));
         float spin = (chamber.getLevel().getGameTime() + partialTick) * 2.0F;
 
         pose.pushPose();
-        pose.translate(0.5, 0.15, 0.5);
+        pose.translate(0.5, 1.0, 0.5);
         pose.scale(scale, scale, scale);
         pose.mulPose(Axis.YP.rotationDegrees(spin));
         Minecraft.getInstance().getEntityRenderDispatcher()

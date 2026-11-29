@@ -7,6 +7,7 @@ import com.madlab.block.ControlPanelBlock;
 import com.madlab.block.FusionCoreBlock;
 import com.madlab.network.WireNetwork;
 import com.madlab.registry.ModBlockEntities;
+import com.madlab.structure.StructureType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -83,7 +84,7 @@ public class FusionCoreBlockEntity extends BlockEntity {
         boolean wasRunning = running;
         stop(serverLevel);
         serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, worldPosition.getX() + 0.5,
-                worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5, 25, 0.4, 0.3, 0.4, 0.02);
+                worldPosition.getY() + 3.0, worldPosition.getZ() + 0.5, 40, 0.8, 1.5, 0.8, 0.02);
         serverLevel.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 1.0F, 0.5F);
         serverLevel.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 0.8F);
         return Component.translatable(wasRunning ? "msg.madlab.emergency" : "msg.madlab.emergency_idle");
@@ -117,11 +118,11 @@ public class FusionCoreBlockEntity extends BlockEntity {
         core.progress++;
 
         if (core.progress % 4 == 0) {
-            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 1.0,
-                    pos.getZ() + 0.5, 4, 0.3, 0.3, 0.3, 0.05);
+            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 3.5,
+                    pos.getZ() + 0.5, 8, 0.6, 1.5, 0.6, 0.05);
             for (BlockPos chamberPos : core.chamberPositions) {
                 serverLevel.sendParticles(ParticleTypes.END_ROD, chamberPos.getX() + 0.5,
-                        chamberPos.getY() + 0.5, chamberPos.getZ() + 0.5, 2, 0.2, 0.3, 0.2, 0.01);
+                        chamberPos.getY() + 3.0, chamberPos.getZ() + 0.5, 4, 0.8, 1.5, 0.8, 0.01);
             }
         }
         if (core.progress % 20 == 0) {
@@ -177,6 +178,7 @@ public class FusionCoreBlockEntity extends BlockEntity {
     }
 
     private static void setChamberActive(ServerLevel serverLevel, BlockPos pos, boolean active) {
+        StructureType.CHAMBER.setActive(serverLevel, pos, active);
         BlockState s = serverLevel.getBlockState(pos);
         if (s.getBlock() instanceof ContainmentChamberBlock && s.getValue(ContainmentChamberBlock.ACTIVE) != active) {
             serverLevel.setBlock(pos, s.setValue(ContainmentChamberBlock.ACTIVE, active), 3);
@@ -189,6 +191,7 @@ public class FusionCoreBlockEntity extends BlockEntity {
         if (coreState.getBlock() instanceof FusionCoreBlock && coreState.getValue(FusionCoreBlock.RUNNING) != value) {
             serverLevel.setBlock(worldPosition, coreState.setValue(FusionCoreBlock.RUNNING, value), 3);
         }
+        StructureType.CORE.setActive(serverLevel, worldPosition, value);
         for (BlockPos p : WireNetwork.findMachines(serverLevel, worldPosition)) {
             BlockState s = serverLevel.getBlockState(p);
             if (s.getBlock() instanceof ControlPanelBlock && s.getValue(ControlPanelBlock.RUNNING) != value) {

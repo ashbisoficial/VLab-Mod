@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 import javax.annotation.Nullable;
 
@@ -83,6 +84,11 @@ public class ContainmentChamberBlockEntity extends BlockEntity {
             renderEntity = EntityType.create(mob, level).orElse(null);
         }
         return renderEntity;
+    }
+
+    @Override
+    public AABB getRenderBoundingBox() {
+        return new AABB(worldPosition.offset(-2, 0, -2), worldPosition.offset(3, 7, 3));
     }
 
     private void sync() {

@@ -3,6 +3,7 @@ package com.madlab.registry;
 import com.madlab.MadLab;
 import com.madlab.blockentity.ContainmentChamberBlockEntity;
 import com.madlab.blockentity.FusionCoreBlockEntity;
+import com.madlab.blockentity.StructurePartBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -19,6 +20,10 @@ public final class ModBlockEntities {
     public static final RegistryObject<BlockEntityType<ContainmentChamberBlockEntity>> CHAMBER =
             BLOCK_ENTITIES.register("containment_chamber", () -> BlockEntityType.Builder
                     .of(ContainmentChamberBlockEntity::new, ModBlocks.CONTAINMENT_CHAMBER.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<StructurePartBlockEntity>> STRUCTURE_PART =
+            BLOCK_ENTITIES.register("lab_structure_part", () -> BlockEntityType.Builder
+                    .of(StructurePartBlockEntity::new, ModBlocks.STRUCTURE_PART.get()).build(null));
 
     private ModBlockEntities() {}
 }

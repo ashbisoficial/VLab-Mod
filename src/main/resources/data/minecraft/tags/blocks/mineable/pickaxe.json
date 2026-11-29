@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "madlab:fusion_core",
+    "madlab:containment_chamber",
+    "madlab:control_panel",
+    "madlab:lab_cable",
+    "madlab:lab_structure_part"
+  ]
+}

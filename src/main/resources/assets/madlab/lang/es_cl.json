@@ -4,6 +4,8 @@
   "block.madlab.containment_chamber": "Cámara de Contención",
   "block.madlab.control_panel": "Panel de Control del Científico",
   "block.madlab.lab_cable": "Cable de Laboratorio",
+  "block.madlab.lab_structure_part": "Estructura del Laboratorio",
+  "msg.madlab.no_space": "No hay espacio: se necesita un área libre de 5x5 y 7 de alto.",
   "item.madlab.mob_capsule": "Cápsula de Captura",
   "tooltip.madlab.capsule_empty": "Vacía. Clic derecho sobre un mob para capturarlo.",
   "tooltip.madlab.capsule_full": "Contiene: %s",

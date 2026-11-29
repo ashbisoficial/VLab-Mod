@@ -2,6 +2,8 @@ package com.madlab.registry;
 
 import com.madlab.MadLab;
 import com.madlab.item.MobCapsuleItem;
+import com.madlab.item.StructureBlockItem;
+import com.madlab.structure.StructureType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -14,10 +16,10 @@ public final class ModItems {
             DeferredRegister.create(ForgeRegistries.ITEMS, MadLab.MODID);
 
     public static final RegistryObject<Item> FUSION_CORE = ITEMS.register("fusion_core",
-            () -> new BlockItem(ModBlocks.FUSION_CORE.get(), new Item.Properties().rarity(Rarity.EPIC)));
+            () -> new StructureBlockItem(ModBlocks.FUSION_CORE.get(), new Item.Properties().rarity(Rarity.EPIC), StructureType.CORE));
 
     public static final RegistryObject<Item> CONTAINMENT_CHAMBER = ITEMS.register("containment_chamber",
-            () -> new BlockItem(ModBlocks.CONTAINMENT_CHAMBER.get(), new Item.Properties().rarity(Rarity.RARE)));
+            () -> new StructureBlockItem(ModBlocks.CONTAINMENT_CHAMBER.get(), new Item.Properties().rarity(Rarity.RARE), StructureType.CHAMBER));
 
     public static final RegistryObject<Item> CONTROL_PANEL = ITEMS.register("control_panel",
             () -> new BlockItem(ModBlocks.CONTROL_PANEL.get(), new Item.Properties().rarity(Rarity.RARE)));

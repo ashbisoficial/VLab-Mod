@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "active=false,kind=base": {
+      "model": "madlab:block/part_base"
+    },
+    "active=true,kind=base": {
+      "model": "madlab:block/part_base"
+    },
+    "active=false,kind=pillar": {
+      "model": "madlab:block/part_pillar"
+    },
+    "active=true,kind=pillar": {
+      "model": "madlab:block/part_pillar"
+    },
+    "active=false,kind=glass": {
+      "model": "madlab:block/part_glass"
+    },
+    "active=true,kind=glass": {
+      "model": "madlab:block/part_glass_active"
+    },
+    "active=false,kind=top": {
+      "model": "madlab:block/part_top"
+    },
+    "active=true,kind=top": {
+      "model": "madlab:block/part_top_active"
+    },
+    "active=false,kind=glow": {
+      "model": "madlab:block/part_glow"
+    },
+    "active=true,kind=glow": {
+      "model": "madlab:block/part_glow_active"
+    },
+    "active=false,kind=port": {
+      "model": "madlab:block/part_port"
+    },
+    "active=true,kind=port": {
+      "model": "madlab:block/part_port"
+    }
+  }
+}

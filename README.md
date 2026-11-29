@@ -20,6 +20,12 @@ Mod solo para staff: **no tiene crafteos**. Todo sale de la pestaña creativa
 | `madlab:lab_cable` | Cable que une panel, núcleo y cámaras. |
 | `madlab:mob_capsule` | Captura mobs (clic derecho al mob) y los lleva a las cámaras. |
 
+## Estructuras grandes (5x5 de base, 7 de alto)
+El **Núcleo de Fusión** y la **Cámara de Contención** son multibloques: al colocar el item se genera
+toda la estructura sola (el bloque que colocas queda en el centro de la capa de abajo). Hace falta un
+área libre de 5x5x7. El cable se puede conectar a **cualquier parte** de la estructura, y los clics
+(cápsula, mano) funcionan en cualquier pieza. Si rompes una pieza, se desarma todo.
+
 ## Cómo se arma
 Conecta con cables (o pegados) **1 Núcleo + 1 Panel + 2 Cámaras**.
 

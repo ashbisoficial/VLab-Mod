@@ -2,6 +2,7 @@ package com.madlab.block;
 
 import com.madlab.blockentity.FusionCoreBlockEntity;
 import com.madlab.registry.ModBlockEntities;
+import com.madlab.structure.StructureType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -61,5 +62,27 @@ public class FusionCoreBlock extends BaseEntityBlock implements WireConnectable 
             player.displayClientMessage(core.describeStatus(), true);
         }
         return InteractionResult.CONSUME;
+    }
+
+    @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
+        super.onPlace(state, level, pos, oldState, moving);
+        if (!level.isClientSide && !oldState.is(state.getBlock())) {
+            StructureType.CORE.build(level, pos);
+        }
+    }
+
+    @Override
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        StructureType.dismantle(level, StructureType.CORE, pos, pos);
+        super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide) {
+            StructureType.dismantle(level, StructureType.CORE, pos, pos);
+        }
+        super.onRemove(state, level, pos, newState, moving);
     }
 }

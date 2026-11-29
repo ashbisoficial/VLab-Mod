@@ -2,6 +2,7 @@ package com.madlab.block;
 
 import com.madlab.blockentity.ContainmentChamberBlockEntity;
 import com.madlab.item.MobCapsuleItem;
+import com.madlab.structure.StructureType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -100,10 +101,26 @@ public class ContainmentChamberBlock extends BaseEntityBlock implements WireConn
     }
 
     @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moving) {
+        super.onPlace(state, level, pos, oldState, moving);
+        if (!level.isClientSide && !oldState.is(state.getBlock())) {
+            StructureType.CHAMBER.build(level, pos);
+        }
+    }
+
+    @Override
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        StructureType.dismantle(level, StructureType.CHAMBER, pos, pos);
+        super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
-        if (!state.is(newState.getBlock()) && !level.isClientSide
-                && level.getBlockEntity(pos) instanceof ContainmentChamberBlockEntity chamber) {
-            chamber.releaseMob();
+        if (!state.is(newState.getBlock()) && !level.isClientSide) {
+            if (level.getBlockEntity(pos) instanceof ContainmentChamberBlockEntity chamber) {
+                chamber.releaseMob();
+            }
+            StructureType.dismantle(level, StructureType.CHAMBER, pos, pos);
         }
         super.onRemove(state, level, pos, newState, moving);
     }
