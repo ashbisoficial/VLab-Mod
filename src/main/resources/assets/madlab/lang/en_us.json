@@ -54,5 +54,14 @@
   "block.madlab.tool_rack": "Tool Rack",
   "block.madlab.lab_shelf": "Lab Shelf",
   "block.madlab.lab_microscope": "Microscope",
-  "block.madlab.lab_pipe": "Lab Pipe"
+  "block.madlab.lab_pipe": "Lab Pipe",
+  "item.madlab.dna_syringe": "DNA Syringe",
+  "item.madlab.dna_sample": "DNA Sample",
+  "item.madlab.dna_sample.named": "DNA Sample: %s",
+  "tooltip.madlab.syringe": "Right-click a mob to extract its DNA (no damage).",
+  "tooltip.madlab.dna_empty": "Empty sample.",
+  "tooltip.madlab.dna_full": "DNA of: %s. Place it in a containment chamber.",
+  "msg.madlab.dna_taken": "DNA extracted from: %s",
+  "msg.madlab.dna_cooldown": "This mob is still recovering (%s s).",
+  "msg.madlab.dna_invalid": "Cannot extract DNA from this being."
 }

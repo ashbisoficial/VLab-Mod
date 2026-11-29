@@ -39,5 +39,11 @@ public final class ModItems {
         }
     }
 
+    public static final RegistryObject<Item> DNA_SYRINGE = ITEMS.register("dna_syringe",
+            () -> new com.madlab.item.DnaSyringeItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+
+    public static final RegistryObject<Item> DNA_SAMPLE = ITEMS.register("dna_sample",
+            () -> new com.madlab.item.DnaSampleItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+
     private ModItems() {}
 }

@@ -54,5 +54,14 @@
   "block.madlab.tool_rack": "Panel de Herramientas",
   "block.madlab.lab_shelf": "Estantería de Laboratorio",
   "block.madlab.lab_microscope": "Microscopio",
-  "block.madlab.lab_pipe": "Tubería de Laboratorio"
+  "block.madlab.lab_pipe": "Tubería de Laboratorio",
+  "item.madlab.dna_syringe": "Jeringa de ADN",
+  "item.madlab.dna_sample": "Muestra de ADN",
+  "item.madlab.dna_sample.named": "Muestra de ADN: %s",
+  "tooltip.madlab.syringe": "Clic derecho sobre un mob para extraer su ADN (no le hace daño).",
+  "tooltip.madlab.dna_empty": "Muestra sin datos.",
+  "tooltip.madlab.dna_full": "ADN de: %s. Se mete en una cámara de contención.",
+  "msg.madlab.dna_taken": "ADN extraído de: %s",
+  "msg.madlab.dna_cooldown": "Este mob aún se recupera (%s s).",
+  "msg.madlab.dna_invalid": "No se puede extraer ADN de este ser."
 }
