@@ -38,5 +38,6 @@
   "msg.madlab.fusion_done": "Fusion complete!",
   "msg.madlab.fusion_pending": "Fusion failed (no free space around the core). The mobs remain in their chambers.",
   "msg.madlab.status_idle": "Core idle.",
+  "msg.madlab.network_info": "Network: %s chambers (%s with a mob), %s panels.",
   "msg.madlab.status_running": "Fusing... %s%% (mode %s)"
 }

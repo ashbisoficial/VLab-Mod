@@ -38,5 +38,6 @@
   "msg.madlab.fusion_done": "¡Fusión completada!",
   "msg.madlab.fusion_pending": "No se pudo completar la fusión (no hay espacio libre alrededor del núcleo). Los mobs siguen en sus cámaras.",
   "msg.madlab.status_idle": "Núcleo en reposo.",
+  "msg.madlab.network_info": "Red: %s cámaras (%s con mob), %s paneles.",
   "msg.madlab.status_running": "Fusionando... %s%% (modo %s)"
 }

@@ -101,9 +101,21 @@ public class FusionCoreBlockEntity extends BlockEntity {
     }
 
     public Component describeStatus() {
-        if (!running) return Component.translatable("msg.madlab.status_idle");
-        int percent = Math.min(100, progress * 100 / FUSION_TICKS);
-        return Component.translatable("msg.madlab.status_running", percent, mode.displayName());
+        Component base;
+        if (!running) {
+            base = Component.translatable("msg.madlab.status_idle");
+        } else {
+            int percent = Math.min(100, progress * 100 / FUSION_TICKS);
+            base = Component.translatable("msg.madlab.status_running", percent, mode.displayName());
+        }
+        if (level == null) return base;
+        List<ContainmentChamberBlockEntity> chambers =
+                WireNetwork.findBlockEntities(level, worldPosition, ContainmentChamberBlockEntity.class);
+        long withMob = chambers.stream().filter(ContainmentChamberBlockEntity::hasMob).count();
+        long panels = WireNetwork.findMachines(level, worldPosition).stream()
+                .filter(p -> level.getBlockState(p).getBlock() instanceof ControlPanelBlock).count();
+        return Component.empty().append(base).append(" ")
+                .append(Component.translatable("msg.madlab.network_info", chambers.size(), withMob, panels));
     }
 
     // ------------------------------------------------------------------ tick

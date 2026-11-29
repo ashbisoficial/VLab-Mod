@@ -708,6 +708,7 @@ ES = {
     "msg.madlab.fusion_done": "¡Fusión completada!",
     "msg.madlab.fusion_pending": "No se pudo completar la fusión (no hay espacio libre alrededor del núcleo). Los mobs siguen en sus cámaras.",
     "msg.madlab.status_idle": "Núcleo en reposo.",
+    "msg.madlab.network_info": "Red: %s cámaras (%s con mob), %s paneles.",
     "msg.madlab.status_running": "Fusionando... %s%% (modo %s)",
 }
 
@@ -751,6 +752,7 @@ EN = {
     "msg.madlab.fusion_done": "Fusion complete!",
     "msg.madlab.fusion_pending": "Fusion failed (no free space around the core). The mobs remain in their chambers.",
     "msg.madlab.status_idle": "Core idle.",
+    "msg.madlab.network_info": "Network: %s chambers (%s with a mob), %s panels.",
     "msg.madlab.status_running": "Fusing... %s%% (mode %s)",
 }
 

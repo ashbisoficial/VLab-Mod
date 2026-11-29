@@ -64,8 +64,28 @@ public class StructurePartBlock extends BaseEntityBlock implements WireConnectab
     @Nullable
     public static BlockPos resolveController(BlockGetter level, BlockPos pos) {
         BlockPos ctrl = controllerOf(level, pos);
-        if (ctrl == null) return null;
-        return StructureType.of(level.getBlockState(ctrl).getBlock()) != null ? ctrl : null;
+        if (ctrl != null && StructureType.of(level.getBlockState(ctrl).getBlock()) != null) {
+            return ctrl;
+        }
+        // Respaldo: buscar el controlador por geometría y autocorregir la pieza.
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof StructurePartBlock)) return null;
+        PartKind kind = state.getValue(KIND);
+        for (int dy = 0; dy < StructureType.HEIGHT; dy++) {
+            for (int dx = -StructureType.RADIUS; dx <= StructureType.RADIUS; dx++) {
+                for (int dz = -StructureType.RADIUS; dz <= StructureType.RADIUS; dz++) {
+                    BlockPos candidate = pos.offset(-dx, -dy, -dz);
+                    StructureType type = StructureType.of(level.getBlockState(candidate).getBlock());
+                    if (type != null && type.kindAt(dx, dy, dz) == kind) {
+                        if (level.getBlockEntity(pos) instanceof StructurePartBlockEntity part) {
+                            part.setController(candidate);
+                        }
+                        return candidate;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     @Override
