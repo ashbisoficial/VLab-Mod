@@ -29,7 +29,7 @@ public final class ClientSetup {
     @SuppressWarnings({"unchecked", "rawtypes"})
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
         ModelPart root = event.getEntityModels().bakeLayer(HybridWingsLayer.LAYER);
-        for (EntityType<?> type : event.getEntityTypes()) {
+        for (EntityType<?> type : net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValues()) {
             EntityRenderer<?> renderer = event.getRenderer((EntityType) type);
             if (renderer instanceof LivingEntityRenderer living) {
                 living.addLayer(new HybridWingsLayer(living, root));
