@@ -65,14 +65,43 @@ public final class FusionLogic {
         if (result instanceof Mob mob) {
             mob.setPersistenceRequired();
         }
-        if (!placeNearCore(level, corePos, result)) return null;
-        level.addFreshEntity(result);
+        boolean boss = result instanceof com.madlab.entity.HybridEntity he2 && he2.variant() != null
+                && BOSS.containsKey(he2.variant().id());
+        if (boss) {
+            // Los jefes salen sueltos al lado del núcleo.
+            if (!placeNearCore(level, corePos, result)) return null;
+            level.addFreshEntity(result);
+        } else {
+            // Todos los demás nacen dentro de una cápsula: en una cámara de salida conectada, o en una cápsula en el suelo.
+            result.moveTo(corePos.getX() + 0.5, corePos.getY() + 1.0, corePos.getZ() + 0.5, 0.0F, 0.0F);
+            CompoundTag saved = new CompoundTag();
+            if (!result.save(saved)) return null;
+            saved.remove("UUID");
+            ContainmentChamberBlockEntity output = null;
+            for (ContainmentChamberBlockEntity c : com.madlab.network.WireNetwork
+                    .findBlockEntities(level, corePos, ContainmentChamberBlockEntity.class)) {
+                if (c != chamberA && c != chamberB && !c.hasMob()) {
+                    output = c;
+                    break;
+                }
+            }
+            if (output != null) {
+                output.setMob(saved);
+            } else {
+                net.minecraft.world.item.ItemStack capsule =
+                        new net.minecraft.world.item.ItemStack(com.madlab.registry.ModItems.MOB_CAPSULE.get());
+                com.madlab.item.MobCapsuleItem.setMob(capsule, saved);
+                net.minecraft.world.entity.item.ItemEntity drop = new net.minecraft.world.entity.item.ItemEntity(
+                        level, corePos.getX() + 0.5, corePos.getY() + 2.0, corePos.getZ() + 0.5, capsule);
+                level.addFreshEntity(drop);
+            }
+        }
 
         // Los dos mobs originales se consumen: las cámaras quedan vacías.
         chamberA.setMob(null);
         chamberB.setMob(null);
 
-        level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, result.getX(), result.getY() + 1.0, result.getZ(),
+        level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, corePos.getX() + 0.5, corePos.getY() + 2.0, corePos.getZ() + 0.5,
                 40, 0.5, 0.8, 0.5, 0.3);
         level.playSound(null, corePos, SoundEvents.TOTEM_USE, SoundSource.BLOCKS, 1.0F, 0.8F);
         return result.getDisplayName();
