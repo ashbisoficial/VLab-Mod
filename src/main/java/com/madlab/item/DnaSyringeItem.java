@@ -47,7 +47,7 @@ public class DnaSyringeItem extends Item {
             for (Component line : DnaSampleItem.playerReport(sample)) player.sendSystemMessage(line);
         } else if (target instanceof com.madlab.entity.HybridEntity hy) {
             sample = DnaSampleItem.ofHybrid(com.madlab.registry.ModItems.DNA_SAMPLE.get(),
-                    hy.parentA(), hy.parentB(), hy.variantId());
+                    hy.parentAId(), hy.parentBId(), hy.variantId());
         } else if (id.getNamespace().equals("madlab")) {
             player.displayClientMessage(Component.translatable("msg.madlab.dna_invalid"), true);
             return InteractionResult.CONSUME;

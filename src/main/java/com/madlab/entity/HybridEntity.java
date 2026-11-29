@@ -53,13 +53,13 @@ public class HybridEntity extends PathfinderMob {
         refreshDimensions();
     }
 
-    @javax.annotation.Nullable
-    public String parentA() { return entityData.get(PARENT_A); }
+    public String parentAId() { return entityData.get(PARENT_A); }
 
-    public String parentB() { return entityData.get(PARENT_B); }
+    public String parentBId() { return entityData.get(PARENT_B); }
 
     public String variantId() { return entityData.get(VARIANT); }
 
+    @javax.annotation.Nullable
     public HybridModels.Variant variant() {
         return HybridModels.byId(entityData.get(VARIANT));
     }

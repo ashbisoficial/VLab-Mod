@@ -132,7 +132,7 @@ public class MachineBlock extends BigDecorBlock {
                 var v = hy.variant();
                 title = Component.literal(v == null ? hy.variantId() : v.name());
                 line(lines, Component.translatable("scan.madlab.hybrid"));
-                line(lines, Component.translatable("scan.madlab.parents", parentName(hy.parentA()), parentName(hy.parentB())));
+                line(lines, Component.translatable("scan.madlab.parents", parentName(hy.parentAId()), parentName(hy.parentBId())));
                 if (v != null) line(lines, Component.translatable(v.useful() ? "scan.madlab.useful" : "scan.madlab.hostile"));
             } else {
                 line(lines, Component.translatable("scan.madlab.species", mob.getType().getDescription()));
