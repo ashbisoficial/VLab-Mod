@@ -48,5 +48,13 @@ public final class ModItems {
     public static final RegistryObject<Item> HONEY_MILK_BUCKET = ITEMS.register("honey_milk_bucket",
             () -> new com.madlab.item.HoneyMilkBucketItem(new Item.Properties().stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET)));
 
+    public static final RegistryObject<Item> HONEY_COOKIE = ITEMS.register("honey_cookie",
+            () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder()
+                    .nutrition(3).saturationMod(0.5F).fast().build())));
+
+    public static final RegistryObject<Item> MUTANT_NECTAR = ITEMS.register("mutant_nectar",
+            () -> new com.madlab.item.MutantNectarItem(new Item.Properties().stacksTo(16)
+                    .craftRemainder(net.minecraft.world.item.Items.GLASS_BOTTLE)));
+
     private ModItems() {}
 }

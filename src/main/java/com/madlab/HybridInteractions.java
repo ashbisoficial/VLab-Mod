@@ -61,6 +61,18 @@ public final class HybridInteractions {
             }
             return;
         }
+        // Híbridos con alas de abeja + botella de vidrio -> néctar mutante
+        if ((id.equals("cerdeja") || id.equals("vacabeja") || id.equals("zorrabeja") || id.equals("aranabeja"))
+                && held.is(Items.GLASS_BOTTLE)) {
+            finish(event, e, player, hand, held);
+            if (ready(e, "madlab_nectar", 20 * 240)) {
+                e.playSound(SoundEvents.BOTTLE_FILL, 1.0F, 1.0F);
+                give(player, hand, held, new ItemStack(ModItems.MUTANT_NECTAR.get()));
+            } else {
+                player.displayClientMessage(Component.translatable("msg.madlab.not_yet"), true);
+            }
+            return;
+        }
         // Cerdeja / Zorrabeja / Arañabeja + tijeras -> panal
         if ((id.equals("cerdeja") || id.equals("zorrabeja") || id.equals("aranabeja")) && held.is(Items.SHEARS)) {
             finish(event, e, player, hand, held);

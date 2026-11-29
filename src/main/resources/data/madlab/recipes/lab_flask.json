@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " S ",
+  "GGG",
+  "GGG"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:stick"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  }
+ },
+ "result": {
+  "item": "madlab:lab_flask",
+  "count": 1
+ }
+}

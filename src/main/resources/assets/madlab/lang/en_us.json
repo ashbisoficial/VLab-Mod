@@ -66,5 +66,8 @@
   "msg.madlab.dna_invalid": "Cannot extract DNA from this being.",
   "item.madlab.honey_milk_bucket": "Honeyed Milk Bucket",
   "tooltip.madlab.honey_milk": "Sweet and soothing. Regenerates a little.",
-  "msg.madlab.not_yet": "It can't produce more yet. Wait a bit."
+  "msg.madlab.not_yet": "It can't produce more yet. Wait a bit.",
+  "item.madlab.honey_cookie": "Honey Milk Cookie",
+  "item.madlab.mutant_nectar": "Mutant Nectar",
+  "tooltip.madlab.nectar": "Nectar from a winged hybrid. Grants a little speed."
 }

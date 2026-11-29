@@ -82,3 +82,38 @@ EN2 = {"item.madlab.honey_milk_bucket": "Honeyed Milk Bucket",
 for lang, tr in (("es_es", ES2), ("es_cl", ES2), ("es_mx", ES2), ("es_ar", ES2), ("en_us", EN2)):
     p = os.path.join(A, "lang", lang + ".json"); d = json.load(open(p, encoding="utf-8")); d.update(tr)
     json.dump(d, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+
+# ---- galleta de leche con miel y néctar mutante
+c = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+base, edge, hon = (214, 160, 86), (150, 100, 48), (236, 170, 40)
+for y in range(16):
+    for x in range(16):
+        if (x - 7.5) ** 2 + (y - 7.5) ** 2 <= 36: c.putpixel((x, y), base + (255,))
+        if 30 <= (x - 7.5) ** 2 + (y - 7.5) ** 2 <= 36: c.putpixel((x, y), edge + (255,))
+for (x, y) in ((5, 5), (6, 5), (6, 6), (9, 4), (10, 4), (10, 5), (10, 6), (7, 9), (8, 9), (8, 10), (5, 10)):
+    c.putpixel((x, y), hon + (255,))
+for (x, y) in ((8, 7), (4, 8), (11, 9), (7, 12)): c.putpixel((x, y), edge + (255,))
+save("honey_cookie.png", c)
+
+n = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+gl, nec, glow, cork2 = (205, 230, 240), (176, 90, 230), (240, 190, 255), (150, 100, 60)
+for x in range(6, 10): n.putpixel((x, 1), cork2 + (255,)); n.putpixel((x, 2), cork2 + (255,))
+for y in range(3, 5):
+    for x in (6, 9): n.putpixel((x, y), gl + (255,))
+for y in range(5, 14):
+    w = 2 + min(4, y - 5)
+    for x in range(8 - w, 8 + w):
+        edge_px = x in (8 - w, 7 + w) or y == 13
+        n.putpixel((x, y), (gl if edge_px else nec) + (255,))
+for (x, y) in ((6, 8), (9, 10), (7, 11), (10, 8)): n.putpixel((x, y), glow + (255,))
+save("mutant_nectar.png", n)
+for nm in ("honey_cookie", "mutant_nectar"):
+    json.dump({"parent": "minecraft:item/generated", "textures": {"layer0": f"madlab:item/{nm}"}},
+              open(os.path.join(A, "models", "item", nm + ".json"), "w"), indent=1)
+ES3 = {"item.madlab.honey_cookie": "Galleta de Leche con Miel", "item.madlab.mutant_nectar": "Néctar Mutante",
+       "tooltip.madlab.nectar": "Néctar de un híbrido con alas. Da un poco de velocidad."}
+EN3 = {"item.madlab.honey_cookie": "Honey Milk Cookie", "item.madlab.mutant_nectar": "Mutant Nectar",
+       "tooltip.madlab.nectar": "Nectar from a winged hybrid. Grants a little speed."}
+for lang, tr in (("es_es", ES3), ("es_cl", ES3), ("es_mx", ES3), ("es_ar", ES3), ("en_us", EN3)):
+    p = os.path.join(A, "lang", lang + ".json"); d = json.load(open(p, encoding="utf-8")); d.update(tr)
+    json.dump(d, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)

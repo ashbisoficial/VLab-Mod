@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "PPP"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:glass_bottle"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "item": "madlab:test_tube_rack",
+  "count": 1
+ }
+}

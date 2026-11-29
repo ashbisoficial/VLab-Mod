@@ -25,6 +25,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.MOB_CAPSULE.get());
                         output.accept(ModItems.DNA_SYRINGE.get());
                         output.accept(ModItems.HONEY_MILK_BUCKET.get());
+                        output.accept(ModItems.HONEY_COOKIE.get());
+                        output.accept(ModItems.MUTANT_NECTAR.get());
                         for (RegistryObject<net.minecraft.world.item.Item> item : ModItems.DECOR) {
                             output.accept(item.get());
                         }

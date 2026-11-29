@@ -66,5 +66,8 @@
   "msg.madlab.dna_invalid": "No se puede extraer ADN de este ser.",
   "item.madlab.honey_milk_bucket": "Cubo de Leche con Miel",
   "tooltip.madlab.honey_milk": "Dulce y reconfortante. Regenera un poco.",
-  "msg.madlab.not_yet": "Aún no produce más. Espera un poco."
+  "msg.madlab.not_yet": "Aún no produce más. Espera un poco.",
+  "item.madlab.honey_cookie": "Galleta de Leche con Miel",
+  "item.madlab.mutant_nectar": "Néctar Mutante",
+  "tooltip.madlab.nectar": "Néctar de un híbrido con alas. Da un poco de velocidad."
 }

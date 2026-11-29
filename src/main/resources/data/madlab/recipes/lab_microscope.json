@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " G ",
+  "IGI",
+  "III"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "madlab:lab_microscope",
+  "count": 1
+ }
+}

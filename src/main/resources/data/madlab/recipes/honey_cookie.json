@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WHW"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:wheat"
+  },
+  "H": {
+   "item": "madlab:honey_milk_bucket"
+  }
+ },
+ "result": {
+  "item": "madlab:honey_cookie",
+  "count": 4
+ }
+}
