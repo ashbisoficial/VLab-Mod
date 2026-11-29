@@ -63,5 +63,8 @@
   "tooltip.madlab.dna_full": "DNA of: %s. Place it in a containment chamber.",
   "msg.madlab.dna_taken": "DNA extracted from: %s",
   "msg.madlab.dna_cooldown": "This mob is still recovering (%s s).",
-  "msg.madlab.dna_invalid": "Cannot extract DNA from this being."
+  "msg.madlab.dna_invalid": "Cannot extract DNA from this being.",
+  "item.madlab.honey_milk_bucket": "Honeyed Milk Bucket",
+  "tooltip.madlab.honey_milk": "Sweet and soothing. Regenerates a little.",
+  "msg.madlab.not_yet": "It can't produce more yet. Wait a bit."
 }

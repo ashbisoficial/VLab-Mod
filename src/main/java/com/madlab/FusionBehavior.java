@@ -143,6 +143,9 @@ public final class FusionBehavior {
             mob.setNoGravity(true);
         }
 
+        if (mob instanceof com.madlab.entity.HybridEntity hybrid) {
+            HybridInteractions.passive(hybrid);
+        }
         Set<String> tg = mob.getTags();
         if (tg.contains(HIT_PREFIX + "climb") && mob.horizontalCollision) {
             Vec3 dm = mob.getDeltaMovement();

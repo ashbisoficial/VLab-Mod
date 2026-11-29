@@ -56,3 +56,29 @@ for lang, tr in (("es_es", ES), ("es_cl", ES), ("es_mx", ES), ("es_ar", ES), ("e
     p = os.path.join(A, "lang", lang + ".json"); d = json.load(open(p, encoding="utf-8")); d.update(tr)
     json.dump(d, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 print("dna ok")
+
+# ---- cubo de leche con miel
+b = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+steel2, dark2, milk, honey = (178, 184, 196), (84, 88, 100), (250, 240, 205), (236, 170, 40)
+for x in range(3, 13): b.putpixel((x, 3), dark2 + (255,))
+for x in range(4, 12): b.putpixel((x, 4), milk + (255,))
+for y in range(5, 14):
+    inset = 0 if y < 9 else (1 if y < 12 else 2)
+    for x in range(3 + inset, 13 - inset):
+        edge = x in (3 + inset, 12 - inset)
+        b.putpixel((x, y), (dark2 if edge else steel2) + (255,))
+for x in range(4, 12): b.putpixel((x, 5), milk + (255,))
+for (x, y) in ((5, 5), (6, 5), (6, 6), (9, 5), (10, 5), (10, 6), (10, 7)): b.putpixel((x, y), honey + (255,))
+for x in range(5, 11): b.putpixel((x, 13), dark2 + (255,))
+save("honey_milk_bucket.png", b)
+json.dump({"parent": "minecraft:item/generated", "textures": {"layer0": "madlab:item/honey_milk_bucket"}},
+          open(os.path.join(A, "models", "item", "honey_milk_bucket.json"), "w"), indent=1)
+ES2 = {"item.madlab.honey_milk_bucket": "Cubo de Leche con Miel",
+       "tooltip.madlab.honey_milk": "Dulce y reconfortante. Regenera un poco.",
+       "msg.madlab.not_yet": "Aún no produce más. Espera un poco."}
+EN2 = {"item.madlab.honey_milk_bucket": "Honeyed Milk Bucket",
+       "tooltip.madlab.honey_milk": "Sweet and soothing. Regenerates a little.",
+       "msg.madlab.not_yet": "It can't produce more yet. Wait a bit."}
+for lang, tr in (("es_es", ES2), ("es_cl", ES2), ("es_mx", ES2), ("es_ar", ES2), ("en_us", EN2)):
+    p = os.path.join(A, "lang", lang + ".json"); d = json.load(open(p, encoding="utf-8")); d.update(tr)
+    json.dump(d, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)

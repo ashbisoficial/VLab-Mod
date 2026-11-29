@@ -45,5 +45,8 @@ public final class ModItems {
     public static final RegistryObject<Item> DNA_SAMPLE = ITEMS.register("dna_sample",
             () -> new com.madlab.item.DnaSampleItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 
+    public static final RegistryObject<Item> HONEY_MILK_BUCKET = ITEMS.register("honey_milk_bucket",
+            () -> new com.madlab.item.HoneyMilkBucketItem(new Item.Properties().stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET)));
+
     private ModItems() {}
 }

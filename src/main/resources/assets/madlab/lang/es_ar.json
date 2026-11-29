@@ -63,5 +63,8 @@
   "tooltip.madlab.dna_full": "ADN de: %s. Se mete en una cámara de contención.",
   "msg.madlab.dna_taken": "ADN extraído de: %s",
   "msg.madlab.dna_cooldown": "Este mob aún se recupera (%s s).",
-  "msg.madlab.dna_invalid": "No se puede extraer ADN de este ser."
+  "msg.madlab.dna_invalid": "No se puede extraer ADN de este ser.",
+  "item.madlab.honey_milk_bucket": "Cubo de Leche con Miel",
+  "tooltip.madlab.honey_milk": "Dulce y reconfortante. Regenera un poco.",
+  "msg.madlab.not_yet": "Aún no produce más. Espera un poco."
 }
