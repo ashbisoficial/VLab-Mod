@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:paper"
+  },
+  {
+   "item": "minecraft:blue_dye"
+  },
+  {
+   "item": "minecraft:piston"
+  }
+ ],
+ "result": {
+  "item": "madlab:blueprint_output_capsule",
+  "count": 1
+ }
+}

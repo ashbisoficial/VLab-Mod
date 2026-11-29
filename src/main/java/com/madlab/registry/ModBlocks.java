@@ -84,6 +84,10 @@ public final class ModBlocks {
     /** Bloques decorativos del laboratorio, en orden de pestaña. */
     public static final java.util.Map<String, RegistryObject<Block>> DECOR = new java.util.LinkedHashMap<>();
 
+    public static final RegistryObject<Block> BLUEPRINT = BLOCKS.register("blueprint",
+            () -> new com.madlab.block.BlueprintBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE)
+                    .strength(0.3F).sound(SoundType.WOOL).noOcclusion().noCollission()));
+
     /** Piezas (celdas extra) de los decorados multibloque. */
     public static final java.util.Map<String, RegistryObject<Block>> BIG_PARTS = new java.util.LinkedHashMap<>();
 
@@ -129,7 +133,7 @@ public final class ModBlocks {
         decor("lab_lamp", 15, new double[]{1, 12, 6, 15, 16, 10});
         decor("tool_rack", 0, new double[]{0, 0, 12, 16, 16, 16});
         decor("lab_shelf", 0, new double[]{0, 0, 3, 16, 16, 16});
-        decor("lab_microscope", 0, new double[]{4, 0, 3, 12, 16, 12});
+        machine("lab_microscope", 0, com.madlab.block.MachineBlock.Kind.MICROSCOPE, new double[]{4, 0, 3, 12, 16, 12});
         decor("mutation_tank", 9, new double[]{0, 0, 0, 16, 16, 16});
         decor("lab_cage", 0, new double[]{1, 0, 1, 15, 16, 15});
         decor("lab_chair", 0, new double[]{3, 0, 3, 13, 16, 13});

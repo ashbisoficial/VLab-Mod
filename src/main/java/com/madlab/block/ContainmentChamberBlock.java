@@ -77,9 +77,7 @@ public class ContainmentChamberBlock extends BaseEntityBlock implements WireConn
             if (chamber.hasMob()) {
                 player.displayClientMessage(Component.translatable("msg.madlab.chamber_full"), true);
             } else {
-                CompoundTag tag = new CompoundTag();
-                tag.putString("id", dna);
-                chamber.setMob(tag);
+                chamber.setMob(com.madlab.item.DnaSampleItem.mobTag(held));
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level.playSound(null, pos, SoundEvents.BOTTLE_EMPTY, SoundSource.BLOCKS, 1.0F, 1.2F);
                 player.displayClientMessage(Component.translatable("msg.madlab.inserted", chamber.getMobName()), true);

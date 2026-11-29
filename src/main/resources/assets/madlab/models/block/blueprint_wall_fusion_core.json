@@ -1,0 +1,40 @@
+{
+ "textures": {
+  "plan": "madlab:block/blueprint/fusion_core",
+  "particle": "madlab:block/blueprint/fusion_core"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    15.5
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#plan"
+    },
+    "south": {
+     "texture": "#plan"
+    },
+    "east": {
+     "texture": "#plan"
+    },
+    "west": {
+     "texture": "#plan"
+    },
+    "up": {
+     "texture": "#plan"
+    },
+    "down": {
+     "texture": "#plan"
+    }
+   }
+  }
+ ]
+}

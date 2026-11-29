@@ -404,7 +404,7 @@ BIG = {  # nombre: (ancho X, alto Y, fondo Z) en bloques; el frente mira al nort
     "tesla_coil": (1, 3, 1), "lab_lamp": (2, 1, 1), "tool_rack": (2, 2, 1), "lab_shelf": (2, 2, 1),
     "mutation_tank": (3, 4, 3), "lab_cage": (2, 2, 2), "blueprint_board": (3, 2, 1), "gauge_panel": (2, 2, 1),
     "lab_cabinet": (2, 2, 1), "lab_sink": (2, 1, 1), "cable_spool": (2, 2, 2), "lab_crate": (2, 2, 2),
-    "skull_specimen": (2, 2, 2), "mutator": (3, 3, 3), "cloner": (3, 4, 3), "dna_analyzer": (3, 2, 2),
+    "skull_specimen": (2, 2, 2), "lab_microscope": (1, 1, 1), "mutator": (3, 3, 3), "cloner": (3, 4, 3), "dna_analyzer": (3, 2, 2),
 }
 
 
@@ -601,3 +601,84 @@ def zfight_report():
 
 
 zfight_report()
+
+
+# ------------------------------------------------------------ planos (blueprints) para paredes y mesas
+from PIL import Image as _Img, ImageDraw as _Draw
+PLANS = {"mutator": "spider_eye", "cloner": "egg", "dna_analyzer": "glowstone_dust", "lab_microscope": "spyglass",
+         "mutation_tank": "slime_ball", "lab_cage": "iron_bars", "tesla_coil": "copper_ingot",
+         "containment_chamber": "glass", "fusion_core": "ender_pearl", "control_panel": "lever",
+         "output_capsule": "piston"}
+PLAN_ES = {"mutator": "Mutador", "cloner": "Clonadora", "dna_analyzer": "Analizador de ADN", "lab_microscope": "Microscopio",
+           "mutation_tank": "Tanque de Mutación", "lab_cage": "Jaula", "tesla_coil": "Bobina Tesla",
+           "containment_chamber": "Cámara de Contención", "fusion_core": "Núcleo de Fusión",
+           "control_panel": "Panel de Control", "output_capsule": "Cápsula de Salida"}
+PLAN_EN = {"mutator": "Mutator", "cloner": "Cloner", "dna_analyzer": "DNA Analyzer", "lab_microscope": "Microscope",
+           "mutation_tank": "Mutation Tank", "lab_cage": "Cage", "tesla_coil": "Tesla Coil",
+           "containment_chamber": "Containment Chamber", "fusion_core": "Fusion Core",
+           "control_panel": "Control Panel", "output_capsule": "Output Capsule"}
+
+
+def plan_boxes(n):
+    """Cajas (x1,y1,x2,y2) de la vista frontal, en px del modelo completo."""
+    if n in BIG:
+        els = cage_elements(*BIG[n]) if n == "lab_cage" else autoscale(M[n], BIG[n])
+        return [(e["from"][0], e["from"][1], e["to"][0], e["to"][1]) for e in els]
+    if n == "containment_chamber":
+        return [(0, 0, 80, 16), (0, 96, 80, 112), (0, 16, 8, 96), (72, 16, 80, 96), (8, 16, 72, 96), (30, 50, 50, 56)]
+    if n == "output_capsule":
+        return [(0, 0, 80, 16), (0, 96, 80, 112), (0, 16, 8, 96), (72, 16, 80, 96), (28, 16, 52, 80), (8, 16, 28, 96), (52, 16, 72, 96)]
+    if n == "fusion_core":
+        return [(0, 0, 80, 16), (0, 96, 80, 112), (30, 16, 50, 96), (0, 16, 8, 96), (72, 16, 80, 96), (20, 40, 60, 56)]
+    return [(0, 0, 32, 4), (0, 4, 32, 14), (2, 5, 8, 9), (10, 5, 16, 9), (18, 5, 24, 9), (4, 10, 6, 13), (26, 10, 28, 13)]
+
+
+for pn in PLANS:
+    im = _Img.new("RGBA", (32, 32), (22, 70, 130, 255))
+    d = _Draw.Draw(im)
+    for k in range(0, 32, 4):
+        d.line((k, 0, k, 31), fill=(34, 92, 160, 255)); d.line((0, k, 31, k), fill=(34, 92, 160, 255))
+    d.rectangle((0, 0, 31, 31), outline=(235, 245, 255, 255))
+    d.rectangle((1, 1, 30, 5), fill=(235, 245, 255, 255))
+    for k in range(3, 28, 4): d.line((k, 3, k + 1, 3), fill=(22, 70, 130, 255))
+    bs = plan_boxes(pn)
+    minx = min(b[0] for b in bs); maxx = max(b[2] for b in bs); miny = min(b[1] for b in bs); maxy = max(b[3] for b in bs)
+    sc = min(24.0 / max(maxx - minx, 1), 21.0 / max(maxy - miny, 1))
+    ox = 16 - (maxx - minx) * sc / 2
+    for (x1, y1, x2, y2) in bs:
+        X1 = ox + (x1 - minx) * sc; X2 = ox + (x2 - minx) * sc
+        Y1 = 29 - (y2 - miny) * sc; Y2 = 29 - (y1 - miny) * sc
+        d.rectangle((int(X1), int(Y1), max(int(X1), int(X2) - 1), max(int(Y1), int(Y2) - 1)), outline=(235, 245, 255, 255))
+    os.makedirs(os.path.join(A, "textures", "block", "blueprint"), exist_ok=True)
+    im.save(os.path.join(A, "textures", "block", "blueprint", pn + ".png"))
+    # modelos
+    tx = {"plan": f"{MOD}:block/blueprint/{pn}", "particle": f"{MOD}:block/blueprint/{pn}"}
+    wj(os.path.join(A, "models", "block", f"blueprint_wall_{pn}.json"), {"textures": tx, "elements": [
+        {"from": [0, 0, 15.5], "to": [16, 16, 16], "faces": {"north": {"texture": "#plan"}, "south": {"texture": "#plan"},
+         "east": {"texture": "#plan"}, "west": {"texture": "#plan"}, "up": {"texture": "#plan"}, "down": {"texture": "#plan"}}}]})
+    wj(os.path.join(A, "models", "block", f"blueprint_floor_{pn}.json"), {"textures": tx, "elements": [
+        {"from": [1, 0, 1], "to": [15, 0.6, 15], "faces": {"up": {"texture": "#plan"}, "down": {"texture": "#plan"},
+         "north": {"texture": "#plan"}, "south": {"texture": "#plan"}, "east": {"texture": "#plan"}, "west": {"texture": "#plan"}}}]})
+    wj(os.path.join(A, "models", "item", f"blueprint_{pn}.json"),
+       {"parent": "minecraft:item/generated", "textures": {"layer0": f"{MOD}:block/blueprint/{pn}"}})
+ROTB = {"north": 0, "east": 90, "south": 180, "west": 270}
+vs = {}
+for pn in PLANS:
+    for f, r in ROTB.items():
+        vs[f"facing={f},floor=false,plan={pn}"] = {"model": f"{MOD}:block/blueprint_wall_{pn}", "y": r}
+        vs[f"facing={f},floor=true,plan={pn}"] = {"model": f"{MOD}:block/blueprint_floor_{pn}", "y": r}
+wj(os.path.join(A, "blockstates", "blueprint.json"), {"variants": vs})
+wj(os.path.join(D, MOD, "loot_tables", "blocks", "blueprint.json"), {"type": "minecraft:block", "pools": []})
+for pn, ing in PLANS.items():
+    wj(os.path.join(D, MOD, "recipes", f"blueprint_{pn}.json"),
+       {"type": "minecraft:crafting_shapeless", "category": "misc",
+        "ingredients": [{"item": "minecraft:paper"}, {"item": "minecraft:blue_dye"}, {"item": "minecraft:" + ing}],
+        "result": {"item": f"{MOD}:blueprint_{pn}", "count": 1}})
+for lang in ("es_es", "es_cl", "es_mx", "es_ar", "en_us"):
+    f = os.path.join(A, "lang", lang + ".json")
+    dd = _json.load(open(f, encoding="utf-8"))
+    dd["block.madlab.blueprint"] = "Plano" if lang != "en_us" else "Blueprint"
+    for pn in PLANS:
+        dd[f"item.madlab.blueprint_{pn}"] = (f"Plano: {PLAN_ES[pn]}" if lang != "en_us" else f"Blueprint: {PLAN_EN[pn]}")
+    _json.dump(dd, open(f, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+print("planos", len(PLANS))

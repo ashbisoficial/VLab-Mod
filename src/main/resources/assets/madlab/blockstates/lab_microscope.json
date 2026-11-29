@@ -1,19 +1,19 @@
 {
  "variants": {
   "facing=north": {
-   "model": "madlab:block/decor/lab_microscope",
+   "model": "madlab:block/decor/lab_microscope_0",
    "y": 0
   },
   "facing=east": {
-   "model": "madlab:block/decor/lab_microscope",
+   "model": "madlab:block/decor/lab_microscope_0",
    "y": 90
   },
   "facing=south": {
-   "model": "madlab:block/decor/lab_microscope",
+   "model": "madlab:block/decor/lab_microscope_0",
    "y": 180
   },
   "facing=west": {
-   "model": "madlab:block/decor/lab_microscope",
+   "model": "madlab:block/decor/lab_microscope_0",
    "y": 270
   }
  }

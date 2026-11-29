@@ -26,5 +26,6 @@ public class MadLab {
         bus.addListener((net.minecraftforge.event.entity.EntityAttributeCreationEvent ev) ->
                 ev.put(com.madlab.registry.ModEntities.HYBRID.get(), com.madlab.entity.HybridEntity.createAttributes().build()));
         ModCreativeTabs.TABS.register(bus);
+        com.madlab.network.MadLabNet.init();
     }
 }

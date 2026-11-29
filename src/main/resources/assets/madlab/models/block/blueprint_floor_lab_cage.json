@@ -1,0 +1,40 @@
+{
+ "textures": {
+  "plan": "madlab:block/blueprint/lab_cage",
+  "particle": "madlab:block/blueprint/lab_cage"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    0.6,
+    15
+   ],
+   "faces": {
+    "up": {
+     "texture": "#plan"
+    },
+    "down": {
+     "texture": "#plan"
+    },
+    "north": {
+     "texture": "#plan"
+    },
+    "south": {
+     "texture": "#plan"
+    },
+    "east": {
+     "texture": "#plan"
+    },
+    "west": {
+     "texture": "#plan"
+    }
+   }
+  }
+ ]
+}

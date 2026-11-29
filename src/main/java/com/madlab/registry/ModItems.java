@@ -44,6 +44,16 @@ public final class ModItems {
         }
     }
 
+    /** Planos de las máquinas (se cuelgan en paredes o se apoyan en mesas). */
+    public static final java.util.List<RegistryObject<Item>> BLUEPRINTS = new java.util.ArrayList<>();
+
+    static {
+        for (com.madlab.block.BlueprintBlock.Plan plan : com.madlab.block.BlueprintBlock.Plan.values()) {
+            BLUEPRINTS.add(ITEMS.register("blueprint_" + plan.getSerializedName(), () -> new com.madlab.item.BlueprintItem(
+                    (com.madlab.block.BlueprintBlock) ModBlocks.BLUEPRINT.get(), plan, new Item.Properties())));
+        }
+    }
+
     public static final RegistryObject<Item> DNA_SYRINGE = ITEMS.register("dna_syringe",
             () -> new com.madlab.item.DnaSyringeItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 

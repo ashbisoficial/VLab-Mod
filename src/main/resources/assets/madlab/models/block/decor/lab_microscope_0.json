@@ -17,6 +17,12 @@
     12
    ],
    "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    },
     "north": {
      "texture": "#dark"
     },
@@ -27,12 +33,6 @@
      "texture": "#dark"
     },
     "west": {
-     "texture": "#dark"
-    },
-    "up": {
-     "texture": "#dark"
-    },
-    "down": {
      "texture": "#dark"
     }
    }
@@ -49,6 +49,12 @@
     12
    ],
    "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    },
     "north": {
      "texture": "#steel"
     },
@@ -59,12 +65,6 @@
      "texture": "#steel"
     },
     "west": {
-     "texture": "#steel"
-    },
-    "up": {
-     "texture": "#steel"
-    },
-    "down": {
      "texture": "#steel"
     }
    }
@@ -81,6 +81,12 @@
     8
    ],
    "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    },
     "north": {
      "texture": "#steel"
     },
@@ -91,12 +97,6 @@
      "texture": "#steel"
     },
     "west": {
-     "texture": "#steel"
-    },
-    "up": {
-     "texture": "#steel"
-    },
-    "down": {
      "texture": "#steel"
     }
    }
@@ -113,6 +113,12 @@
     7
    ],
    "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    },
     "north": {
      "texture": "#dark"
     },
@@ -123,12 +129,6 @@
      "texture": "#dark"
     },
     "west": {
-     "texture": "#dark"
-    },
-    "up": {
-     "texture": "#dark"
-    },
-    "down": {
      "texture": "#dark"
     }
    }
@@ -145,6 +145,12 @@
     6
    ],
    "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    },
     "north": {
      "texture": "#dark"
     },
@@ -155,12 +161,6 @@
      "texture": "#dark"
     },
     "west": {
-     "texture": "#dark"
-    },
-    "up": {
-     "texture": "#dark"
-    },
-    "down": {
      "texture": "#dark"
     }
    }
@@ -177,6 +177,12 @@
     10
    ],
    "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    },
     "north": {
      "texture": "#steel"
     },
@@ -187,12 +193,6 @@
      "texture": "#steel"
     },
     "west": {
-     "texture": "#steel"
-    },
-    "up": {
-     "texture": "#steel"
-    },
-    "down": {
      "texture": "#steel"
     }
    }

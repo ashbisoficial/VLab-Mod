@@ -28,9 +28,9 @@ public class DnaSyringeItem extends Item {
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (target.level().isClientSide) return InteractionResult.SUCCESS;
-        if (target instanceof Player || !target.isAlive()) return InteractionResult.PASS;
+        if (!target.isAlive()) return InteractionResult.PASS;
         var id = ForgeRegistries.ENTITY_TYPES.getKey(target.getType());
-        if (id == null || id.getNamespace().equals("madlab")) {
+        if (id == null) {
             player.displayClientMessage(Component.translatable("msg.madlab.dna_invalid"), true);
             return InteractionResult.CONSUME;
         }
@@ -41,7 +41,19 @@ public class DnaSyringeItem extends Item {
             return InteractionResult.CONSUME;
         }
         target.getPersistentData().putLong(COOLDOWN, now + PAUSE_TICKS);
-        ItemStack sample = DnaSampleItem.of(com.madlab.registry.ModItems.DNA_SAMPLE.get(), id.toString());
+        ItemStack sample;
+        if (target instanceof Player victim) {
+            sample = DnaSampleItem.ofPlayer(com.madlab.registry.ModItems.DNA_SAMPLE.get(), victim);
+            for (Component line : DnaSampleItem.playerReport(sample)) player.sendSystemMessage(line);
+        } else if (target instanceof com.madlab.entity.HybridEntity hy) {
+            sample = DnaSampleItem.ofHybrid(com.madlab.registry.ModItems.DNA_SAMPLE.get(),
+                    hy.parentA(), hy.parentB(), hy.variantId());
+        } else if (id.getNamespace().equals("madlab")) {
+            player.displayClientMessage(Component.translatable("msg.madlab.dna_invalid"), true);
+            return InteractionResult.CONSUME;
+        } else {
+            sample = DnaSampleItem.of(com.madlab.registry.ModItems.DNA_SAMPLE.get(), id.toString());
+        }
         if (!player.getInventory().add(sample)) {
             player.drop(sample, false);
         }

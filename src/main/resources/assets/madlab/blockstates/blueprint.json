@@ -1,0 +1,356 @@
+{
+ "variants": {
+  "facing=north,floor=false,plan=mutator": {
+   "model": "madlab:block/blueprint_wall_mutator",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=mutator": {
+   "model": "madlab:block/blueprint_floor_mutator",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=mutator": {
+   "model": "madlab:block/blueprint_wall_mutator",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=mutator": {
+   "model": "madlab:block/blueprint_floor_mutator",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=mutator": {
+   "model": "madlab:block/blueprint_wall_mutator",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=mutator": {
+   "model": "madlab:block/blueprint_floor_mutator",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=mutator": {
+   "model": "madlab:block/blueprint_wall_mutator",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=mutator": {
+   "model": "madlab:block/blueprint_floor_mutator",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=cloner": {
+   "model": "madlab:block/blueprint_wall_cloner",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=cloner": {
+   "model": "madlab:block/blueprint_floor_cloner",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=cloner": {
+   "model": "madlab:block/blueprint_wall_cloner",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=cloner": {
+   "model": "madlab:block/blueprint_floor_cloner",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=cloner": {
+   "model": "madlab:block/blueprint_wall_cloner",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=cloner": {
+   "model": "madlab:block/blueprint_floor_cloner",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=cloner": {
+   "model": "madlab:block/blueprint_wall_cloner",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=cloner": {
+   "model": "madlab:block/blueprint_floor_cloner",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=dna_analyzer": {
+   "model": "madlab:block/blueprint_wall_dna_analyzer",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=dna_analyzer": {
+   "model": "madlab:block/blueprint_floor_dna_analyzer",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=dna_analyzer": {
+   "model": "madlab:block/blueprint_wall_dna_analyzer",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=dna_analyzer": {
+   "model": "madlab:block/blueprint_floor_dna_analyzer",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=dna_analyzer": {
+   "model": "madlab:block/blueprint_wall_dna_analyzer",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=dna_analyzer": {
+   "model": "madlab:block/blueprint_floor_dna_analyzer",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=dna_analyzer": {
+   "model": "madlab:block/blueprint_wall_dna_analyzer",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=dna_analyzer": {
+   "model": "madlab:block/blueprint_floor_dna_analyzer",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=lab_microscope": {
+   "model": "madlab:block/blueprint_wall_lab_microscope",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=lab_microscope": {
+   "model": "madlab:block/blueprint_floor_lab_microscope",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=lab_microscope": {
+   "model": "madlab:block/blueprint_wall_lab_microscope",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=lab_microscope": {
+   "model": "madlab:block/blueprint_floor_lab_microscope",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=lab_microscope": {
+   "model": "madlab:block/blueprint_wall_lab_microscope",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=lab_microscope": {
+   "model": "madlab:block/blueprint_floor_lab_microscope",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=lab_microscope": {
+   "model": "madlab:block/blueprint_wall_lab_microscope",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=lab_microscope": {
+   "model": "madlab:block/blueprint_floor_lab_microscope",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=mutation_tank": {
+   "model": "madlab:block/blueprint_wall_mutation_tank",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=mutation_tank": {
+   "model": "madlab:block/blueprint_floor_mutation_tank",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=mutation_tank": {
+   "model": "madlab:block/blueprint_wall_mutation_tank",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=mutation_tank": {
+   "model": "madlab:block/blueprint_floor_mutation_tank",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=mutation_tank": {
+   "model": "madlab:block/blueprint_wall_mutation_tank",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=mutation_tank": {
+   "model": "madlab:block/blueprint_floor_mutation_tank",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=mutation_tank": {
+   "model": "madlab:block/blueprint_wall_mutation_tank",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=mutation_tank": {
+   "model": "madlab:block/blueprint_floor_mutation_tank",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=lab_cage": {
+   "model": "madlab:block/blueprint_wall_lab_cage",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=lab_cage": {
+   "model": "madlab:block/blueprint_floor_lab_cage",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=lab_cage": {
+   "model": "madlab:block/blueprint_wall_lab_cage",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=lab_cage": {
+   "model": "madlab:block/blueprint_floor_lab_cage",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=lab_cage": {
+   "model": "madlab:block/blueprint_wall_lab_cage",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=lab_cage": {
+   "model": "madlab:block/blueprint_floor_lab_cage",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=lab_cage": {
+   "model": "madlab:block/blueprint_wall_lab_cage",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=lab_cage": {
+   "model": "madlab:block/blueprint_floor_lab_cage",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=tesla_coil": {
+   "model": "madlab:block/blueprint_wall_tesla_coil",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=tesla_coil": {
+   "model": "madlab:block/blueprint_floor_tesla_coil",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=tesla_coil": {
+   "model": "madlab:block/blueprint_wall_tesla_coil",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=tesla_coil": {
+   "model": "madlab:block/blueprint_floor_tesla_coil",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=tesla_coil": {
+   "model": "madlab:block/blueprint_wall_tesla_coil",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=tesla_coil": {
+   "model": "madlab:block/blueprint_floor_tesla_coil",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=tesla_coil": {
+   "model": "madlab:block/blueprint_wall_tesla_coil",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=tesla_coil": {
+   "model": "madlab:block/blueprint_floor_tesla_coil",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=containment_chamber": {
+   "model": "madlab:block/blueprint_wall_containment_chamber",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=containment_chamber": {
+   "model": "madlab:block/blueprint_floor_containment_chamber",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=containment_chamber": {
+   "model": "madlab:block/blueprint_wall_containment_chamber",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=containment_chamber": {
+   "model": "madlab:block/blueprint_floor_containment_chamber",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=containment_chamber": {
+   "model": "madlab:block/blueprint_wall_containment_chamber",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=containment_chamber": {
+   "model": "madlab:block/blueprint_floor_containment_chamber",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=containment_chamber": {
+   "model": "madlab:block/blueprint_wall_containment_chamber",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=containment_chamber": {
+   "model": "madlab:block/blueprint_floor_containment_chamber",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=fusion_core": {
+   "model": "madlab:block/blueprint_wall_fusion_core",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=fusion_core": {
+   "model": "madlab:block/blueprint_floor_fusion_core",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=fusion_core": {
+   "model": "madlab:block/blueprint_wall_fusion_core",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=fusion_core": {
+   "model": "madlab:block/blueprint_floor_fusion_core",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=fusion_core": {
+   "model": "madlab:block/blueprint_wall_fusion_core",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=fusion_core": {
+   "model": "madlab:block/blueprint_floor_fusion_core",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=fusion_core": {
+   "model": "madlab:block/blueprint_wall_fusion_core",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=fusion_core": {
+   "model": "madlab:block/blueprint_floor_fusion_core",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=control_panel": {
+   "model": "madlab:block/blueprint_wall_control_panel",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=control_panel": {
+   "model": "madlab:block/blueprint_floor_control_panel",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=control_panel": {
+   "model": "madlab:block/blueprint_wall_control_panel",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=control_panel": {
+   "model": "madlab:block/blueprint_floor_control_panel",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=control_panel": {
+   "model": "madlab:block/blueprint_wall_control_panel",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=control_panel": {
+   "model": "madlab:block/blueprint_floor_control_panel",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=control_panel": {
+   "model": "madlab:block/blueprint_wall_control_panel",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=control_panel": {
+   "model": "madlab:block/blueprint_floor_control_panel",
+   "y": 270
+  },
+  "facing=north,floor=false,plan=output_capsule": {
+   "model": "madlab:block/blueprint_wall_output_capsule",
+   "y": 0
+  },
+  "facing=north,floor=true,plan=output_capsule": {
+   "model": "madlab:block/blueprint_floor_output_capsule",
+   "y": 0
+  },
+  "facing=east,floor=false,plan=output_capsule": {
+   "model": "madlab:block/blueprint_wall_output_capsule",
+   "y": 90
+  },
+  "facing=east,floor=true,plan=output_capsule": {
+   "model": "madlab:block/blueprint_floor_output_capsule",
+   "y": 90
+  },
+  "facing=south,floor=false,plan=output_capsule": {
+   "model": "madlab:block/blueprint_wall_output_capsule",
+   "y": 180
+  },
+  "facing=south,floor=true,plan=output_capsule": {
+   "model": "madlab:block/blueprint_floor_output_capsule",
+   "y": 180
+  },
+  "facing=west,floor=false,plan=output_capsule": {
+   "model": "madlab:block/blueprint_wall_output_capsule",
+   "y": 270
+  },
+  "facing=west,floor=true,plan=output_capsule": {
+   "model": "madlab:block/blueprint_floor_output_capsule",
+   "y": 270
+  }
+ }
+}
