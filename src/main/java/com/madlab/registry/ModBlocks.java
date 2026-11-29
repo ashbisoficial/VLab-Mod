@@ -72,5 +72,34 @@ public final class ModBlocks {
                         return 0;
                     })));
 
+    /** Bloques decorativos del laboratorio, en orden de pestaña. */
+    public static final java.util.Map<String, RegistryObject<Block>> DECOR = new java.util.LinkedHashMap<>();
+
+    private static void decor(String name, int light, double[]... boxes) {
+        DECOR.put(name, BLOCKS.register(name, () -> new com.madlab.block.DecorBlock(
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F)
+                        .sound(SoundType.METAL).noOcclusion().lightLevel(s -> light), boxes)));
+    }
+
+    static {
+        double[][] table = {{0, 13, 0, 16, 16, 16}, {1, 0, 1, 3, 13, 3}, {13, 0, 1, 15, 13, 3},
+                {1, 0, 13, 3, 13, 15}, {13, 0, 13, 15, 13, 15}};
+        decor("lab_table", 0, table);
+        decor("lab_table_tools", 0, new double[]{0, 8, 0, 16, 16, 16}, new double[]{1, 0, 1, 15, 8, 15});
+        decor("test_tube_rack", 0, new double[]{1, 0, 5, 15, 11, 11});
+        decor("lab_flask", 3, new double[]{3, 0, 3, 13, 15, 13});
+        decor("chemical_barrel", 0, new double[]{2, 0, 2, 14, 16, 14});
+        decor("specimen_jar", 7, new double[]{3, 0, 3, 13, 16, 13});
+        decor("lab_monitor", 5, new double[]{1, 0, 5, 15, 15, 11});
+        decor("tesla_coil", 12, new double[]{4, 0, 4, 12, 16, 12});
+        decor("lab_lamp", 15, new double[]{1, 12, 6, 15, 16, 10});
+        decor("tool_rack", 0, new double[]{0, 0, 12, 16, 16, 16});
+        decor("lab_shelf", 0, new double[]{0, 0, 3, 16, 16, 16});
+        decor("lab_microscope", 0, new double[]{4, 0, 3, 12, 16, 12});
+        DECOR.put("lab_pipe", BLOCKS.register("lab_pipe", () -> new net.minecraft.world.level.block.RotatedPillarBlock(
+                BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5F, 6.0F)
+                        .sound(SoundType.COPPER).noOcclusion())));
+    }
+
     private ModBlocks() {}
 }

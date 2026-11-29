@@ -41,5 +41,18 @@
   "msg.madlab.fusion_pending": "Fusion failed (no free space around the core). The mobs remain in their chambers.",
   "msg.madlab.status_idle": "Core idle.",
   "msg.madlab.network_info": "Network: %s chambers (%s with a mob), %s panels.",
-  "msg.madlab.status_running": "Fusing... %s%% (mode %s)"
+  "msg.madlab.status_running": "Fusing... %s%% (mode %s)",
+  "block.madlab.lab_table": "Lab Work Table",
+  "block.madlab.lab_table_tools": "Table with Tools",
+  "block.madlab.test_tube_rack": "Test Tube Rack",
+  "block.madlab.lab_flask": "Bubbling Flask",
+  "block.madlab.chemical_barrel": "Chemical Barrel",
+  "block.madlab.specimen_jar": "Specimen Jar",
+  "block.madlab.lab_monitor": "Lab Monitor",
+  "block.madlab.tesla_coil": "Tesla Coil",
+  "block.madlab.lab_lamp": "Neon Lamp",
+  "block.madlab.tool_rack": "Tool Rack",
+  "block.madlab.lab_shelf": "Lab Shelf",
+  "block.madlab.lab_microscope": "Microscope",
+  "block.madlab.lab_pipe": "Lab Pipe"
 }

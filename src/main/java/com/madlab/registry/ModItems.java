@@ -30,5 +30,14 @@ public final class ModItems {
     public static final RegistryObject<Item> MOB_CAPSULE = ITEMS.register("mob_capsule",
             () -> new MobCapsuleItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
+    /** Items de los bloques decorativos. */
+    public static final java.util.List<RegistryObject<Item>> DECOR = new java.util.ArrayList<>();
+
+    static {
+        for (java.util.Map.Entry<String, RegistryObject<net.minecraft.world.level.block.Block>> e : ModBlocks.DECOR.entrySet()) {
+            DECOR.add(ITEMS.register(e.getKey(), () -> new BlockItem(e.getValue().get(), new Item.Properties())));
+        }
+    }
+
     private ModItems() {}
 }

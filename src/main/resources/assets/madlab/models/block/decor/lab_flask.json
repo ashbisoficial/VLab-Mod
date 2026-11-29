@@ -1,0 +1,170 @@
+{
+ "textures": {
+  "liquid_green": "madlab:block/decor/liquid_green",
+  "steel": "madlab:block/decor/steel",
+  "wood": "madlab:block/decor/wood",
+  "particle": "madlab:block/decor/liquid_green"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    2,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#liquid_green"
+    },
+    "south": {
+     "texture": "#liquid_green"
+    },
+    "east": {
+     "texture": "#liquid_green"
+    },
+    "west": {
+     "texture": "#liquid_green"
+    },
+    "up": {
+     "texture": "#liquid_green"
+    },
+    "down": {
+     "texture": "#liquid_green"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    2,
+    4
+   ],
+   "to": [
+    12,
+    5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#liquid_green"
+    },
+    "south": {
+     "texture": "#liquid_green"
+    },
+    "east": {
+     "texture": "#liquid_green"
+    },
+    "west": {
+     "texture": "#liquid_green"
+    },
+    "up": {
+     "texture": "#liquid_green"
+    },
+    "down": {
+     "texture": "#liquid_green"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    8,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#liquid_green"
+    },
+    "south": {
+     "texture": "#liquid_green"
+    },
+    "east": {
+     "texture": "#liquid_green"
+    },
+    "west": {
+     "texture": "#liquid_green"
+    },
+    "up": {
+     "texture": "#liquid_green"
+    },
+    "down": {
+     "texture": "#liquid_green"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    8,
+    6.5
+   ],
+   "to": [
+    9.5,
+    13,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    13,
+    6
+   ],
+   "to": [
+    10,
+    15,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#wood"
+    },
+    "south": {
+     "texture": "#wood"
+    },
+    "east": {
+     "texture": "#wood"
+    },
+    "west": {
+     "texture": "#wood"
+    },
+    "up": {
+     "texture": "#wood"
+    },
+    "down": {
+     "texture": "#wood"
+    }
+   }
+  }
+ ]
+}

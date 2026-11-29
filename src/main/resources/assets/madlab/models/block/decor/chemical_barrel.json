@@ -1,0 +1,106 @@
+{
+ "textures": {
+  "barrel": "madlab:block/decor/barrel",
+  "dark": "madlab:block/decor/dark",
+  "hazard": "madlab:block/decor/hazard",
+  "particle": "madlab:block/decor/barrel"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#barrel"
+    },
+    "south": {
+     "texture": "#barrel"
+    },
+    "east": {
+     "texture": "#barrel"
+    },
+    "west": {
+     "texture": "#barrel"
+    },
+    "up": {
+     "texture": "#barrel"
+    },
+    "down": {
+     "texture": "#barrel"
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    5,
+    1.5
+   ],
+   "to": [
+    14.5,
+    8,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#hazard"
+    },
+    "south": {
+     "texture": "#hazard"
+    },
+    "east": {
+     "texture": "#hazard"
+    },
+    "west": {
+     "texture": "#hazard"
+    },
+    "up": {
+     "texture": "#hazard"
+    },
+    "down": {
+     "texture": "#hazard"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    15,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dark"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    },
+    "west": {
+     "texture": "#dark"
+    },
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    }
+   }
+  }
+ ]
+}

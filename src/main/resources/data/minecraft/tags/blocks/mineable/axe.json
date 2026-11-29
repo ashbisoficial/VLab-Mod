@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  "madlab:lab_table",
+  "madlab:lab_table_tools",
+  "madlab:test_tube_rack",
+  "madlab:lab_flask",
+  "madlab:chemical_barrel",
+  "madlab:specimen_jar",
+  "madlab:lab_monitor",
+  "madlab:tesla_coil",
+  "madlab:lab_lamp",
+  "madlab:tool_rack",
+  "madlab:lab_shelf",
+  "madlab:lab_microscope",
+  "madlab:lab_pipe"
+ ]
+}

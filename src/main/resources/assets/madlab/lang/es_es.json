@@ -41,5 +41,18 @@
   "msg.madlab.fusion_pending": "No se pudo completar la fusión (no hay espacio libre alrededor del núcleo). Los mobs siguen en sus cámaras.",
   "msg.madlab.status_idle": "Núcleo en reposo.",
   "msg.madlab.network_info": "Red: %s cámaras (%s con mob), %s paneles.",
-  "msg.madlab.status_running": "Fusionando... %s%% (modo %s)"
+  "msg.madlab.status_running": "Fusionando... %s%% (modo %s)",
+  "block.madlab.lab_table": "Mesa de Trabajo",
+  "block.madlab.lab_table_tools": "Mesa con Herramientas",
+  "block.madlab.test_tube_rack": "Gradilla de Tubos de Ensayo",
+  "block.madlab.lab_flask": "Matraz Burbujeante",
+  "block.madlab.chemical_barrel": "Barril Químico",
+  "block.madlab.specimen_jar": "Frasco de Espécimen",
+  "block.madlab.lab_monitor": "Monitor de Laboratorio",
+  "block.madlab.tesla_coil": "Bobina Tesla",
+  "block.madlab.lab_lamp": "Lámpara de Neón",
+  "block.madlab.tool_rack": "Panel de Herramientas",
+  "block.madlab.lab_shelf": "Estantería de Laboratorio",
+  "block.madlab.lab_microscope": "Microscopio",
+  "block.madlab.lab_pipe": "Tubería de Laboratorio"
 }
