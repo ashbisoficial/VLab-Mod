@@ -163,5 +163,7 @@
   "item.madlab.blueprint_containment_chamber": "Blueprint: Containment Chamber",
   "item.madlab.blueprint_fusion_core": "Blueprint: Fusion Core",
   "item.madlab.blueprint_control_panel": "Blueprint: Control Panel",
-  "item.madlab.blueprint_output_capsule": "Blueprint: Output Capsule"
+  "item.madlab.blueprint_output_capsule": "Blueprint: Output Capsule",
+  "item.madlab.manual": "Laboratory Manual",
+  "tooltip.madlab.manual": "Right click to open the full lab guide."
 }

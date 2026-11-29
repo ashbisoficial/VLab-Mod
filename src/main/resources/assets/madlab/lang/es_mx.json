@@ -163,5 +163,7 @@
   "item.madlab.blueprint_containment_chamber": "Plano: Cámara de Contención",
   "item.madlab.blueprint_fusion_core": "Plano: Núcleo de Fusión",
   "item.madlab.blueprint_control_panel": "Plano: Panel de Control",
-  "item.madlab.blueprint_output_capsule": "Plano: Cápsula de Salida"
+  "item.madlab.blueprint_output_capsule": "Plano: Cápsula de Salida",
+  "item.madlab.manual": "Manual del Laboratorio",
+  "tooltip.madlab.manual": "Clic derecho para abrir la guía completa del laboratorio."
 }

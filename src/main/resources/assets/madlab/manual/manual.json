@@ -1,0 +1,762 @@
+{
+ "blocks": [
+  {
+   "t": "cover",
+   "x": "Manual del Laboratorio del Científico Loco",
+   "sub": "Guía para el staff: todo lo que necesitai saber pa' no andar preguntando"
+  },
+  {
+   "t": "toc"
+  },
+  {
+   "t": "chapter",
+   "x": "1. ¿De qué se trata esto?"
+  },
+  {
+   "t": "p",
+   "x": "Este mod es un laboratorio de científico loco: agarrai dos mobs, los metí en máquinas, y sale un híbrido nuevo con modelo, habilidades y comportamiento propio. Hay 33 combinaciones, 3 jefes y un montón de decoración pa' ambientar."
+  },
+  {
+   "t": "note",
+   "x": "Es de uso EXCLUSIVO del staff. Las máquinas no tienen receta de crafteo. Si le pasai estas cosas a un jugador, es bajo tu responsabilidad."
+  },
+  {
+   "t": "p",
+   "x": "Todo lo del staff sale de la pestaña creativa \"Laboratorio del Científico Loco\" o con /give. Los jugadores solo pueden craftear los ítems nuevos que dan los híbridos (galletas, néctar, etc.) y la decoración que tiene receta, y eso lo vemos más adelante."
+  },
+  {
+   "t": "h",
+   "x": "Lo que vas a aprender"
+  },
+  {
+   "t": "li",
+   "x": [
+    "Armar el laboratorio paso a paso.",
+    "Usar el panel de control.",
+    "Capturar mobs y sacar ADN con la jeringa.",
+    "Fusionar y sacar al híbrido por las puertas de la cápsula.",
+    "Las máquinas con pantalla: Analizador, Mutador, Clonadora y Microscopio.",
+    "La lista completa de combinaciones y qué hace cada híbrido."
+   ]
+  },
+  {
+   "t": "chapter",
+   "x": "2. Los ítems y cómo conseguirlos"
+  },
+  {
+   "t": "p",
+   "x": "Todos están en la pestaña creativa. Si preferí comandos, usa /give @s madlab:<nombre> (los nombres van entre paréntesis)."
+  },
+  {
+   "t": "items",
+   "list": [
+    {
+     "id": "madlab:fusion_core",
+     "x": "Núcleo de Fusión (fusion_core). El cerebro: hace la fusión. Estructura de 5x5x7."
+    },
+    {
+     "id": "madlab:containment_chamber",
+     "x": "Cámara de Contención (containment_chamber). Aquí se mete cada mob. Necesitai 2. También 5x5x7."
+    },
+    {
+     "id": "madlab:output_capsule",
+     "x": "Cápsula de Salida (output_capsule). Aquí nace el híbrido. Tiene puertas corredizas y botones."
+    },
+    {
+     "id": "madlab:control_panel",
+     "x": "Panel de Control (control_panel). Botones y palancas pa' manejar todo."
+    },
+    {
+     "id": "madlab:lab_cable",
+     "x": "Cable de Laboratorio (lab_cable). Une las máquinas entre sí."
+    },
+    {
+     "id": "madlab:mob_capsule",
+     "x": "Cápsula de Captura (mob_capsule). Atrapa mobs vivos y los lleva guardados."
+    },
+    {
+     "id": "madlab:dna_syringe",
+     "x": "Jeringa de ADN (dna_syringe). Saca ADN sin hacerle daño al mob (ni al jugador)."
+    },
+    {
+     "id": "madlab:dna_sample",
+     "x": "Muestra de ADN (dna_sample). Se genera sola con la jeringa; no se saca de la pestaña."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Máquinas con pantalla (sin receta, solo staff):"
+  },
+  {
+   "t": "items",
+   "list": [
+    {
+     "id": "madlab:dna_analyzer",
+     "x": "Analizador de ADN (dna_analyzer). Muestra qué hay adentro de una cápsula o muestra."
+    },
+    {
+     "id": "madlab:mutator",
+     "x": "Mutador (mutator). Le da mutaciones aleatorias al mob."
+    },
+    {
+     "id": "madlab:cloner",
+     "x": "Clonadora (cloner). Copia cápsulas o convierte muestras de ADN en mobs."
+    },
+    {
+     "id": "madlab:lab_microscope",
+     "x": "Microscopio (lab_microscope). Muestra las células sanas e infectadas."
+    }
+   ]
+  },
+  {
+   "t": "chapter",
+   "x": "3. Armar el laboratorio"
+  },
+  {
+   "t": "p",
+   "x": "Necesitai espacio libre. Cada estructura grande ocupa 5x5 de base y 7 de alto, y si no cabe, el mod te avisa y no la coloca."
+  },
+  {
+   "t": "steps",
+   "x": [
+    "Pon el Núcleo de Fusión en el piso. Se arma solo alrededor, en 5x5x7. Tomalo como el centro.",
+    "Pon dos Cámaras de Contención, una a cada lado del núcleo, dejando un par de bloques de distancia.",
+    "Pon la Cápsula de Salida, también con espacio alrededor.",
+    "Pon el Panel de Control cerca del núcleo, donde llegue la mano.",
+    "Conectá todo con Cable de Laboratorio (ver abajo)."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "layout.png",
+   "tw": 300,
+   "th": 190,
+   "cap": "1 Núcleo, 2 y 3 Cámaras, 4 Cápsula de Salida, 5 Panel. Todo unido con cable naranja."
+  },
+  {
+   "t": "h",
+   "x": "Cómo funciona el cable"
+  },
+  {
+   "t": "li",
+   "x": [
+    "Un cable puede tocar CUALQUIER pieza de una estructura grande (no solo el bloque del centro). Lo más cómodo son los puertos naranjos.",
+    "Los cables que se tocan entre sí forman una sola red.",
+    "Máquinas pegadas unas con otras también quedan conectadas.",
+    "Si algo no responde, casi siempre es un cable que no está tocando."
+   ]
+  },
+  {
+   "t": "img",
+   "src": "struct_chamber.png",
+   "tw": 300,
+   "th": 214,
+   "cap": "Cámara o Núcleo visto de frente. El cable se enchufa en el puerto naranja."
+  },
+  {
+   "t": "note",
+   "x": "Ojo: los bloques se rompen de a uno, pero la estructura completa se desarma. Si rompes una pieza, se cae todo el montaje (y te devuelve el ítem)."
+  },
+  {
+   "t": "chapter",
+   "x": "4. El panel de control"
+  },
+  {
+   "t": "p",
+   "x": "Todos los botones y palancas funcionan con clic derecho. Mira el panel de frente, de izquierda a derecha:"
+  },
+  {
+   "t": "img",
+   "src": "panel.png",
+   "tw": 300,
+   "th": 170,
+   "cap": "1 INICIAR (verde), 2 DETENER (amarillo), 3 EMERGENCIA (rojo), 4 palanca ENERGÍA, 5 lámpara de en marcha, 6 palanca MODO."
+  },
+  {
+   "t": "li",
+   "x": [
+    "INICIAR (verde): parte la fusión. Necesita energía y dos cámaras con mob.",
+    "DETENER (amarillo): para la fusión normal. Los mobs se quedan en sus cámaras.",
+    "EMERGENCIA (rojo): corta todo de golpe, con humo y ruido. Úsalo si algo sale mal.",
+    "ENERGÍA (palanca): sin esto prendido no parte nada. Si la apagai en pleno proceso, se cancela la fusión.",
+    "MODO (palanca): útil o hostil. Ojo, no cambia a los 33 híbridos de esta guía: cada uno ya trae su tipo definido. Solo cambia el resultado en las recetas especiales (por ejemplo Cerdo + Zombi) y en parejas sin receta.",
+    "Lámpara: se prende cuando la máquina está trabajando."
+   ]
+  },
+  {
+   "t": "note",
+   "x": "La barra de abajo de la pantalla te va diciendo qué pasa: \"Fusión iniciada\", \"Se necesitan 2 cámaras con mob\", \"Sistema apagado\", etc. Léela, casi siempre trae la respuesta."
+  },
+  {
+   "t": "chapter",
+   "x": "5. Capturar mobs y sacar ADN"
+  },
+  {
+   "t": "h",
+   "x": "Cápsula de Captura"
+  },
+  {
+   "t": "steps",
+   "x": [
+    "Con la cápsula vacía en la mano, clic derecho sobre un mob: queda guardado adentro.",
+    "Pasai a la cámara: clic derecho con la cápsula llena y el mob entra.",
+    "Pa' sacar un mob de una cámara a la cápsula: clic derecho con la cápsula vacía.",
+    "Pa' soltar un mob al suelo: agáchate y clic derecho sobre un bloque. O clic derecho con la mano vacía en la cámara."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "No se pueden capturar jugadores."
+  },
+  {
+   "t": "h",
+   "x": "Jeringa de ADN"
+  },
+  {
+   "t": "p",
+   "x": "Es la forma más cómoda: no necesitai cargar el mob entero."
+  },
+  {
+   "t": "steps",
+   "x": [
+    "Clic derecho con la jeringa sobre un mob vivo. No le hace daño.",
+    "Te llega una Muestra de ADN al inventario.",
+    "Esa muestra se puede meter en una cámara igual que un mob (clic derecho en la cámara)."
+   ]
+  },
+  {
+   "t": "li",
+   "x": [
+    "Funciona con mobs normales, híbridos ya fusionados y jugadores.",
+    "Cada ser vivo queda en pausa 3 minutos después de sacarle ADN.",
+    "La muestra de un híbrido guarda sus padres y su variante."
+   ]
+  },
+  {
+   "t": "h",
+   "x": "ADN de jugadores"
+  },
+  {
+   "t": "p",
+   "x": "Si le sacai ADN a un jugador, te sale su ficha genética: sexo, CI, velocidad, resistencia, suerte y una habilidad especial (a veces ninguna, a veces cualquier cosa rara). Para cada jugador la ficha es siempre la misma."
+  },
+  {
+   "t": "img",
+   "src": "profile.png",
+   "tw": 300,
+   "th": 130,
+   "cap": "Ficha de ejemplo. Se lee en el Analizador o en el Microscopio."
+  },
+  {
+   "t": "note",
+   "x": "Las muestras de jugador no se meten en cámaras ni sirven de ingrediente: son solo pa' mirar y pasarlo bien."
+  },
+  {
+   "t": "chapter",
+   "x": "6. Fusionar paso a paso"
+  },
+  {
+   "t": "img",
+   "src": "flow.png",
+   "tw": 300,
+   "th": 150,
+   "cap": "El recorrido completo."
+  },
+  {
+   "t": "steps",
+   "x": [
+    "Conseguí dos mobs (cápsulas llenas o muestras de ADN).",
+    "Métete una en cada Cámara de Contención (clic derecho). El orden da lo mismo: Cerdo + Abeja es igual que Abeja + Cerdo.",
+    "Revisa que las cámaras, la Cápsula de Salida y el Panel estén unidos por cable al Núcleo.",
+    "En el panel, sube la palanca de ENERGÍA.",
+    "Elige el MODO si te interesa (ver capítulo 4).",
+    "Aprieta INICIAR. Las cámaras se encienden.",
+    "Espera unos 10 segundos. El panel muestra el avance.",
+    "Los dos mobs originales desaparecen y el híbrido nace dentro de la Cápsula de Salida."
+   ]
+  },
+  {
+   "t": "note",
+   "x": "Si no hay Cápsula de Salida conectada, usa cualquier cámara vacía conectada. Y si tampoco hay, el híbrido sale como una cápsula tirada al lado del núcleo."
+  },
+  {
+   "t": "h",
+   "x": "Los JEFES"
+  },
+  {
+   "t": "p",
+   "x": "Wardenraval, Blazeghast y Aracnoendermante son tan grandes que NO nacen en cápsula: salen sueltos al lado del núcleo. Necesitai mucho espacio libre alrededor. Si no hay espacio, la fusión no se completa y los mobs se quedan en sus cámaras."
+  },
+  {
+   "t": "li",
+   "x": [
+    "No rompen bloques y no hacen cráteres.",
+    "Tienen harta vida: son pa' pelea, no pa' pasear."
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Si algo falla"
+  },
+  {
+   "t": "li",
+   "x": [
+    "\"Se necesitan 2 cámaras con mob\": faltan mobs o falta un cable.",
+    "\"Sistema apagado\": sube la palanca de ENERGÍA.",
+    "La fusión no termina: puede que no haya espacio libre al lado del núcleo.",
+    "Los mobs siguen en las cámaras: se canceló. Aprieta INICIAR de nuevo."
+   ]
+  },
+  {
+   "t": "chapter",
+   "x": "7. La Cápsula de Salida"
+  },
+  {
+   "t": "p",
+   "x": "Es igual de grande que la Cámara de Contención (5x5x7), pero con puertas corredizas y botones. Se conecta con cable al núcleo."
+  },
+  {
+   "t": "img",
+   "src": "struct_output.png",
+   "tw": 300,
+   "th": 214,
+   "cap": "1 controlador, 2 puerta, 3 botón, 4 puerto de cable. Hay puertas y botones en las 4 caras."
+  },
+  {
+   "t": "steps",
+   "x": [
+    "Cuando termina la fusión, el híbrido aparece adentro y lo ves a través del cristal.",
+    "Aprieta cualquier botón de las paredes (clic derecho).",
+    "Las puertas se abren y el mob sale. A los 3 segundos se cierran solas."
+   ]
+  },
+  {
+   "t": "li",
+   "x": [
+    "Si la cápsula está vacía, el botón te lo avisa.",
+    "También le podís meter cápsulas o muestras de ADN, igual que a una cámara.",
+    "Las puertas abiertas se pueden cruzar caminando; cerradas, no."
+   ]
+  },
+  {
+   "t": "chapter",
+   "x": "8. Las máquinas con pantalla"
+  },
+  {
+   "t": "p",
+   "x": "Las cuatro funcionan igual: clic derecho con una Cápsula con mob o una Muestra de ADN en la mano, y se abre la pantalla con el mob (o híbrido) dibujado y sus características. Las muestras de jugador salen como una hélice de ADN."
+  },
+  {
+   "t": "h",
+   "x": "Analizador de ADN"
+  },
+  {
+   "t": "p",
+   "x": "Muestra especie, vida, velocidad, daño y mutaciones. Si es un híbrido, también sus padres y si es útil u hostil. El botón \"Enviar al chat\" te copia el informe pa' pegarlo donde quieras."
+  },
+  {
+   "t": "h",
+   "x": "Mutador"
+  },
+  {
+   "t": "p",
+   "x": "Botón \"Mutar\": le da una mutación al azar: más vida, más velocidad, más daño, o que brille. Cada mob aguanta hasta 3 mutaciones. Funciona solo con cápsulas (hay que tener el mob dentro)."
+  },
+  {
+   "t": "h",
+   "x": "Clonadora"
+  },
+  {
+   "t": "p",
+   "x": "Botón \"Clonar\": con una cápsula llena te da una copia; con una muestra de ADN te da una cápsula con ese mob."
+  },
+  {
+   "t": "h",
+   "x": "Microscopio"
+  },
+  {
+   "t": "p",
+   "x": "Te muestra el campo de células: las rosadas son sanas y las verdes con manchas están infectadas. Ves el porcentaje y el nombre del agente. Cada mutación empeora la infección. Botones: Tinción (resalta colores) y Zoom (x100 / x400)."
+  },
+  {
+   "t": "img",
+   "src": "cells.png",
+   "tw": 300,
+   "th": 130,
+   "cap": "A la izquierda, un campo sano; a la derecha, con células infectadas."
+  },
+  {
+   "t": "chapter",
+   "x": "9. Todas las combinaciones"
+  },
+  {
+   "t": "p",
+   "x": "El orden de los mobs da lo mismo. Si la pareja no está en esta lista, el resultado es un mob normal con vida, daño y velocidad combinados (se nota que no tiene modelo propio). Mejor quedarse con las de la lista."
+  },
+  {
+   "t": "note",
+   "x": "Útil = no te sigue ni te ataca salvo que le pegues. Hostil = ataca. No uses híbridos como ingredientes de otra fusión: no está pensado."
+  },
+  {
+   "t": "h",
+   "x": "Híbridos útiles"
+  },
+  {
+   "t": "combo",
+   "id": "cerdeja",
+   "x": "Cerdeja  (Cerdo + Abeja)\nVuela · veneno · se enoja si le pegas"
+  },
+  {
+   "t": "combo",
+   "id": "vacabeja",
+   "x": "Vacabeja  (Vaca + Abeja)\nVuela · leche con miel"
+  },
+  {
+   "t": "combo",
+   "id": "gallaloro",
+   "x": "Gallaloro  (Gallina + Loro)\nVuela · imita sonidos"
+  },
+  {
+   "t": "combo",
+   "id": "lobozorro",
+   "x": "Lobozorro  (Lobo + Zorro)\nRápido · defiende de monstruos"
+  },
+  {
+   "t": "combo",
+   "id": "gatomurci",
+   "x": "Gatomurci  (Gato + Murciélago)\nVuela de noche · asusta creepers"
+  },
+  {
+   "t": "combo",
+   "id": "caballoro",
+   "x": "Caballoro  (Caballo + Loro)\nMontable · planea"
+  },
+  {
+   "t": "combo",
+   "id": "golemaldeano",
+   "x": "Golemaldeano  (Golem + Aldeano)\nGuardián grande"
+  },
+  {
+   "t": "combo",
+   "id": "tortupanda",
+   "x": "Tortupanda  (Tortuga + Panda)\nTanque lento · mucha vida"
+  },
+  {
+   "t": "combo",
+   "id": "calacerdo",
+   "x": "Calacerdo  (Calamar + Cerdo)\nNada rápido · suelta tinta"
+  },
+  {
+   "t": "combo",
+   "id": "zorrabeja",
+   "x": "Zorrabeja  (Zorro + Abeja)\nVuela · veneno"
+  },
+  {
+   "t": "h",
+   "x": "Híbridos hostiles"
+  },
+  {
+   "t": "combo",
+   "id": "zombioveja",
+   "x": "Zombioveja  (Zombi + Oveja)\nLenta, muerde con hambre"
+  },
+  {
+   "t": "combo",
+   "id": "esquenejo",
+   "x": "Esquenejo  (Esqueleto + Conejo)\nSalta alto · dispara flechas"
+  },
+  {
+   "t": "combo",
+   "id": "endervaca",
+   "x": "Endervaca  (Enderman + Vaca)\nTeletransporte · embiste"
+  },
+  {
+   "t": "combo",
+   "id": "creeoveja",
+   "x": "Creeoveja  (Creeper + Oveja)\nExplota · deja lana"
+  },
+  {
+   "t": "combo",
+   "id": "aranacerdo",
+   "x": "Arañacerdo  (Araña + Cerdo)\nTrepa paredes · veneno"
+  },
+  {
+   "t": "combo",
+   "id": "creegato",
+   "x": "Creegato  (Creeper + Gato)\nSigiloso · salta · explota"
+  },
+  {
+   "t": "combo",
+   "id": "loboesqueleto",
+   "x": "Loboesqueleto  (Esqueleto + Lobo)\nEsqueleto de lobo · se para en dos patas · dispara"
+  },
+  {
+   "t": "combo",
+   "id": "aranesqueleto",
+   "x": "Arañesqueleto  (Esqueleto + Araña)\nTrepa · dispara flechas"
+  },
+  {
+   "t": "combo",
+   "id": "aranagallina",
+   "x": "Arañagallina  (Araña + Gallina)\nVeneno · vuela poco"
+  },
+  {
+   "t": "combo",
+   "id": "aranabeja",
+   "x": "Arañabeja  (Araña + Abeja)\nVuela · veneno fuerte"
+  },
+  {
+   "t": "combo",
+   "id": "blazemurci",
+   "x": "Blazemurci  (Blaze + Murciélago)\nVuela · prende fuego"
+  },
+  {
+   "t": "combo",
+   "id": "phantomcreeper",
+   "x": "Phantomcreeper  (Phantom + Creeper)\nVuela · explota"
+  },
+  {
+   "t": "combo",
+   "id": "endearana",
+   "x": "Endearaña  (Enderman + Araña)\nTeletransporte · trepa"
+  },
+  {
+   "t": "combo",
+   "id": "ghastcerdo",
+   "x": "Ghastcerdo  (Ghast + Cerdo)\nVuela · bolas de fuego"
+  },
+  {
+   "t": "combo",
+   "id": "husk_zombi",
+   "x": "Husk-zombi  (Husk + Zombi)\nTanque · hambre"
+  },
+  {
+   "t": "combo",
+   "id": "witherblaze",
+   "x": "Witherblaze  (Wither skeleton + Blaze)\nFuego · wither"
+  },
+  {
+   "t": "combo",
+   "id": "slimecreeper",
+   "x": "Slimecreeper  (Slime + Creeper)\nRebota · explota"
+  },
+  {
+   "t": "combo",
+   "id": "pillagicator",
+   "x": "Pillagicator  (Pillager + Vindicator)\nArquero con hacha"
+  },
+  {
+   "t": "combo",
+   "id": "ravacerdo",
+   "x": "Ravacerdo  (Ravager + Cerdo)\nEmbiste · lanza por los aires"
+  },
+  {
+   "t": "combo",
+   "id": "wardenzombi",
+   "x": "Wardenzombi  (Warden + Zombi)\nLento · muy fuerte"
+  },
+  {
+   "t": "h",
+   "x": "JEFES (salen sueltos)"
+  },
+  {
+   "t": "combo",
+   "id": "wardenraval",
+   "x": "Wardenraval  (Warden + Ravager)\nJEFE ~5 bloques · 600 vida · carga + onda sónica · no rompe bloques"
+  },
+  {
+   "t": "combo",
+   "id": "blazeghast",
+   "x": "Blazeghast  (Blaze + Ghast)\nJEFE ~6 bloques · flota · ráfagas de fuego · 500 vida · sin cráteres"
+  },
+  {
+   "t": "combo",
+   "id": "aracnoendermante",
+   "x": "Aracnoendermante  (Araña + Enderman)\nJEFE ~4 bloques · teletransporte · trepa · veneno · 450 vida"
+  },
+  {
+   "t": "h",
+   "x": "Recetas especiales (mobs normales)"
+  },
+  {
+   "t": "p",
+   "x": "Estas parejas dan un mob de Minecraft según el modo del panel (útil / hostil):"
+  },
+  {
+   "t": "li",
+   "x": [
+    "Creeper + Vaca: Champiñaca (útil) o Ravager (hostil).",
+    "Cerdo + Zombi: Hoglin (útil) o Piglin zombi (hostil).",
+    "Zombi + Aldeano: Golem de hierro (útil) o Aldeano zombi (hostil)."
+   ]
+  },
+  {
+   "t": "chapter",
+   "x": "10. Qué hacen los híbridos"
+  },
+  {
+   "t": "li",
+   "x": [
+    "Los útiles son mansos: solo atacan si les pegai. Los hostiles te atacan al tiro.",
+    "Heredan habilidades de los padres: vuelan, planean, trepan, teletransportan, disparan fuego o flechas, explotan, etc.",
+    "Los jefes tienen habilidades propias (onda sónica, ráfagas de fuego, teletransporte)."
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Cosas que podís sacarles"
+  },
+  {
+   "t": "items",
+   "list": [
+    {
+     "id": "minecraft:bucket",
+     "x": "Vacabeja + cubo: Cubo de Leche con Miel (se puede repetir cada 5 minutos)."
+    },
+    {
+     "id": "minecraft:shears",
+     "x": "Creeoveja + tijeras: lana lima y a veces pólvora. Cerdeja, Zorrabeja y Arañabeja + tijeras: panal de abeja."
+    },
+    {
+     "id": "minecraft:glass_bottle",
+     "x": "Cerdeja, Vacabeja, Zorrabeja o Arañabeja + botella de vidrio: Néctar Mutante."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Algunos sueltan cosas solos: Gallaloro deja huevos y plumas; Calacerdo deja tinta cuando está en agua."
+  },
+  {
+   "t": "h",
+   "x": "Ítems nuevos pa' los jugadores"
+  },
+  {
+   "t": "p",
+   "x": "Estos sí se pueden craftear y pasar a los jugadores:"
+  },
+  {
+   "t": "items",
+   "list": [
+    {
+     "id": "madlab:honey_milk_bucket",
+     "x": "Cubo de Leche con Miel. Dulce, regenera un poco."
+    },
+    {
+     "id": "madlab:honey_cookie",
+     "x": "Galleta de Leche con Miel. Receta: trigo, Cubo de Leche con Miel, trigo en una fila. Salen 4."
+    },
+    {
+     "id": "madlab:mutant_nectar",
+     "x": "Néctar Mutante. Da un poco de velocidad."
+    }
+   ]
+  },
+  {
+   "t": "chapter",
+   "x": "11. Decoración y planos"
+  },
+  {
+   "t": "p",
+   "x": "Pa' ambientar el laboratorio hay un montón de bloques de tamaño real: mesas, estantes, jaulas, tanques, armarios y más. Todos se colocan de un viaje, miran hacia ti y si no caben te avisa."
+  },
+  {
+   "t": "items",
+   "list": [
+    {
+     "id": "madlab:mutation_tank",
+     "x": "Tanque de Mutación (3x3x4)."
+    },
+    {
+     "id": "madlab:lab_cage",
+     "x": "Jaula de Laboratorio (2x2x2)."
+    },
+    {
+     "id": "madlab:lab_cabinet",
+     "x": "Armario (2x2)."
+    },
+    {
+     "id": "madlab:lab_table",
+     "x": "Mesa de Trabajo (2 de largo)."
+    },
+    {
+     "id": "madlab:tesla_coil",
+     "x": "Bobina Tesla (3 de alto)."
+    },
+    {
+     "id": "madlab:lab_chair",
+     "x": "Silla y taburete de laboratorio."
+    },
+    {
+     "id": "madlab:lab_tile",
+     "x": "Azulejos y rejilla pa' el piso."
+    }
+   ]
+  },
+  {
+   "t": "h",
+   "x": "Los planos"
+  },
+  {
+   "t": "p",
+   "x": "Hay un plano por máquina (mutador, clonadora, analizador, microscopio, tanque, jaula, bobina, cámara, núcleo, panel y cápsula de salida). Se cuelgan en cualquier pared, o se apoyan sobre una mesa si le haces clic derecho a la parte de arriba."
+  },
+  {
+   "t": "items",
+   "list": [
+    {
+     "id": "madlab:blueprint_mutator",
+     "x": "Plano del Mutador. Receta: papel, tinte azul y un ojo de araña."
+    },
+    {
+     "id": "madlab:blueprint_fusion_core",
+     "x": "Plano del Núcleo. Receta: papel, tinte azul y una perla de ender."
+    }
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Cada plano usa papel + tinte azul + un ítem distinto: araña (ojo), huevo, polvo de piedra luminosa, catalejo, bola de slime, barras de hierro, lingote de cobre, vidrio, perla de ender, palanca y pistón."
+  },
+  {
+   "t": "chapter",
+   "x": "12. Problemas típicos"
+  },
+  {
+   "t": "li",
+   "x": [
+    "No se coloca la estructura: falta espacio libre. Despeja 5x5x7.",
+    "El panel dice que no hay núcleo: el cable no llega. Conecta el panel al núcleo.",
+    "No pasa nada al apretar INICIAR: revisa que la palanca de ENERGÍA esté arriba.",
+    "El híbrido no sale: revisa que la Cápsula de Salida esté conectada y apretá un botón de la pared.",
+    "Un jefe no aparece: no hay espacio al lado del núcleo. Despeja el área.",
+    "Una pantalla no abre: tení que tener en la mano una cápsula con mob o una muestra de ADN.",
+    "Una máquina quedó mal puesta: rómpela (se desarma entera) y colócala de nuevo."
+   ]
+  },
+  {
+   "t": "chapter",
+   "x": "13. Chuleta rápida"
+  },
+  {
+   "t": "p",
+   "x": "Orden de siempre:"
+  },
+  {
+   "t": "steps",
+   "x": [
+    "Mobs a cápsulas o jeringa.",
+    "Mobs a las cámaras.",
+    "Energía arriba.",
+    "INICIAR.",
+    "Espera 10 segundos.",
+    "Botón de la cápsula de salida."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Cuando termines de leer, ¡a fusionar nomás! Y ojo: si algo se rompe o se ve raro, avísale al dueño del server con captura y qué estabas haciendo."
+  }
+ ]
+}

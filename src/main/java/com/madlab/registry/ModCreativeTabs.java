@@ -18,6 +18,7 @@ public final class ModCreativeTabs {
                     .title(Component.translatable("itemGroup.madlab"))
                     .icon(() -> new ItemStack(ModItems.FUSION_CORE.get()))
                     .displayItems((params, output) -> {
+                        output.accept(ModItems.MANUAL.get());
                         output.accept(ModItems.FUSION_CORE.get());
                         output.accept(ModItems.CONTAINMENT_CHAMBER.get());
                         output.accept(ModItems.OUTPUT_CAPSULE.get());

@@ -54,6 +54,9 @@ public final class ModItems {
         }
     }
 
+    public static final RegistryObject<Item> MANUAL = ITEMS.register("manual",
+            () -> new com.madlab.item.ManualItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     public static final RegistryObject<Item> DNA_SYRINGE = ITEMS.register("dna_syringe",
             () -> new com.madlab.item.DnaSyringeItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
