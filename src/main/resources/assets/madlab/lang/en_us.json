@@ -35,7 +35,7 @@
   "msg.madlab.emergency_idle": "Emergency stop (machine was idle).",
   "msg.madlab.power_lost": "Fusion aborted: power cut.",
   "msg.madlab.chamber_lost": "Fusion aborted: a chamber was emptied or disconnected.",
-  "msg.madlab.fusion_done": "Fusion complete!",
+  "msg.madlab.fusion_done": "Fusion complete! Born: %s",
   "msg.madlab.fusion_pending": "Fusion failed (no free space around the core). The mobs remain in their chambers.",
   "msg.madlab.status_idle": "Core idle.",
   "msg.madlab.network_info": "Network: %s chambers (%s with a mob), %s panels.",

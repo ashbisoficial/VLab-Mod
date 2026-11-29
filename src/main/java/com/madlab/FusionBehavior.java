@@ -1,6 +1,11 @@
 package com.madlab;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -9,11 +14,15 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Comportamiento de los mobs que salen de la fusión (se marcan con una etiqueta,
@@ -30,7 +39,42 @@ public final class FusionBehavior {
     private static final double DEFENSE_RANGE = 14.0;
     private static final float DEFAULT_DAMAGE = 3.0F;
 
+    private static final String HIT_PREFIX = "madlab_hit_";
+
+    /** Mobs cuyo ataque se hereda al híbrido (nombre del efecto). */
+    private static final Map<String, String> TRAITS = Map.of(
+            "minecraft:spider", "poison",
+            "minecraft:cave_spider", "poison",
+            "minecraft:bee", "poison",
+            "minecraft:wither_skeleton", "wither",
+            "minecraft:husk", "hunger",
+            "minecraft:stray", "slow",
+            "minecraft:blaze", "fire");
+
     private FusionBehavior() {}
+
+    /** Marca al híbrido con los ataques especiales de sus padres. */
+    public static void inheritTraits(Entity result, EntityType<?>... parents) {
+        for (EntityType<?> parent : parents) {
+            ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(parent);
+            String trait = id == null ? null : TRAITS.get(id.toString());
+            if (trait != null) {
+                result.addTag(HIT_PREFIX + trait);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (!(event.getSource().getEntity() instanceof LivingEntity attacker) || attacker.getTags().isEmpty()) return;
+        LivingEntity victim = event.getEntity();
+        Set<String> tags = attacker.getTags();
+        if (tags.contains(HIT_PREFIX + "poison")) victim.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
+        if (tags.contains(HIT_PREFIX + "wither")) victim.addEffect(new MobEffectInstance(MobEffects.WITHER, 100));
+        if (tags.contains(HIT_PREFIX + "hunger")) victim.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200));
+        if (tags.contains(HIT_PREFIX + "slow")) victim.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100));
+        if (tags.contains(HIT_PREFIX + "fire")) victim.setSecondsOnFire(5);
+    }
 
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {

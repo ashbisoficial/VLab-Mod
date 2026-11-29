@@ -4,10 +4,13 @@ import com.madlab.blockentity.ContainmentChamberBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,40 +33,42 @@ import java.util.Optional;
  *    de la receta según el modo (útil u hostil).
  * 2) Si no, sale un híbrido: toma el tipo de uno de los dos mobs (prefiere uno
  *    hostil/pasivo según el modo) con vida, daño y velocidad combinados.
- * Los dos mobs originales se consumen. Devuelve false (sin consumir nada) si no
- * se pudo crear el resultado o no hay espacio libre alrededor del núcleo.
+ * Los dos mobs originales se consumen. Devuelve el nombre del resultado, o null (sin
+ * consumir nada) si no se pudo crear o no hay espacio libre alrededor del núcleo.
  */
 public final class FusionLogic {
     private FusionLogic() {}
 
-    public static boolean fuse(ServerLevel level, BlockPos corePos,
+    @Nullable
+    public static Component fuse(ServerLevel level, BlockPos corePos,
                                ContainmentChamberBlockEntity chamberA,
                                ContainmentChamberBlockEntity chamberB,
                                FusionMode mode) {
         CompoundTag tagA = chamberA.getMobTag();
         CompoundTag tagB = chamberB.getMobTag();
-        if (tagA == null || tagB == null) return false;
+        if (tagA == null || tagB == null) return null;
 
         Entity result = fromRecipe(level, tagA, tagB, mode);
         if (result == null) {
             result = hybrid(level, tagA, tagB, mode);
         }
-        if (result == null) return false;
+        if (result == null) return null;
 
         result.addTag(mode == FusionMode.HOSTILE ? FusionBehavior.TAG_HOSTILE : FusionBehavior.TAG_USEFUL);
         if (result instanceof Mob mob) {
             mob.setPersistenceRequired();
         }
-        if (!placeNearCore(level, corePos, result)) return false;
+        if (!placeNearCore(level, corePos, result)) return null;
         level.addFreshEntity(result);
 
-        chamberA.takeMob();
-        chamberB.takeMob();
+        // Los dos mobs originales se consumen: las cámaras quedan vacías.
+        chamberA.setMob(null);
+        chamberB.setMob(null);
 
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, result.getX(), result.getY() + 1.0, result.getZ(),
                 40, 0.5, 0.8, 0.5, 0.3);
         level.playSound(null, corePos, SoundEvents.TOTEM_USE, SoundSource.BLOCKS, 1.0F, 0.8F);
-        return true;
+        return result.getDisplayName();
     }
 
     // ------------------------------------------------------------------ receta
@@ -101,6 +106,14 @@ public final class FusionLogic {
         EntityType<?> chosen = pool.get(level.random.nextInt(pool.size()));
         Entity result = chosen.create(level);
         if (!(result instanceof LivingEntity living)) return result;
+
+        // Identidad del híbrido: nombre combinado visible, brillo y habilidades de ambos padres.
+        living.setCustomName(Component.empty().append(typeA.get().getDescription())
+                .append("-").append(typeB.get().getDescription()));
+        living.setCustomNameVisible(true);
+        living.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION,
+                0, false, false));
+        FusionBehavior.inheritTraits(living, typeA.get(), typeB.get());
 
         Entity parentA = EntityType.create(tagA, level).orElse(null);
         Entity parentB = EntityType.create(tagB, level).orElse(null);

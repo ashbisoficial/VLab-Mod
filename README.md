@@ -54,7 +54,9 @@ Al terminar el ciclo (10 s, `FUSION_TICKS`) los dos mobs **se consumen** y sale 
    El orden de `a`/`b` no importa. Se recargan con `/reload` (también puedes añadir recetas con un datapack,
    sin recompilar). Vienen 5 de ejemplo en `src/main/resources/data/madlab/fusion_recipes/`.
 2. **Híbrido** (si no hay receta): sale el tipo de uno de los dos (prefiere uno hostil si el modo es HOSTIL,
-   uno no hostil si es ÚTIL) con vida = 75 % de la suma, el mayor daño y la mayor velocidad.
+   uno no hostil si es ÚTIL) con **nombre combinado visible** (ej. `Cerdo-Abeja`), **brillo**, vida = 75 % de la
+   suma, el mayor daño y la mayor velocidad, y los **ataques especiales de ambos padres** (araña/abeja = veneno,
+   esqueleto del wither = wither, husk = hambre, stray = lentitud, blaze = fuego).
 
 **Comportamiento** (`FusionBehavior.java`): HOSTIL persigue y ataca jugadores; ÚTIL nunca ataca jugadores y
 defiende la zona contra monstruos. Ambos son persistentes (no desaparecen).

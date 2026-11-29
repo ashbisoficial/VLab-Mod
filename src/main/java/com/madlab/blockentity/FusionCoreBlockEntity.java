@@ -149,13 +149,15 @@ public class FusionCoreBlockEntity extends BlockEntity {
 
     private void finish(ServerLevel serverLevel) {
         List<ContainmentChamberBlockEntity> chambers = loadChambers(serverLevel);
-        boolean ok = false;
+        Component born = null;
         if (chambers.size() == 2) {
-            ok = FusionLogic.fuse(serverLevel, worldPosition, chambers.get(0), chambers.get(1), mode);
+            born = FusionLogic.fuse(serverLevel, worldPosition, chambers.get(0), chambers.get(1), mode);
         }
         stop(serverLevel);
         serverLevel.playSound(null, worldPosition, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 1.0F, 1.0F);
-        notifyNearby(serverLevel, Component.translatable(ok ? "msg.madlab.fusion_done" : "msg.madlab.fusion_pending"));
+        notifyNearby(serverLevel, born != null
+                ? Component.translatable("msg.madlab.fusion_done", born)
+                : Component.translatable("msg.madlab.fusion_pending"));
     }
 
     // ------------------------------------------------------------------ utilidades
