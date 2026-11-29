@@ -90,6 +90,33 @@ public final class FusionLogic {
             "blazeghast", new String[]{"fireball"},
             "aracnoendermante", new String[]{"teleport", "poison"});
 
+    /** Ajustes por combinación: {vida x, velocidad x, resistencia al empuje}. */
+    private static final java.util.Map<String, double[]> TUNING = java.util.Map.ofEntries(
+            java.util.Map.entry("lobozorro", new double[]{1.0, 1.3, 0}),
+            java.util.Map.entry("golemaldeano", new double[]{1.5, 1.0, 0.8}),
+            java.util.Map.entry("tortupanda", new double[]{2.0, 0.6, 0.6}),
+            java.util.Map.entry("wardenzombi", new double[]{1.0, 0.8, 0.7}),
+            java.util.Map.entry("ravacerdo", new double[]{1.0, 1.0, 0.5}));
+    /** Habilidades extra por combinación (se suman a las heredadas de los padres). */
+    private static final java.util.Map<String, String[]> EXTRA = java.util.Map.ofEntries(
+            java.util.Map.entry("gallaloro", new String[]{"glide"}),
+            java.util.Map.entry("caballoro", new String[]{"glide"}),
+            java.util.Map.entry("lobozorro", new String[]{"leap"}),
+            java.util.Map.entry("esquenejo", new String[]{"leap"}),
+            java.util.Map.entry("creegato", new String[]{"leap"}),
+            java.util.Map.entry("slimecreeper", new String[]{"leap"}),
+            java.util.Map.entry("endervaca", new String[]{"blink"}),
+            java.util.Map.entry("endearana", new String[]{"blink", "climb"}),
+            java.util.Map.entry("aranacerdo", new String[]{"climb"}),
+            java.util.Map.entry("aranesqueleto", new String[]{"climb"}),
+            java.util.Map.entry("aranagallina", new String[]{"climb"}),
+            java.util.Map.entry("aranabeja", new String[]{"climb"}),
+            java.util.Map.entry("aracnoendermante", new String[]{"climb"}),
+            java.util.Map.entry("ravacerdo", new String[]{"charge"}),
+            java.util.Map.entry("wardenzombi", new String[]{"sonic"}),
+            java.util.Map.entry("ghastcerdo", new String[]{"fireball"}),
+            java.util.Map.entry("witherblaze", new String[]{"fireball"}));
+
     /** Si la pareja (en cualquier orden) tiene un modelo propio, sale ese híbrido. */
     @Nullable
     private static Entity fromVariant(ServerLevel level, CompoundTag tagA, CompoundTag tagB) {
@@ -118,6 +145,21 @@ public final class FusionLogic {
         Entity parentB = EntityType.create(tagB, level).orElse(null);
         if (parentA instanceof LivingEntity a && parentB instanceof LivingEntity b) {
             combineStats(living, a, b, variant.useful() ? FusionMode.UTIL : FusionMode.HOSTILE);
+        }
+        double[] tune = TUNING.get(variant.id());
+        if (tune != null) {
+            AttributeInstance hp = living.getAttribute(Attributes.MAX_HEALTH);
+            if (hp != null) {
+                double v = Math.min(1024.0, hp.getBaseValue() * tune[0]);
+                hp.setBaseValue(v);
+                living.setHealth((float) v);
+            }
+            AttributeInstance sp = living.getAttribute(Attributes.MOVEMENT_SPEED);
+            if (sp != null) sp.setBaseValue(sp.getBaseValue() * tune[1]);
+            setBase(living, Attributes.KNOCKBACK_RESISTANCE, tune[2]);
+        }
+        for (String ability : EXTRA.getOrDefault(variant.id(), new String[0])) {
+            living.addTag("madlab_hit_" + ability);
         }
         double[] boss = BOSS.get(variant.id());
         if (boss != null) {

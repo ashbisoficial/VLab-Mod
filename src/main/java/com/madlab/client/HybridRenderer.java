@@ -70,12 +70,34 @@ public class HybridRenderer extends EntityRenderer<HybridEntity> {
         pose.pushPose();
         float body = net.minecraft.util.Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot);
         pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-body));
+        if (e.deathTime > 0) {
+            float f = net.minecraft.util.Mth.sqrt((e.deathTime + pt - 1.0F) / 20.0F * 1.6F);
+            pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(Math.min(f, 1.0F) * 90.0F));
+        }
         float s = v.scale() / 16.0F;
         pose.scale(s, s, s);
+        float age = e.tickCount + pt;
+        float limbPos = e.walkAnimation.position(pt);
+        float limbAmt = Math.min(1.0F, e.walkAnimation.speed(pt) * 1.6F);
+        float headYaw = net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(
+                net.minecraft.util.Mth.rotLerp(pt, e.yHeadRotO, e.yHeadRot) - body), -50.0F, 50.0F) * ((float) Math.PI / 180F);
+        float headPitch = net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.lerp(pt, e.xRotO, e.getXRot()), -40.0F, 40.0F)
+                * ((float) Math.PI / 180F);
+        boolean flying = !e.onGround();
+        if (e.isNoGravity()) {
+            pose.translate(0.0, Math.sin(age * 0.12) * 1.2, 0.0);
+        }
+        if (e.isAggressive() && "loboesqueleto".equals(v.id())) { // se alza sobre las patas traseras
+            float bd = v.bd() * 0.5F;
+            pose.translate(0.0, 0.0, -bd);
+            pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-58.0F));
+            pose.translate(0.0, 0.0, bd);
+        }
         com.mojang.blaze3d.vertex.PoseStack.Pose last = pose.last();
         org.joml.Matrix4f mat = last.pose();
         org.joml.Matrix3f nrm = last.normal();
         int overlay = net.minecraft.client.renderer.entity.LivingEntityRenderer.getOverlayCoords(e, 0.0F);
+        float[] out = new float[3];
         for (com.madlab.entity.HybridModels.Face face : v.faces()) {
             float[] d = face.d();
             int[] ts = com.madlab.entity.HybridModels.textureSize(face.tex());
@@ -95,16 +117,69 @@ public class HybridRenderer extends EntityRenderer<HybridEntity> {
             float ny = d[9]*fc[4][0] + d[10]*fc[4][1] + d[11]*fc[4][2];
             float nz = d[12]*fc[4][0] + d[13]*fc[4][1] + d[14]*fc[4][2];
             int a255 = Math.round(alpha * 255.0F);
+
+            // animación por grupo: 1 cabeza, 2 pata vertical, 3 ala, 4 cola, 7 pata horizontal
+            int g = d.length > 22 ? (int) d[22] : 0;
+            float ang = 0.0F;
+            int axis = -1; // 0=x 1=y 2=z
+            boolean second = d.length > 26 && d[26] > 0.5F;
+            if (g == 2) {
+                axis = 0;
+                ang = (float) Math.cos(limbPos * 0.6662F + (second ? Math.PI : 0.0)) * 1.1F * limbAmt;
+            } else if (g == 7) {
+                axis = 1;
+                ang = (float) Math.sin(limbPos * 0.9F + (second ? Math.PI : 0.0)) * 0.45F * limbAmt;
+            } else if (g == 3) {
+                axis = 2;
+                float amp = flying ? 0.7F : 0.12F;
+                ang = (float) Math.sin(age * 1.1F) * amp * (second ? 1.0F : -1.0F);
+            } else if (g == 4) {
+                axis = 1;
+                ang = (float) Math.sin(age * 0.25F) * (0.2F + 0.4F * limbAmt);
+            }
+            float ca = 1.0F, sa = 0.0F, ch = 1.0F, sh = 0.0F, cp = 1.0F, sp = 0.0F;
+            if (g == 1) {
+                ch = (float) Math.cos(headYaw); sh = (float) Math.sin(headYaw);
+                cp = (float) Math.cos(headPitch); sp = (float) Math.sin(headPitch);
+            } else if (axis >= 0) {
+                ca = (float) Math.cos(ang); sa = (float) Math.sin(ang);
+            }
+            float px = d.length > 25 ? d[23] : 0, py = d.length > 25 ? d[24] : 0, pz = d.length > 25 ? d[25] : 0;
+            if (g == 1 || axis >= 0) { // gira la normal igual que los vértices
+                rot(out, nx, ny, nz, 0, 0, 0, g, axis, ca, sa, ch, sh, cp, sp);
+                nx = out[0]; ny = out[1]; nz = out[2];
+            }
             for (int k = 0; k < 4; k++) {
                 float lx = fc[k][0] * d[3], ly = fc[k][1] * d[4], lz = fc[k][2] * d[5];
                 float x = d[0] + d[6]*lx + d[7]*ly + d[8]*lz;
                 float y = d[1] + d[9]*lx + d[10]*ly + d[11]*lz;
                 float z = d[2] + d[12]*lx + d[13]*ly + d[14]*lz;
+                if (g == 1 || axis >= 0) {
+                    rot(out, x, y, z, px, py, pz, g, axis, ca, sa, ch, sh, cp, sp);
+                    x = out[0]; y = out[1]; z = out[2];
+                }
                 vc.vertex(mat, x, y, z).color(255, 255, 255, a255).uv(us[k], vs[k])
                         .overlayCoords(overlay).uv2(light).normal(nrm, nx, ny, nz).endVertex();
             }
         }
         pose.popPose();
+    }
+
+    /** Rota el punto (x,y,z) alrededor del pivote: cabeza = guiñada y cabeceo; resto = un eje. */
+    private static void rot(float[] o, float x, float y, float z, float px, float py, float pz,
+                            int g, int axis, float ca, float sa, float ch, float sh, float cp, float sp) {
+        float dx = x - px, dy = y - py, dz = z - pz;
+        if (g == 1) {
+            float x1 = dx * ch + dz * sh, z1 = -dx * sh + dz * ch;          // guiñada (eje y)
+            float y2 = dy * cp - z1 * sp, z2 = dy * sp + z1 * cp;           // cabeceo (eje x)
+            o[0] = px + x1; o[1] = py + y2; o[2] = pz + z2;
+        } else if (axis == 0) {
+            o[0] = x; o[1] = py + dy * ca - dz * sa; o[2] = pz + dy * sa + dz * ca;
+        } else if (axis == 1) {
+            o[0] = px + dx * ca + dz * sa; o[1] = y; o[2] = pz - dx * sa + dz * ca;
+        } else {
+            o[0] = px + dx * ca - dy * sa; o[1] = py + dx * sa + dy * ca; o[2] = z;
+        }
     }
 
     private void draw(HybridEntity e, Entity part, float yaw, float pt, PoseStack pose,

@@ -143,6 +143,17 @@ public final class FusionBehavior {
             mob.setNoGravity(true);
         }
 
+        Set<String> tg = mob.getTags();
+        if (tg.contains(HIT_PREFIX + "climb") && mob.horizontalCollision) {
+            Vec3 dm = mob.getDeltaMovement();
+            mob.setDeltaMovement(dm.x, 0.22, dm.z); // trepa paredes como las arañas
+        }
+        if (tg.contains(HIT_PREFIX + "glide") && !mob.onGround()) {
+            Vec3 dm = mob.getDeltaMovement();
+            if (dm.y < -0.08) mob.setDeltaMovement(dm.x, -0.08, dm.z); // planea
+            mob.fallDistance = 0.0F;
+        }
+
         LivingEntity angry = useful ? angerTarget(level, mob) : null;
         // Un mob útil no apunta a jugadores salvo que lo hayan atacado.
         if (useful && angry == null && mob.getTarget() instanceof Player) {
@@ -164,6 +175,7 @@ public final class FusionBehavior {
         }
 
         if (target == null) {
+            mob.setAggressive(false);
             if (fly) hover(mob);
             return;
         }
@@ -189,6 +201,22 @@ public final class FusionBehavior {
             mob.discard();
             return;
         }
+
+        // ---- saltos y destellos
+        if (tags.contains(HIT_PREFIX + "leap") && mob.onGround() && distSqr > 9.0 && distSqr < 144.0
+                && mob.tickCount % 40 == 0) {
+            Vec3 dir = target.position().subtract(mob.position()).multiply(1, 0, 1).normalize();
+            mob.setDeltaMovement(dir.x * 0.9, 0.55, dir.z * 0.9);
+            mob.hasImpulse = true;
+        }
+        if (tags.contains(HIT_PREFIX + "blink") && distSqr > 100.0 && mob.tickCount % 60 == 0) {
+            double tx = target.getX() + (mob.getRandom().nextDouble() - 0.5) * 6.0;
+            double tz = target.getZ() + (mob.getRandom().nextDouble() - 0.5) * 6.0;
+            if (mob.randomTeleport(tx, target.getY(), tz, true)) {
+                level.sendParticles(ParticleTypes.PORTAL, mob.getX(), mob.getY() + 1.0, mob.getZ(), 20, 0.4, 0.8, 0.4, 0.2);
+            }
+        }
+        mob.setAggressive(shooter || inReach);
 
         // ---- habilidades de jefes
         boolean fireballer = tags.contains(HIT_PREFIX + "fireball");
