@@ -190,8 +190,52 @@ public final class FusionBehavior {
             return;
         }
 
+        // ---- habilidades de jefes
+        boolean fireballer = tags.contains(HIT_PREFIX + "fireball");
+        if (fireballer && distSqr <= 1600.0 && mob.hasLineOfSight(target)) {
+            int phase = mob.tickCount % 70;
+            if (phase == 0 || phase == 8 || phase == 16) {
+                double dx = target.getX() - mob.getX();
+                double dy = target.getY(0.5) - mob.getY(0.5);
+                double dz = target.getZ() - mob.getZ();
+                net.minecraft.world.entity.projectile.SmallFireball fb =
+                        new net.minecraft.world.entity.projectile.SmallFireball(level, mob, dx, dy, dz);
+                fb.setPos(mob.getX() + dx * 0.02, mob.getY(0.5), mob.getZ() + dz * 0.02);
+                level.addFreshEntity(fb);
+            }
+        }
+        if (tags.contains(HIT_PREFIX + "sonic") && distSqr <= 400.0 && mob.tickCount % 80 == 0
+                && mob.hasLineOfSight(target)) {
+            Vec3 from = mob.position().add(0.0, mob.getBbHeight() * 0.6, 0.0);
+            Vec3 to = target.position().add(0.0, target.getBbHeight() * 0.5, 0.0);
+            Vec3 dir = to.subtract(from);
+            double len = dir.length();
+            for (int i = 1; i < (int) len; i += 2) {
+                Vec3 p = from.add(dir.scale(i / len));
+                level.sendParticles(ParticleTypes.SONIC_BOOM, p.x, p.y, p.z, 1, 0.0, 0.0, 0.0, 0.0);
+            }
+            level.playSound(null, mob.blockPosition(), net.minecraft.sounds.SoundEvents.WARDEN_SONIC_BOOM,
+                    net.minecraft.sounds.SoundSource.HOSTILE, 3.0F, 1.0F);
+            target.hurt(mob.damageSources().sonicBoom(mob), 10.0F);
+            Vec3 push = dir.normalize();
+            target.setDeltaMovement(target.getDeltaMovement().add(push.x * 1.5, 0.5, push.z * 1.5));
+            target.hurtMarked = true;
+        }
+        if (tags.contains(HIT_PREFIX + "teleport") && distSqr > 49.0 && mob.tickCount % 60 == 0
+                && mob.getRandom().nextInt(3) != 0) {
+            Vec3 back = target.getLookAngle().multiply(1, 0, 1).normalize().scale(-3.0);
+            double tx = target.getX() + back.x, tz = target.getZ() + back.z;
+            if (mob.randomTeleport(tx, target.getY(), tz, true)) {
+                level.sendParticles(ParticleTypes.PORTAL, mob.getX(), mob.getY() + 1.0, mob.getZ(), 30, 0.5, 1.0, 0.5, 0.2);
+                level.playSound(null, mob.blockPosition(), net.minecraft.sounds.SoundEvents.ENDERMAN_TELEPORT,
+                        net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 1.0F);
+            }
+        }
+
         if (holdFire) {
             mob.getNavigation().stop();
+        } else if (fireballer && distSqr <= 576.0) {
+            hover(mob);
         } else if (fly) {
             flyToward(mob, target);
         } else if (!inReach && mob.tickCount % 5 == 0) {
@@ -200,6 +244,11 @@ public final class FusionBehavior {
         if (inReach && mob.tickCount % 20 == 0) {
             mob.swing(InteractionHand.MAIN_HAND);
             target.hurt(mob.damageSources().mobAttack(mob), damageOf(mob));
+            if (tags.contains(HIT_PREFIX + "charge")) {
+                Vec3 push = target.position().subtract(mob.position()).multiply(1, 0, 1).normalize();
+                target.setDeltaMovement(target.getDeltaMovement().add(push.x * 1.6, 0.9, push.z * 1.6));
+                target.hurtMarked = true;
+            }
         }
         if (angry != null && mob.tickCount % 10 == 0) {
             level.sendParticles(ParticleTypes.ANGRY_VILLAGER, mob.getX(), mob.getEyeY() + 0.3, mob.getZ(),

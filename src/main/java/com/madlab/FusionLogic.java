@@ -48,13 +48,20 @@ public final class FusionLogic {
         CompoundTag tagB = chamberB.getMobTag();
         if (tagA == null || tagB == null) return null;
 
-        Entity result = fromRecipe(level, tagA, tagB, mode);
+        Entity result = fromVariant(level, tagA, tagB);
+        if (result == null) {
+            result = fromRecipe(level, tagA, tagB, mode);
+        }
         if (result == null) {
             result = hybrid(level, tagA, tagB, mode);
         }
         if (result == null) return null;
 
-        result.addTag(mode == FusionMode.HOSTILE ? FusionBehavior.TAG_HOSTILE : FusionBehavior.TAG_USEFUL);
+        boolean useful = mode != FusionMode.HOSTILE;
+        if (result instanceof com.madlab.entity.HybridEntity he && he.variant() != null) {
+            useful = he.variant().useful(); // cada combinación define si es útil u hostil
+        }
+        result.addTag(useful ? FusionBehavior.TAG_USEFUL : FusionBehavior.TAG_HOSTILE);
         if (result instanceof Mob mob) {
             mob.setPersistenceRequired();
         }
@@ -69,6 +76,61 @@ public final class FusionLogic {
                 40, 0.5, 0.8, 0.5, 0.3);
         level.playSound(null, corePos, SoundEvents.TOTEM_USE, SoundSource.BLOCKS, 1.0F, 0.8F);
         return result.getDisplayName();
+    }
+
+    // ------------------------------------------------------------------ variante con modelo propio
+
+    /** Jefes: {vida, daño}. */
+    private static final java.util.Map<String, double[]> BOSS = java.util.Map.of(
+            "wardenraval", new double[]{600, 18},
+            "blazeghast", new double[]{500, 8},
+            "aracnoendermante", new double[]{450, 14});
+    private static final java.util.Map<String, String[]> BOSS_ABILITIES = java.util.Map.of(
+            "wardenraval", new String[]{"sonic", "charge"},
+            "blazeghast", new String[]{"fireball"},
+            "aracnoendermante", new String[]{"teleport", "poison"});
+
+    /** Si la pareja (en cualquier orden) tiene un modelo propio, sale ese híbrido. */
+    @Nullable
+    private static Entity fromVariant(ServerLevel level, CompoundTag tagA, CompoundTag tagB) {
+        ResourceLocation idA = ResourceLocation.tryParse(tagA.getString("id"));
+        ResourceLocation idB = ResourceLocation.tryParse(tagB.getString("id"));
+        if (idA == null || idB == null) return null;
+        com.madlab.entity.HybridModels.Variant variant = com.madlab.entity.HybridModels.forPair(idA, idB);
+        if (variant == null) return null;
+        Optional<EntityType<?>> optA = EntityType.byString(tagA.getString("id"));
+        Optional<EntityType<?>> optB = EntityType.byString(tagB.getString("id"));
+        if (optA.isEmpty() || optB.isEmpty()) return null;
+
+        com.madlab.entity.HybridEntity living = com.madlab.registry.ModEntities.HYBRID.get().create(level);
+        if (living == null) return null;
+        living.setParents(optA.get(), optB.get());
+        living.setVariant(variant.id());
+        if (FusionBehavior.isFlier(optA.get()) || FusionBehavior.isFlier(optB.get())) {
+            living.addTag(FusionBehavior.TAG_FLY);
+            living.setNoGravity(true);
+        }
+        living.setCustomName(Component.literal(variant.name().replace("JEFE · ", "")));
+        living.setCustomNameVisible(true);
+        FusionBehavior.inheritTraits(living, optA.get(), optB.get());
+
+        Entity parentA = EntityType.create(tagA, level).orElse(null);
+        Entity parentB = EntityType.create(tagB, level).orElse(null);
+        if (parentA instanceof LivingEntity a && parentB instanceof LivingEntity b) {
+            combineStats(living, a, b, variant.useful() ? FusionMode.UTIL : FusionMode.HOSTILE);
+        }
+        double[] boss = BOSS.get(variant.id());
+        if (boss != null) {
+            setBase(living, Attributes.MAX_HEALTH, boss[0]);
+            living.setHealth((float) boss[0]);
+            setBase(living, Attributes.ATTACK_DAMAGE, boss[1]);
+            setBase(living, Attributes.KNOCKBACK_RESISTANCE, 0.8);
+            setBase(living, Attributes.FOLLOW_RANGE, 48.0);
+            for (String ability : BOSS_ABILITIES.getOrDefault(variant.id(), new String[0])) {
+                living.addTag("madlab_hit_" + ability);
+            }
+        }
+        return living;
     }
 
     // ------------------------------------------------------------------ receta

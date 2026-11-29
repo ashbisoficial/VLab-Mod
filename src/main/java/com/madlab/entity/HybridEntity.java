@@ -24,6 +24,9 @@ public class HybridEntity extends PathfinderMob {
     private static final EntityDataAccessor<String> PARENT_B =
             SynchedEntityData.defineId(HybridEntity.class, EntityDataSerializers.STRING);
 
+    private static final EntityDataAccessor<String> VARIANT =
+            SynchedEntityData.defineId(HybridEntity.class, EntityDataSerializers.STRING);
+
     public HybridEntity(EntityType<? extends HybridEntity> type, Level level) {
         super(type, level);
         setPersistenceRequired();
@@ -42,6 +45,17 @@ public class HybridEntity extends PathfinderMob {
         super.defineSynchedData();
         entityData.define(PARENT_A, "minecraft:pig");
         entityData.define(PARENT_B, "minecraft:pig");
+        entityData.define(VARIANT, "");
+    }
+
+    public void setVariant(String id) {
+        entityData.set(VARIANT, id);
+        refreshDimensions();
+    }
+
+    @javax.annotation.Nullable
+    public HybridModels.Variant variant() {
+        return HybridModels.byId(entityData.get(VARIANT));
     }
 
     public void setParents(EntityType<?> a, EntityType<?> b) {
@@ -66,13 +80,17 @@ public class HybridEntity extends PathfinderMob {
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
-        if (key == PARENT_A || key == PARENT_B) {
+        if (key == PARENT_A || key == PARENT_B || key == VARIANT) {
             refreshDimensions();
         }
     }
 
     @Override
     public EntityDimensions getDimensions(Pose pose) {
+        HybridModels.Variant v = variant();
+        if (v != null) {
+            return EntityDimensions.scalable(v.width(), v.height());
+        }
         EntityDimensions a = parentA().getDimensions();
         EntityDimensions b = parentB().getDimensions();
         return EntityDimensions.scalable(Math.max(a.width, b.width), Math.max(a.height, b.height) * 1.1F);
@@ -88,6 +106,7 @@ public class HybridEntity extends PathfinderMob {
         super.addAdditionalSaveData(tag);
         tag.putString("ParentA", entityData.get(PARENT_A));
         tag.putString("ParentB", entityData.get(PARENT_B));
+        tag.putString("Variant", entityData.get(VARIANT));
     }
 
     @Override
@@ -95,5 +114,6 @@ public class HybridEntity extends PathfinderMob {
         super.readAdditionalSaveData(tag);
         if (tag.contains("ParentA")) entityData.set(PARENT_A, tag.getString("ParentA"));
         if (tag.contains("ParentB")) entityData.set(PARENT_B, tag.getString("ParentB"));
+        if (tag.contains("Variant")) entityData.set(VARIANT, tag.getString("Variant"));
     }
 }

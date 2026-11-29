@@ -30,6 +30,12 @@ public class HybridRenderer extends EntityRenderer<HybridEntity> {
 
     @Override
     public void render(HybridEntity e, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffer, int light) {
+        com.madlab.entity.HybridModels.Variant variant = e.variant();
+        if (variant != null) {
+            renderVariant(e, variant, partialTick, pose, buffer, light);
+            super.render(e, yaw, partialTick, pose, buffer, light);
+            return;
+        }
         Entity[] parts = dummies.get(e);
         EntityType<?> ta = e.parentA();
         EntityType<?> tb = e.parentB();
@@ -48,6 +54,57 @@ public class HybridRenderer extends EntityRenderer<HybridEntity> {
                     body.getBbHeight() * 0.55, s);
         }
         super.render(e, yaw, partialTick, pose, buffer, light);
+    }
+
+    private static final float[][][] FACE = {
+        {{1,1,-1},{-1,1,-1},{-1,-1,-1},{1,-1,-1}, {0,0,-1}},
+        {{1,1,1},{1,1,-1},{1,-1,-1},{1,-1,1}, {1,0,0}},
+        {{-1,1,1},{1,1,1},{1,-1,1},{-1,-1,1}, {0,0,1}},
+        {{-1,1,-1},{-1,1,1},{-1,-1,1},{-1,-1,-1}, {-1,0,0}},
+        {{1,1,1},{-1,1,1},{-1,1,-1},{1,1,-1}, {0,1,0}},
+        {{1,-1,1},{-1,-1,1},{-1,-1,-1},{1,-1,-1}, {0,-1,0}}
+    };
+
+    private void renderVariant(HybridEntity e, com.madlab.entity.HybridModels.Variant v, float pt,
+                               PoseStack pose, MultiBufferSource buffer, int light) {
+        pose.pushPose();
+        float body = net.minecraft.util.Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot);
+        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-body));
+        float s = v.scale() / 16.0F;
+        pose.scale(s, s, s);
+        com.mojang.blaze3d.vertex.PoseStack.Pose last = pose.last();
+        org.joml.Matrix4f mat = last.pose();
+        org.joml.Matrix3f nrm = last.normal();
+        int overlay = net.minecraft.client.renderer.entity.LivingEntityRenderer.getOverlayCoords(e, 0.0F);
+        for (com.madlab.entity.HybridModels.Face face : v.faces()) {
+            float[] d = face.d();
+            int[] ts = com.madlab.entity.HybridModels.textureSize(face.tex());
+            ResourceLocation tex = new ResourceLocation("madlab", "textures/entity/hybrid/" + face.tex() + ".png");
+            float alpha = d[21];
+            com.mojang.blaze3d.vertex.VertexConsumer vc = buffer.getBuffer(alpha < 0.99F
+                    ? net.minecraft.client.renderer.RenderType.entityTranslucent(tex)
+                    : net.minecraft.client.renderer.RenderType.entityCutoutNoCull(tex));
+            int f = (int) d[15];
+            float u0 = d[16] / ts[0], u1 = (d[16] + d[18]) / ts[0];
+            float v0 = d[17] / ts[1], v1 = (d[17] + d[19]) / ts[1];
+            if (d[20] > 0.5F) { float t = u0; u0 = u1; u1 = t; }
+            float[] us = {u0, u1, u1, u0};
+            float[] vs = {v0, v0, v1, v1};
+            float[][] fc = FACE[f];
+            float nx = d[6]*fc[4][0] + d[7]*fc[4][1] + d[8]*fc[4][2];
+            float ny = d[9]*fc[4][0] + d[10]*fc[4][1] + d[11]*fc[4][2];
+            float nz = d[12]*fc[4][0] + d[13]*fc[4][1] + d[14]*fc[4][2];
+            int a255 = Math.round(alpha * 255.0F);
+            for (int k = 0; k < 4; k++) {
+                float lx = fc[k][0] * d[3], ly = fc[k][1] * d[4], lz = fc[k][2] * d[5];
+                float x = d[0] + d[6]*lx + d[7]*ly + d[8]*lz;
+                float y = d[1] + d[9]*lx + d[10]*ly + d[11]*lz;
+                float z = d[2] + d[12]*lx + d[13]*ly + d[14]*lz;
+                vc.vertex(mat, x, y, z).color(255, 255, 255, a255).uv(us[k], vs[k])
+                        .overlayCoords(overlay).uv2(light).normal(nrm, nx, ny, nz).endVertex();
+            }
+        }
+        pose.popPose();
     }
 
     private void draw(HybridEntity e, Entity part, float yaw, float pt, PoseStack pose,
