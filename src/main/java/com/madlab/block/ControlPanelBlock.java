@@ -2,6 +2,7 @@ package com.madlab.block;
 
 import com.madlab.FusionMode;
 import com.madlab.blockentity.FusionCoreBlockEntity;
+import com.madlab.network.PowerNetwork;
 import com.madlab.network.WireNetwork;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -116,6 +117,7 @@ public class ControlPanelBlock extends Block implements WireConnectable {
                 level.setBlock(pos, next, 3);
                 level.playSound(null, pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.4F,
                         next.getValue(POWER) ? 0.6F : 0.5F);
+                PowerNetwork.setPowered(level, pos, next.getValue(POWER));
                 if (!next.getValue(POWER)) {
                     FusionCoreBlockEntity core = WireNetwork.findFirst(level, pos, FusionCoreBlockEntity.class);
                     if (core != null) core.powerOff();

@@ -26,7 +26,7 @@
   "msg.madlab.power_on": "Energía conectada.",
   "msg.madlab.power_off": "Energía desconectada.",
   "msg.madlab.mode_set": "Modo de fusión: %s",
-  "msg.madlab.need_two": "Se necesitan 2 cámaras conectadas con un mob cada una.",
+  "msg.madlab.need_two": "Se necesitan 2 cámaras con mob conectadas por cable. Encontradas: %s, con mob: %s.",
   "msg.madlab.started": "¡Fusión iniciada! Modo %s",
   "msg.madlab.already_running": "La fusión ya está en marcha.",
   "msg.madlab.not_running": "No hay ninguna fusión en marcha.",

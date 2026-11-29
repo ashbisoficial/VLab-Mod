@@ -1,9 +1,15 @@
 {
   "variants": {
-    "active=false": {
+    "active=false,powered=false": {
       "model": "madlab:block/containment_chamber"
     },
-    "active=true": {
+    "active=false,powered=true": {
+      "model": "madlab:block/containment_chamber_powered"
+    },
+    "active=true,powered=false": {
+      "model": "madlab:block/containment_chamber_active"
+    },
+    "active=true,powered=true": {
       "model": "madlab:block/containment_chamber_active"
     }
   }

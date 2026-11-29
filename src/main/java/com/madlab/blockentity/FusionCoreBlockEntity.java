@@ -50,11 +50,13 @@ public class FusionCoreBlockEntity extends BlockEntity {
         if (!(level instanceof ServerLevel serverLevel)) return Component.empty();
         if (running) return Component.translatable("msg.madlab.already_running");
 
-        List<ContainmentChamberBlockEntity> filled = WireNetwork
-                .findBlockEntities(serverLevel, worldPosition, ContainmentChamberBlockEntity.class)
-                .stream().filter(ContainmentChamberBlockEntity::hasMob).limit(2).toList();
+        List<ContainmentChamberBlockEntity> connected = WireNetwork
+                .findBlockEntities(serverLevel, worldPosition, ContainmentChamberBlockEntity.class);
+        List<ContainmentChamberBlockEntity> filled = connected.stream()
+                .filter(ContainmentChamberBlockEntity::hasMob).limit(2).toList();
         if (filled.size() < 2) {
-            return Component.translatable("msg.madlab.need_two");
+            long withMob = connected.stream().filter(ContainmentChamberBlockEntity::hasMob).count();
+            return Component.translatable("msg.madlab.need_two", connected.size(), withMob);
         }
 
         chamberPositions.clear();

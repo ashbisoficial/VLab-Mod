@@ -20,6 +20,8 @@
     "kblue": "madlab:block/lever_knob_blue",
     "lampoff": "madlab:block/lamp_off",
     "lampon": "madlab:block/lamp_on",
+    "lamppoff": "madlab:block/lamp_power_off",
+    "lamppon": "madlab:block/lamp_power_on",
     "particle": "madlab:block/metal"
   },
   "elements": [
@@ -512,13 +514,13 @@
     },
     {
       "from": [
-        7,
+        8.25,
         9,
-        7
+        7.5
       ],
       "to": [
-        9,
-        10.5,
+        9.75,
+        10.25,
         9
       ],
       "faces": {
@@ -539,6 +541,38 @@
         },
         "down": {
           "texture": "#lampoff"
+        }
+      }
+    },
+    {
+      "from": [
+        6.25,
+        9,
+        7.5
+      ],
+      "to": [
+        7.75,
+        10.25,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lamppoff"
+        },
+        "south": {
+          "texture": "#lamppoff"
+        },
+        "east": {
+          "texture": "#lamppoff"
+        },
+        "west": {
+          "texture": "#lamppoff"
+        },
+        "up": {
+          "texture": "#lamppoff"
+        },
+        "down": {
+          "texture": "#lamppoff"
         }
       }
     }

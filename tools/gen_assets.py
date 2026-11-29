@@ -87,7 +87,7 @@ def tex_metal_dark():
     return img
 
 
-def tex_glow(active):
+def tex_glow(active, powered=False):
     rnd = random.Random(5 if active else 6)
     img = new_img()
     for y in range(16):
@@ -97,6 +97,9 @@ def tex_glow(active):
             if active:
                 v = max(0.0, 1.0 - d / 11.0)
                 base = (int(60 + 190 * v), int(200 + 55 * v), 255)
+            elif powered:
+                v = max(0.0, 1.0 - d / 12.0)
+                base = (int(50 + 70 * v), int(120 + 100 * v), int(160 + 90 * v))
             else:
                 v = max(0.0, 1.0 - d / 12.0)
                 base = (int(25 + 35 * v), int(55 + 55 * v), int(85 + 60 * v))
@@ -105,10 +108,12 @@ def tex_glow(active):
     return img
 
 
-def tex_glass(active):
+def tex_glass(active, powered=False):
     img = new_img()
     if active:
         fill, edge = (70, 255, 140, 85), (170, 255, 200, 190)
+    elif powered:
+        fill, edge = (120, 215, 255, 90), (190, 240, 255, 200)
     else:
         fill, edge = (170, 220, 255, 55), (205, 235, 255, 140)
     for y in range(16):
@@ -120,9 +125,14 @@ def tex_glass(active):
     return img
 
 
-def tex_chamber_top(active):
+def tex_chamber_top(active, powered=False):
     img = tex_metal(21)
-    lamp = (90, 255, 150, 255) if active else (60, 90, 70, 255)
+    if active:
+        lamp = (90, 255, 150, 255)
+    elif powered:
+        lamp = (255, 200, 60, 255)
+    else:
+        lamp = (60, 90, 70, 255)
     for y in range(6, 10):
         for x in range(6, 10):
             img.putpixel((x, y), lamp)
@@ -228,9 +238,9 @@ def tex_lever_stick():
     return img
 
 
-def tex_lamp(on):
+def tex_lamp(on, color=(90, 255, 130)):
     img = new_img()
-    base = (90, 255, 130) if on else (70, 40, 40)
+    base = color if on else (70, 40, 40)
     for y in range(16):
         for x in range(16):
             img.putpixel((x, y), base + (255,))
@@ -285,6 +295,11 @@ def make_textures():
     save_tex("block/lever_knob_blue.png", tex_button((60, 120, 230)))
     save_tex("block/lamp_off.png", tex_lamp(False))
     save_tex("block/lamp_on.png", tex_lamp(True))
+    save_tex("block/lamp_power_on.png", tex_lamp(True, (255, 190, 40)))
+    save_tex("block/lamp_power_off.png", tex_lamp(False))
+    save_tex("block/chamber_glass_powered.png", tex_glass(False, True))
+    save_tex("block/chamber_top_powered.png", tex_chamber_top(False, True))
+    save_tex("block/core_glow_powered.png", tex_glow(False, True))
     save_tex("item/mob_capsule.png", tex_capsule())
 
 
@@ -340,6 +355,8 @@ TEX = {
     "kblue": tex("lever_knob_blue"),
     "lampoff": tex("lamp_off"),
     "lampon": tex("lamp_on"),
+    "lamppoff": tex("lamp_power_off"),
+    "lamppon": tex("lamp_power_on"),
 }
 
 
@@ -455,8 +472,15 @@ def panel_lever(name, on):
 
 
 def panel_lamp(on):
+    """Lámpara verde 'en marcha'."""
     key = "lampon" if on else "lampoff"
-    return [cube((7, 9, 7), (9, 10.5, 9), key, shade=not on)]
+    return [cube((8.25, 9, 7.5), (9.75, 10.25, 9), key, shade=not on)]
+
+
+def panel_power_lamp(on):
+    """Lámpara ámbar 'energía conectada'."""
+    key = "lamppon" if on else "lamppoff"
+    return [cube((6.25, 9, 7.5), (7.75, 10.25, 9), key, shade=not on)]
 
 
 def panel_item_elements():
@@ -466,6 +490,7 @@ def panel_item_elements():
     els += panel_lever("power", False)
     els += panel_lever("mode", False)
     els += panel_lamp(False)
+    els += panel_power_lamp(False)
     return els
 
 
@@ -474,12 +499,18 @@ def make_models():
     write_json("models/block/fusion_core.json",
                model([cube((0, 0, 0), (16, 16, 16), "ccore", {"up": "glow", "down": "dark"})],
                      parent="minecraft:block/block", particle="metal"))
+    write_json("models/block/fusion_core_powered.json",
+               {"parent": f"{MOD}:block/fusion_core",
+                "textures": {"glow": tex("core_glow_powered")}})
     write_json("models/block/fusion_core_running.json",
                {"parent": f"{MOD}:block/fusion_core",
                 "textures": {"glow": tex("core_glow_active")}})
     write_json("models/block/containment_chamber.json",
                model([cube((0, 0, 0), (16, 16, 16), "ctop", {"up": "metal", "down": "dark"})],
                      parent="minecraft:block/block", particle="metal"))
+    write_json("models/block/containment_chamber_powered.json",
+               {"parent": f"{MOD}:block/containment_chamber",
+                "textures": {"ctop": tex("chamber_top_powered")}})
     write_json("models/block/containment_chamber_active.json",
                {"parent": f"{MOD}:block/containment_chamber",
                 "textures": {"ctop": tex("chamber_top_active")}})
@@ -499,6 +530,13 @@ def make_models():
     write_json("models/block/part_glass_active.json",
                {"parent": f"{MOD}:block/part_glass", "render_type": "minecraft:translucent",
                 "textures": {"glass": tex("chamber_glass_active")}})
+    write_json("models/block/part_glass_powered.json",
+               {"parent": f"{MOD}:block/part_glass", "render_type": "minecraft:translucent",
+                "textures": {"glass": tex("chamber_glass_powered")}})
+    write_json("models/block/part_top_powered.json",
+               {"parent": f"{MOD}:block/part_top", "textures": {"ctop": tex("chamber_top_powered")}})
+    write_json("models/block/part_glow_powered.json",
+               {"parent": f"{MOD}:block/part_glow", "textures": {"glow": tex("core_glow_powered")}})
     write_json("models/block/part_top.json",
                model([cube(*full, "metal", {"up": "ctop", "down": "dark"})]))
     write_json("models/block/part_top_active.json",
@@ -525,6 +563,8 @@ def make_models():
         write_json(f"models/block/panel_lever_{n}_on.json", model(panel_lever(n, True)))
     write_json("models/block/panel_lamp_off.json", model(panel_lamp(False)))
     write_json("models/block/panel_lamp_on.json", model(panel_lamp(True)))
+    write_json("models/block/panel_powerlamp_off.json", model(panel_power_lamp(False)))
+    write_json("models/block/panel_powerlamp_on.json", model(panel_power_lamp(True)))
     write_json("models/block/control_panel_item.json",
                model(panel_item_elements(), parent="minecraft:block/block"))
 
@@ -541,20 +581,31 @@ def make_models():
 # BLOCKSTATES
 # ----------------------------------------------------------------------------
 def make_blockstates():
-    write_json("blockstates/fusion_core.json", {"variants": {
-        "running=false": {"model": f"{MOD}:block/fusion_core"},
-        "running=true": {"model": f"{MOD}:block/fusion_core_running"},
-    }})
-    write_json("blockstates/containment_chamber.json", {"variants": {
-        "active=false": {"model": f"{MOD}:block/containment_chamber"},
-        "active=true": {"model": f"{MOD}:block/containment_chamber_active"},
-    }})
+    def pick(base, active, powered, extra_active):
+        """Modelo según estado: activo > energizado > apagado."""
+        if active:
+            return f"{base}_{extra_active}"
+        return f"{base}_powered" if powered else base
+
+    core_v, chamber_v = {}, {}
+    for running in ("false", "true"):
+        for powered in ("false", "true"):
+            core_v[f"powered={powered},running={running}"] = {"model": f"{MOD}:block/" + pick(
+                "fusion_core", running == "true", powered == "true", "running")}
+            chamber_v[f"active={running},powered={powered}"] = {"model": f"{MOD}:block/" + pick(
+                "containment_chamber", running == "true", powered == "true", "active")}
+    write_json("blockstates/fusion_core.json", {"variants": core_v})
+    write_json("blockstates/containment_chamber.json", {"variants": chamber_v})
 
     variants = {}
     for kind in ("base", "pillar", "glass", "top", "glow", "port"):
         for active in ("false", "true"):
-            name = f"part_{kind}_active" if (active == "true" and kind in ("glass", "top", "glow")) else f"part_{kind}"
-            variants[f"active={active},kind={kind}"] = {"model": f"{MOD}:block/{name}"}
+            for powered in ("false", "true"):
+                if kind in ("glass", "top", "glow"):
+                    name = pick(f"part_{kind}", active == "true", powered == "true", "active")
+                else:
+                    name = f"part_{kind}"
+                variants[f"active={active},kind={kind},powered={powered}"] = {"model": f"{MOD}:block/{name}"}
     write_json("blockstates/lab_structure_part.json", {"variants": variants})
 
     # cable: núcleo + un brazo por cada dirección conectada
@@ -587,6 +638,8 @@ def make_blockstates():
         add(f, {"hostile": "true"}, "panel_lever_mode_on")
         add(f, {"running": "false"}, "panel_lamp_off")
         add(f, {"running": "true"}, "panel_lamp_on")
+        add(f, {"power": "false"}, "panel_powerlamp_off")
+        add(f, {"power": "true"}, "panel_powerlamp_on")
         for n, prop in (("start", "btn_start"), ("stop", "btn_stop"), ("emerg", "btn_emergency")):
             add(f, {prop: "false"}, f"panel_btn_{n}_up")
             add(f, {prop: "true"}, f"panel_btn_{n}_down")
@@ -643,7 +696,7 @@ ES = {
     "msg.madlab.power_on": "Energía conectada.",
     "msg.madlab.power_off": "Energía desconectada.",
     "msg.madlab.mode_set": "Modo de fusión: %s",
-    "msg.madlab.need_two": "Se necesitan 2 cámaras conectadas con un mob cada una.",
+    "msg.madlab.need_two": "Se necesitan 2 cámaras con mob conectadas por cable. Encontradas: %s, con mob: %s.",
     "msg.madlab.started": "¡Fusión iniciada! Modo %s",
     "msg.madlab.already_running": "La fusión ya está en marcha.",
     "msg.madlab.not_running": "No hay ninguna fusión en marcha.",
@@ -686,7 +739,7 @@ EN = {
     "msg.madlab.power_on": "Power on.",
     "msg.madlab.power_off": "Power off.",
     "msg.madlab.mode_set": "Fusion mode: %s",
-    "msg.madlab.need_two": "Two connected chambers, each holding a mob, are required.",
+    "msg.madlab.need_two": "Two wired chambers holding a mob are required. Found: %s, with a mob: %s.",
     "msg.madlab.started": "Fusion started! Mode %s",
     "msg.madlab.already_running": "Fusion already running.",
     "msg.madlab.not_running": "No fusion is running.",

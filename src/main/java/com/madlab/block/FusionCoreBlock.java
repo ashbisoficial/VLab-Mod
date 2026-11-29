@@ -24,15 +24,16 @@ import javax.annotation.Nullable;
 /** Núcleo de Fusión: la máquina principal. Se controla desde el Panel de Control por cable. */
 public class FusionCoreBlock extends BaseEntityBlock implements WireConnectable {
     public static final BooleanProperty RUNNING = BooleanProperty.create("running");
+    public static final BooleanProperty POWERED = BooleanProperty.create("powered");
 
     public FusionCoreBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(RUNNING, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(RUNNING, false).setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(RUNNING);
+        builder.add(RUNNING, POWERED);
     }
 
     @Override

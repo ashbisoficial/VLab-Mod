@@ -25,7 +25,8 @@ public final class ModBlocks {
                     .strength(3.0F, 1200.0F)
                     .sound(SoundType.METAL)
                     .noOcclusion()
-                    .lightLevel(state -> state.getValue(FusionCoreBlock.RUNNING) ? 13 : 4)));
+                    .lightLevel(state -> state.getValue(FusionCoreBlock.RUNNING) ? 13
+                            : state.getValue(FusionCoreBlock.POWERED) ? 9 : 3)));
 
     public static final RegistryObject<Block> CONTAINMENT_CHAMBER = BLOCKS.register("containment_chamber",
             () -> new ContainmentChamberBlock(BlockBehaviour.Properties.of()
@@ -33,7 +34,8 @@ public final class ModBlocks {
                     .strength(3.0F, 1200.0F)
                     .sound(SoundType.METAL)
                     .noOcclusion()
-                    .lightLevel(state -> state.getValue(ContainmentChamberBlock.ACTIVE) ? 10 : 2)));
+                    .lightLevel(state -> state.getValue(ContainmentChamberBlock.ACTIVE) ? 11
+                            : state.getValue(ContainmentChamberBlock.POWERED) ? 8 : 2)));
 
     public static final RegistryObject<Block> CONTROL_PANEL = BLOCKS.register("control_panel",
             () -> new ControlPanelBlock(BlockBehaviour.Properties.of()
@@ -41,7 +43,8 @@ public final class ModBlocks {
                     .strength(2.0F, 1200.0F)
                     .sound(SoundType.METAL)
                     .noOcclusion()
-                    .lightLevel(state -> state.getValue(ControlPanelBlock.RUNNING) ? 6 : 0)));
+                    .lightLevel(state -> state.getValue(ControlPanelBlock.RUNNING) ? 10
+                            : state.getValue(ControlPanelBlock.POWER) ? 6 : 0)));
 
     public static final RegistryObject<Block> LAB_CABLE = BLOCKS.register("lab_cable",
             () -> new CableBlock(BlockBehaviour.Properties.of()
@@ -60,9 +63,13 @@ public final class ModBlocks {
                     .isSuffocating((state, level, pos) -> false)
                     .isViewBlocking((state, level, pos) -> false)
                     .lightLevel(state -> {
-                        if (!state.getValue(StructurePartBlock.ACTIVE)) return 0;
                         PartKind kind = state.getValue(StructurePartBlock.KIND);
-                        return kind == PartKind.GLOW ? 15 : kind == PartKind.GLASS ? 8 : 0;
+                        boolean active = state.getValue(StructurePartBlock.ACTIVE);
+                        boolean powered = state.getValue(StructurePartBlock.POWERED);
+                        if (kind == PartKind.GLOW) return active ? 15 : powered ? 9 : 0;
+                        if (kind == PartKind.GLASS) return active ? 9 : powered ? 6 : 0;
+                        if (kind == PartKind.TOP) return active ? 8 : powered ? 5 : 0;
+                        return 0;
                     })));
 
     private ModBlocks() {}

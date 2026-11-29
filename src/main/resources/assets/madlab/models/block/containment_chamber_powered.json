@@ -1,0 +1,6 @@
+{
+  "parent": "madlab:block/containment_chamber",
+  "textures": {
+    "ctop": "madlab:block/chamber_top_powered"
+  }
+}

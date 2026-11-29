@@ -126,6 +126,17 @@ public enum StructureType {
         }
     }
 
+    /** Enciende / apaga las luces de reposo de las piezas (cuando el panel tiene energía). */
+    public void setPowered(Level level, BlockPos controller, boolean powered) {
+        for (BlockPos p : positions(controller)) {
+            if (p.equals(controller)) continue;
+            BlockState s = level.getBlockState(p);
+            if (s.getBlock() instanceof StructurePartBlock && s.getValue(StructurePartBlock.POWERED) != powered) {
+                level.setBlock(p, s.setValue(StructurePartBlock.POWERED, powered), 3);
+            }
+        }
+    }
+
     /**
      * Desarma la estructura (quita todas las piezas y el controlador).
      * @param skip posición que NO se toca (la que se está rompiendo en este momento)

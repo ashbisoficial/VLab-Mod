@@ -1,0 +1,6 @@
+{
+  "parent": "madlab:block/fusion_core",
+  "textures": {
+    "glow": "madlab:block/core_glow_powered"
+  }
+}

@@ -30,15 +30,16 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public class ContainmentChamberBlock extends BaseEntityBlock implements WireConnectable {
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+    public static final BooleanProperty POWERED = BooleanProperty.create("powered");
 
     public ContainmentChamberBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false).setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ACTIVE);
+        builder.add(ACTIVE, POWERED);
     }
 
     @Override

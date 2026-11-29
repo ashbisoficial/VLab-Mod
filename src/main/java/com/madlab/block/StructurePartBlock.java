@@ -33,15 +33,16 @@ import javax.annotation.Nullable;
 public class StructurePartBlock extends BaseEntityBlock implements WireConnectable {
     public static final EnumProperty<PartKind> KIND = EnumProperty.create("kind", PartKind.class);
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+    public static final BooleanProperty POWERED = BooleanProperty.create("powered");
 
     public StructurePartBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(KIND, PartKind.BASE).setValue(ACTIVE, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(KIND, PartKind.BASE).setValue(ACTIVE, false).setValue(POWERED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(KIND, ACTIVE);
+        builder.add(KIND, ACTIVE, POWERED);
     }
 
     @Override

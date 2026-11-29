@@ -38,6 +38,8 @@ Conecta con cables (o pegados) **1 Núcleo + 1 Panel + 2 Cámaras**.
 ## Panel de control (desde la vista del jugador, izquierda → derecha)
 - Fila de botones: **INICIAR** (verde) · **DETENER** (amarillo) · **EMERGENCIA** (rojo).
 - Fila de palancas: **ENERGÍA** (roja) · lámpara "en marcha" · **MODO** (azul: útil / hostil).
+- Al subir la palanca de energía se enciende la **luz ámbar** del panel y se iluminan el núcleo y las cámaras (luz azulada / ámbar en las tapas). Al iniciar, las cámaras y la columna del núcleo pasan a **verde** (la lámpara verde del panel = en marcha).
+- Todo lo que esté unido por cables o tocándose forma **una sola red** (da igual si el panel está en medio o al final).
 - Hay que subir la palanca de energía para poder iniciar. Si se baja con la máquina en marcha, se aborta.
 
 ## Cómo funciona la fusión

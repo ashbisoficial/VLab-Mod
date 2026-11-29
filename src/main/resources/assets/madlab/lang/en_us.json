@@ -26,7 +26,7 @@
   "msg.madlab.power_on": "Power on.",
   "msg.madlab.power_off": "Power off.",
   "msg.madlab.mode_set": "Fusion mode: %s",
-  "msg.madlab.need_two": "Two connected chambers, each holding a mob, are required.",
+  "msg.madlab.need_two": "Two wired chambers holding a mob are required. Found: %s, with a mob: %s.",
   "msg.madlab.started": "Fusion started! Mode %s",
   "msg.madlab.already_running": "Fusion already running.",
   "msg.madlab.not_running": "No fusion is running.",

@@ -19,6 +19,8 @@
     "kblue": "madlab:block/lever_knob_blue",
     "lampoff": "madlab:block/lamp_off",
     "lampon": "madlab:block/lamp_on",
+    "lamppoff": "madlab:block/lamp_power_off",
+    "lamppon": "madlab:block/lamp_power_on",
     "particle": "madlab:block/cable_core"
   },
   "elements": [

@@ -1,39 +1,75 @@
 {
   "variants": {
-    "active=false,kind=base": {
+    "active=false,kind=base,powered=false": {
       "model": "madlab:block/part_base"
     },
-    "active=true,kind=base": {
+    "active=false,kind=base,powered=true": {
       "model": "madlab:block/part_base"
     },
-    "active=false,kind=pillar": {
+    "active=true,kind=base,powered=false": {
+      "model": "madlab:block/part_base"
+    },
+    "active=true,kind=base,powered=true": {
+      "model": "madlab:block/part_base"
+    },
+    "active=false,kind=pillar,powered=false": {
       "model": "madlab:block/part_pillar"
     },
-    "active=true,kind=pillar": {
+    "active=false,kind=pillar,powered=true": {
       "model": "madlab:block/part_pillar"
     },
-    "active=false,kind=glass": {
+    "active=true,kind=pillar,powered=false": {
+      "model": "madlab:block/part_pillar"
+    },
+    "active=true,kind=pillar,powered=true": {
+      "model": "madlab:block/part_pillar"
+    },
+    "active=false,kind=glass,powered=false": {
       "model": "madlab:block/part_glass"
     },
-    "active=true,kind=glass": {
+    "active=false,kind=glass,powered=true": {
+      "model": "madlab:block/part_glass_powered"
+    },
+    "active=true,kind=glass,powered=false": {
       "model": "madlab:block/part_glass_active"
     },
-    "active=false,kind=top": {
+    "active=true,kind=glass,powered=true": {
+      "model": "madlab:block/part_glass_active"
+    },
+    "active=false,kind=top,powered=false": {
       "model": "madlab:block/part_top"
     },
-    "active=true,kind=top": {
+    "active=false,kind=top,powered=true": {
+      "model": "madlab:block/part_top_powered"
+    },
+    "active=true,kind=top,powered=false": {
       "model": "madlab:block/part_top_active"
     },
-    "active=false,kind=glow": {
+    "active=true,kind=top,powered=true": {
+      "model": "madlab:block/part_top_active"
+    },
+    "active=false,kind=glow,powered=false": {
       "model": "madlab:block/part_glow"
     },
-    "active=true,kind=glow": {
+    "active=false,kind=glow,powered=true": {
+      "model": "madlab:block/part_glow_powered"
+    },
+    "active=true,kind=glow,powered=false": {
       "model": "madlab:block/part_glow_active"
     },
-    "active=false,kind=port": {
+    "active=true,kind=glow,powered=true": {
+      "model": "madlab:block/part_glow_active"
+    },
+    "active=false,kind=port,powered=false": {
       "model": "madlab:block/part_port"
     },
-    "active=true,kind=port": {
+    "active=false,kind=port,powered=true": {
+      "model": "madlab:block/part_port"
+    },
+    "active=true,kind=port,powered=false": {
+      "model": "madlab:block/part_port"
+    },
+    "active=true,kind=port,powered=true": {
       "model": "madlab:block/part_port"
     }
   }

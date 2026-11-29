@@ -3,11 +3,11 @@ package com.madlab.network;
 import com.madlab.block.CableBlock;
 import com.madlab.block.StructurePartBlock;
 import com.madlab.block.WireConnectable;
+import com.madlab.blockentity.StructurePartBlockEntity;
 import com.madlab.structure.StructureType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -30,27 +30,18 @@ public final class WireNetwork {
     private WireNetwork() {}
 
     /**
-     * Devuelve las posiciones de los controladores (núcleo / cámaras) y paneles
-     * alcanzables por cable desde "origin". Un cable puede tocar CUALQUIER pieza
-     * de una estructura grande.
+     * Devuelve las posiciones de todas las máquinas (controladores de estructuras
+     * y paneles) conectadas a "origin". La red atraviesa las máquinas: todo lo que
+     * esté unido por cables o tocándose forma UNA sola red. Un cable puede tocar
+     * CUALQUIER pieza de una estructura grande.
      */
     public static Set<BlockPos> findMachines(Level level, BlockPos origin) {
         Set<BlockPos> machines = new LinkedHashSet<>();
         Set<BlockPos> visited = new HashSet<>();
-        Set<BlockPos> own = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
 
-        StructureType type = StructureType.of(level.getBlockState(origin).getBlock());
-        if (type == null) {
-            own.add(origin);
-        } else {
-            for (BlockPos p : type.positions(origin)) {
-                Block b = level.getBlockState(p).getBlock();
-                if (p.equals(origin) || b instanceof StructurePartBlock) {
-                    own.add(p);
-                }
-            }
-        }
+        StructureType originType = StructureType.of(level.getBlockState(origin).getBlock());
+        List<BlockPos> own = originType == null ? List.of(origin) : structureBlocks(level, originType, origin);
         visited.addAll(own);
         queue.addAll(own);
 
@@ -66,21 +57,52 @@ public final class WireNetwork {
                         && !curConn.canWireConnect(currentState, dir)) continue;
                 if (!nextConn.canWireConnect(nextState, dir.getOpposite())) continue;
 
-                visited.add(next);
                 if (nextState.getBlock() instanceof CableBlock) {
+                    visited.add(next);
                     queue.add(next);
                     continue;
                 }
-                BlockPos target = next;
+
+                BlockPos controller = next;
+                StructureType type = StructureType.of(nextState.getBlock());
                 if (nextState.getBlock() instanceof StructurePartBlock) {
-                    target = StructurePartBlock.resolveController(level, next);
+                    controller = StructurePartBlock.resolveController(level, next);
+                    if (controller == null) {
+                        visited.add(next);
+                        continue;
+                    }
+                    type = StructureType.of(level.getBlockState(controller).getBlock());
                 }
-                if (target != null && !own.contains(target)) {
-                    machines.add(target);
+
+                if (type == null) {
+                    // máquina de 1 bloque (panel)
+                    visited.add(next);
+                    queue.add(next);
+                    machines.add(next);
+                } else {
+                    List<BlockPos> blocks = structureBlocks(level, type, controller);
+                    visited.addAll(blocks);
+                    queue.addAll(blocks);
+                    machines.add(controller);
                 }
             }
         }
         return machines;
+    }
+
+    /** Controlador + piezas realmente colocadas de una estructura. */
+    private static List<BlockPos> structureBlocks(Level level, StructureType type, BlockPos controller) {
+        List<BlockPos> result = new ArrayList<>();
+        for (BlockPos p : type.positions(controller)) {
+            if (p.equals(controller)) {
+                result.add(p);
+            } else if (level.getBlockState(p).getBlock() instanceof StructurePartBlock
+                    && level.getBlockEntity(p) instanceof StructurePartBlockEntity part
+                    && controller.equals(part.getController())) {
+                result.add(p);
+            }
+        }
+        return result;
     }
 
     public static <T extends BlockEntity> List<T> findBlockEntities(Level level, BlockPos origin, Class<T> type) {
