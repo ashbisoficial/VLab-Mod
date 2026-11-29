@@ -272,7 +272,18 @@ def tex_capsule():
     return img
 
 
+def tex_wings():
+    """Alas translúcidas con venas (64x32; el cubo de 12x1x8 usa casi toda la hoja)."""
+    img = Image.new("RGBA", (64, 32), (235, 245, 255, 170))
+    for x in range(64):
+        for y in range(32):
+            if (x + 2 * y) % 7 == 0 or y % 8 == 0:
+                img.putpixel((x, y), (170, 195, 230, 210))
+    return img
+
+
 def make_textures():
+    save_tex("entity/hybrid_wings.png", tex_wings())
     save_tex("block/metal.png", tex_metal(1))
     save_tex("block/metal_dark.png", tex_metal_dark())
     save_tex("block/core_glow.png", tex_glow(False))
@@ -592,8 +603,9 @@ def make_blockstates():
         for powered in ("false", "true"):
             core_v[f"powered={powered},running={running}"] = {"model": f"{MOD}:block/" + pick(
                 "fusion_core", running == "true", powered == "true", "running")}
-            chamber_v[f"active={running},powered={powered}"] = {"model": f"{MOD}:block/" + pick(
-                "containment_chamber", running == "true", powered == "true", "active")}
+            for filled in ("false", "true"):
+                chamber_v[f"active={running},filled={filled},powered={powered}"] = {"model": f"{MOD}:block/" + pick(
+                    "containment_chamber", running == "true", powered == "true", "active")}
     write_json("blockstates/fusion_core.json", {"variants": core_v})
     write_json("blockstates/containment_chamber.json", {"variants": chamber_v})
 
@@ -675,6 +687,8 @@ ES = {
     "block.madlab.control_panel": "Panel de Control del Científico",
     "block.madlab.lab_cable": "Cable de Laboratorio",
     "block.madlab.lab_structure_part": "Estructura del Laboratorio",
+    "madlab.hybrid": "%s-%s",
+    "madlab.hybrid.winged": "%s-%s",
     "msg.madlab.no_space": "No hay espacio: se necesita un área libre de 5x5 y 7 de alto.",
     "item.madlab.mob_capsule": "Cápsula de Captura",
     "tooltip.madlab.capsule_empty": "Vacía. Clic derecho sobre un mob para capturarlo.",
@@ -719,6 +733,8 @@ EN = {
     "block.madlab.control_panel": "Scientist's Control Panel",
     "block.madlab.lab_cable": "Lab Cable",
     "block.madlab.lab_structure_part": "Lab Structure",
+    "madlab.hybrid": "%s-%s",
+    "madlab.hybrid.winged": "%s-%s",
     "msg.madlab.no_space": "Not enough room: a free 5x5 area, 7 blocks tall, is required.",
     "item.madlab.mob_capsule": "Capture Capsule",
     "tooltip.madlab.capsule_empty": "Empty. Right-click a mob to capture it.",

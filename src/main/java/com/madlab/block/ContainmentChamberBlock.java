@@ -31,15 +31,17 @@ import net.minecraft.world.phys.BlockHitResult;
 public class ContainmentChamberBlock extends BaseEntityBlock implements WireConnectable {
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
+    /** Hay un mob dentro. Va en el estado del bloque para que el cliente SIEMPRE se actualice. */
+    public static final BooleanProperty FILLED = BooleanProperty.create("filled");
 
     public ContainmentChamberBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false).setValue(POWERED, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false).setValue(POWERED, false).setValue(FILLED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ACTIVE, POWERED);
+        builder.add(ACTIVE, POWERED, FILLED);
     }
 
     @Override

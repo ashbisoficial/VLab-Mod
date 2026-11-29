@@ -1,5 +1,6 @@
 package com.madlab.blockentity;
 
+import com.madlab.block.ContainmentChamberBlock;
 import com.madlab.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -95,9 +96,15 @@ public class ContainmentChamberBlockEntity extends BlockEntity {
         renderEntity = null;
         renderTried = false;
         setChanged();
-        if (level != null) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        if (level == null || level.isClientSide) return;
+
+        BlockState state = getBlockState();
+        boolean filled = mob != null;
+        if (state.getBlock() instanceof ContainmentChamberBlock && state.getValue(ContainmentChamberBlock.FILLED) != filled) {
+            // El cambio de estado se envía siempre a los clientes y arrastra los datos del bloque.
+            level.setBlock(worldPosition, state.setValue(ContainmentChamberBlock.FILLED, filled), 3);
         }
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
     @Override

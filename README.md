@@ -58,8 +58,14 @@ Al terminar el ciclo (10 s, `FUSION_TICKS`) los dos mobs **se consumen** y sale 
    suma, el mayor daño y la mayor velocidad, y los **ataques especiales de ambos padres** (araña/abeja = veneno,
    esqueleto del wither = wither, husk = hambre, stray = lentitud, blaze = fuego).
 
-**Comportamiento** (`FusionBehavior.java`): HOSTIL persigue y ataca jugadores; ÚTIL nunca ataca jugadores y
-defiende la zona contra monstruos. Ambos son persistentes (no desaparecen).
+**Comportamiento** (`FusionBehavior.java`):
+- **HOSTIL**: persigue y ataca a jugadores cercanos.
+- **ÚTIL**: no ataca a jugadores y defiende la zona contra monstruos, pero **si un jugador le pega se enfurece**
+  (partículas de enfado) y lo persigue 30 s para matarlo, como las abejas.
+- **Alas y vuelo**: si UNO de los padres vuela (abeja, murciélago, loro, allay, vex, phantom, ghast, blaze),
+  el cuerpo del híbrido es el otro y **gana alas** (se dibujan en el cliente y bate las alas), flota a ~2,5 bloques
+  y vuela hacia su objetivo. Ej.: cerdo + abeja = cerdo alado que te persigue si le pegas y te envenena.
+- Ambos son persistentes (no desaparecen).
 
 ## Assets
 Todo (texturas, modelos, blockstates, idiomas) lo genera `tools/gen_assets.py`:

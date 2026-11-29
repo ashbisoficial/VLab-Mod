@@ -91,29 +91,47 @@ public final class FusionLogic {
 
     @Nullable
     private static Entity hybrid(ServerLevel level, CompoundTag tagA, CompoundTag tagB, FusionMode mode) {
-        Optional<EntityType<?>> typeA = EntityType.byString(tagA.getString("id"));
-        Optional<EntityType<?>> typeB = EntityType.byString(tagB.getString("id"));
-        if (typeA.isEmpty() || typeB.isEmpty()) return null;
+        Optional<EntityType<?>> optA = EntityType.byString(tagA.getString("id"));
+        Optional<EntityType<?>> optB = EntityType.byString(tagB.getString("id"));
+        if (optA.isEmpty() || optB.isEmpty()) return null;
+        EntityType<?> typeA = optA.get();
+        EntityType<?> typeB = optB.get();
 
-        List<EntityType<?>> pool = new ArrayList<>(List.of(typeA.get(), typeB.get()));
-        boolean wantMonster = mode == FusionMode.HOSTILE;
-        List<EntityType<?>> preferred = pool.stream()
-                .filter(t -> (t.getCategory() == MobCategory.MONSTER) == wantMonster).toList();
-        if (!preferred.isEmpty()) {
-            pool = new ArrayList<>(preferred);
+        // Cuerpo del híbrido: si solo uno de los dos vuela, el cuerpo es el otro y gana alas.
+        boolean flierA = FusionBehavior.isFlier(typeA);
+        boolean flierB = FusionBehavior.isFlier(typeB);
+        EntityType<?> chosen;
+        if (flierA != flierB) {
+            chosen = flierA ? typeB : typeA;
+        } else {
+            List<EntityType<?>> pool = new ArrayList<>(List.of(typeA, typeB));
+            boolean wantMonster = mode == FusionMode.HOSTILE;
+            List<EntityType<?>> preferred = pool.stream()
+                    .filter(t -> (t.getCategory() == MobCategory.MONSTER) == wantMonster).toList();
+            if (!preferred.isEmpty()) {
+                pool = new ArrayList<>(preferred);
+            }
+            chosen = pool.get(level.random.nextInt(pool.size()));
         }
 
-        EntityType<?> chosen = pool.get(level.random.nextInt(pool.size()));
         Entity result = chosen.create(level);
         if (!(result instanceof LivingEntity living)) return result;
 
-        // Identidad del híbrido: nombre combinado visible, brillo y habilidades de ambos padres.
-        living.setCustomName(Component.empty().append(typeA.get().getDescription())
-                .append("-").append(typeB.get().getDescription()));
+        // Alas y vuelo: el híbrido hereda la capacidad de volar de un padre volador.
+        boolean winged = (flierA || flierB) && !FusionBehavior.isFlier(chosen);
+        if (winged) {
+            living.addTag(FusionBehavior.TAG_FLY);
+            living.setNoGravity(true);
+        }
+
+        // Identidad del híbrido: nombre combinado visible, brillo y ataques de ambos padres.
+        // La clave de traducción le dice al cliente si debe dibujarle alas.
+        living.setCustomName(Component.translatable(winged ? "madlab.hybrid.winged" : "madlab.hybrid",
+                typeA.getDescription(), typeB.getDescription()));
         living.setCustomNameVisible(true);
         living.addEffect(new MobEffectInstance(MobEffects.GLOWING, MobEffectInstance.INFINITE_DURATION,
                 0, false, false));
-        FusionBehavior.inheritTraits(living, typeA.get(), typeB.get());
+        FusionBehavior.inheritTraits(living, typeA, typeB);
 
         Entity parentA = EntityType.create(tagA, level).orElse(null);
         Entity parentB = EntityType.create(tagB, level).orElse(null);

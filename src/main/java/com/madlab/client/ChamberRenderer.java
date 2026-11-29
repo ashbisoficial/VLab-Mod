@@ -1,5 +1,6 @@
 package com.madlab.client;
 
+import com.madlab.block.ContainmentChamberBlock;
 import com.madlab.blockentity.ContainmentChamberBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
@@ -21,6 +22,7 @@ public class ChamberRenderer implements BlockEntityRenderer<ContainmentChamberBl
     @Override
     public void render(ContainmentChamberBlockEntity chamber, float partialTick, PoseStack pose,
                        MultiBufferSource buffer, int packedLight, int packedOverlay) {
+        if (!chamber.getBlockState().getValue(ContainmentChamberBlock.FILLED)) return;
         Entity entity = chamber.getRenderEntity();
         if (entity == null || chamber.getLevel() == null) return;
 

@@ -5,6 +5,8 @@
   "block.madlab.control_panel": "Scientist's Control Panel",
   "block.madlab.lab_cable": "Lab Cable",
   "block.madlab.lab_structure_part": "Lab Structure",
+  "madlab.hybrid": "%s-%s",
+  "madlab.hybrid.winged": "%s-%s",
   "msg.madlab.no_space": "Not enough room: a free 5x5 area, 7 blocks tall, is required.",
   "item.madlab.mob_capsule": "Capture Capsule",
   "tooltip.madlab.capsule_empty": "Empty. Right-click a mob to capture it.",
