@@ -1,3 +1,52 @@
 {
- "variants": {}
+ "variants": {
+  "active=false,filled=false,open=false,powered=false": {
+   "model": "madlab:block/containment_chamber"
+  },
+  "active=false,filled=false,open=true,powered=false": {
+   "model": "madlab:block/containment_chamber"
+  },
+  "active=false,filled=true,open=false,powered=false": {
+   "model": "madlab:block/containment_chamber"
+  },
+  "active=false,filled=true,open=true,powered=false": {
+   "model": "madlab:block/containment_chamber"
+  },
+  "active=false,filled=false,open=false,powered=true": {
+   "model": "madlab:block/containment_chamber_powered"
+  },
+  "active=false,filled=false,open=true,powered=true": {
+   "model": "madlab:block/containment_chamber_powered"
+  },
+  "active=false,filled=true,open=false,powered=true": {
+   "model": "madlab:block/containment_chamber_powered"
+  },
+  "active=false,filled=true,open=true,powered=true": {
+   "model": "madlab:block/containment_chamber_powered"
+  },
+  "active=true,filled=false,open=false,powered=false": {
+   "model": "madlab:block/containment_chamber_active"
+  },
+  "active=true,filled=false,open=true,powered=false": {
+   "model": "madlab:block/containment_chamber_active"
+  },
+  "active=true,filled=true,open=false,powered=false": {
+   "model": "madlab:block/containment_chamber_active"
+  },
+  "active=true,filled=true,open=true,powered=false": {
+   "model": "madlab:block/containment_chamber_active"
+  },
+  "active=true,filled=false,open=false,powered=true": {
+   "model": "madlab:block/containment_chamber_active"
+  },
+  "active=true,filled=false,open=true,powered=true": {
+   "model": "madlab:block/containment_chamber_active"
+  },
+  "active=true,filled=true,open=false,powered=true": {
+   "model": "madlab:block/containment_chamber_active"
+  },
+  "active=true,filled=true,open=true,powered=true": {
+   "model": "madlab:block/containment_chamber_active"
+  }
+ }
 }

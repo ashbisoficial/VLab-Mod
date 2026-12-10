@@ -57,10 +57,9 @@ def clone_model(name):
 # ---- piezas de estructura: añade la dimensión "out"
 bs_path = os.path.join(A, "blockstates", "lab_structure_part.json")
 old = rj(bs_path)["variants"]
+assert old and not any(",out=" in k for k in old), "blockstate ya procesado: restaurar de git antes de re-ejecutar"
 new = {}
 for key, val in old.items():
-    if ",out=" in key:
-        continue
     base_model = val["model"].split("block/")[-1]
     for out in ("false", "true"):
         k = key.replace(",powered", f",out={out},powered")
@@ -74,10 +73,9 @@ wj(bs_path, {"variants": new})
 # ---- controlador de la cámara: añade "open"
 ch_path = os.path.join(A, "blockstates", "containment_chamber.json")
 old = rj(ch_path)["variants"]
+assert old and not any(",open=" in k for k in old), "blockstate ya procesado: restaurar de git antes de re-ejecutar"
 new = {}
 for key, val in old.items():
-    if ",open=" in key:
-        continue
     for op in ("false", "true"):
         new[key.replace(",powered", f",open={op},powered")] = val
 wj(ch_path, {"variants": new})
