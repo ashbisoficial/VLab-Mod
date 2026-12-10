@@ -198,6 +198,11 @@ public class FusionCoreBlockEntity extends BlockEntity {
     private static void setChamberActive(ServerLevel serverLevel, BlockPos pos, boolean active) {
         StructureType.CHAMBER.setActive(serverLevel, pos, active);
         BlockState s = serverLevel.getBlockState(pos);
+        if (active && s.getBlock() instanceof ContainmentChamberBlock && s.getValue(ContainmentChamberBlock.OPEN)) {
+            StructureType.CHAMBER.setOpen(serverLevel, pos, false); // las puertas se cierran al empezar
+            s = s.setValue(ContainmentChamberBlock.OPEN, false);
+            serverLevel.setBlock(pos, s, 3);
+        }
         if (s.getBlock() instanceof ContainmentChamberBlock && s.getValue(ContainmentChamberBlock.ACTIVE) != active) {
             serverLevel.setBlock(pos, s.setValue(ContainmentChamberBlock.ACTIVE, active), 3);
         }

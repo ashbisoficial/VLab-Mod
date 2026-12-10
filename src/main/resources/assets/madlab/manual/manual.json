@@ -56,11 +56,11 @@
     },
     {
      "id": "madlab:containment_chamber",
-     "x": "Cámara de Contención (containment_chamber). Aquí se mete cada mob. Necesitai 2. También 5x5x7."
+     "x": "Cámara de Contención (containment_chamber). CELESTE. Es la ENTRADA: aquí se mete cada mob. Necesitai 2. Tiene puertas pa' entrar."
     },
     {
      "id": "madlab:output_capsule",
-     "x": "Cápsula de Salida (output_capsule). Aquí nace el híbrido. Tiene puertas corredizas y botones."
+     "x": "Cápsula de Salida (output_capsule). VERDE. Es la SALIDA: aquí nace el híbrido. Su botón abre las puertas y suelta al mob."
     },
     {
      "id": "madlab:control_panel",
@@ -152,7 +152,11 @@
    "src": "struct_chamber.png",
    "tw": 300,
    "th": 214,
-   "cap": "Cámara o Núcleo visto de frente. El cable se enchufa en el puerto naranja."
+   "cap": "Cámara de contención (celeste) vista de frente: 1 controlador, 2 puerta, 3 botón, 4 puerto de cable. La cápsula de salida es igual pero verde."
+  },
+  {
+   "t": "p",
+   "x": "Ojo con los colores: CELESTE es entrada (aquí van los 2 mobs) y VERDE es salida (aquí nace el híbrido). No los confundai."
   },
   {
    "t": "note",
@@ -310,18 +314,25 @@
   },
   {
    "t": "chapter",
-   "x": "7. La Cápsula de Salida"
+   "x": "7. Puertas, botones y entrar a las cápsulas"
   },
   {
    "t": "p",
-   "x": "Es igual de grande que la Cámara de Contención (5x5x7), pero con puertas corredizas y botones. Se conecta con cable al núcleo."
+   "x": "Tanto la Cámara de Contención (celeste) como la Cápsula de Salida (verde) son salas de 3x3x5 por dentro y se puede entrar caminando. Cada una tiene una puerta corrediza en sus 4 caras y un botón al lado de cada puerta."
+  },
+  {
+   "t": "li",
+   "x": [
+    "Cámara de contención: el botón solo abre las puertas (5 segundos) pa' que entrís o salgai. Con una fusión en marcha quedan bloqueadas.",
+    "Cápsula de salida: el botón abre las puertas Y suelta al mob que está adentro (3 segundos abiertas)."
+   ]
   },
   {
    "t": "img",
    "src": "struct_output.png",
    "tw": 300,
    "th": 214,
-   "cap": "1 controlador, 2 puerta, 3 botón, 4 puerto de cable. Hay puertas y botones en las 4 caras."
+   "cap": "Cápsula de salida (verde): 1 controlador, 2 puerta, 3 botón, 4 puerto de cable. Hay puertas y botones en las 4 caras."
   },
   {
    "t": "steps",
@@ -346,6 +357,19 @@
   {
    "t": "p",
    "x": "Las cuatro funcionan igual: clic derecho con una Cápsula con mob o una Muestra de ADN en la mano, y se abre la pantalla con el mob (o híbrido) dibujado y sus características. Las muestras de jugador salen como una hélice de ADN."
+  },
+  {
+   "t": "h",
+   "x": "Cuál es cuál (resumen)"
+  },
+  {
+   "t": "li",
+   "x": [
+    "Analizador = NÚMEROS: vida, velocidad, daño, padres y mutaciones. No cambia nada.",
+    "Microscopio = SALUD: células sanas e infectadas y el agente. No cambia nada.",
+    "Mutador = CAMBIA al mob (mutación al azar, máx. 3).",
+    "Clonadora = COPIA una cápsula o crea un mob desde una muestra."
+   ]
   },
   {
    "t": "h",
@@ -377,7 +401,7 @@
   },
   {
    "t": "p",
-   "x": "Te muestra el campo de células: las rosadas son sanas y las verdes con manchas están infectadas. Ves el porcentaje y el nombre del agente. Cada mutación empeora la infección. Botones: Tinción (resalta colores) y Zoom (x100 / x400)."
+   "x": "Solo habla de salud celular, no de estadísticas (eso es del Analizador). Te muestra el campo de células: las rosadas son sanas y las verdes con manchas están infectadas. Ves el porcentaje y el nombre del agente. Cada mutación empeora la infección. Botones: Tinción (resalta colores) y Zoom (x100 / x400)."
   },
   {
    "t": "img",
@@ -666,7 +690,7 @@
    "list": [
     {
      "id": "madlab:mutation_tank",
-     "x": "Tanque de Mutación (3x3x4)."
+     "x": "Tanque de Mutación (3x3x4). SOLO DECORACIÓN: la máquina de verdad es el Mutador."
     },
     {
      "id": "madlab:lab_cage",
@@ -732,7 +756,8 @@
     "El híbrido no sale: revisa que la Cápsula de Salida esté conectada y apretá un botón de la pared.",
     "Un jefe no aparece: no hay espacio al lado del núcleo. Despeja el área.",
     "Una pantalla no abre: tení que tener en la mano una cápsula con mob o una muestra de ADN.",
-    "Una máquina quedó mal puesta: rómpela (se desarma entera) y colócala de nuevo."
+    "Una máquina quedó mal puesta: rómpela (se desarma entera y suelta un solo ítem) y colócala de nuevo.",
+    "Las puertas no abren: hay una fusión en marcha. Espera que termine o aprieta EMERGENCIA."
    ]
   },
   {

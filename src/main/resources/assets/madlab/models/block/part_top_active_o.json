@@ -1,0 +1,6 @@
+{
+ "parent": "madlab:block/part_top",
+ "textures": {
+  "ctop": "madlab:block/chamber_top_active_o"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "madlab:block/part_glow",
+ "textures": {
+  "glow": "madlab:block/core_glow_powered"
+ }
+}

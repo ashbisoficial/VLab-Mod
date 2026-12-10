@@ -131,9 +131,11 @@ public class MachineScreen extends Screen {
             g.drawString(font, Component.translatable("scan.madlab.virus", data.getString("Virus")), left + 148, ty + 24, 0xFFC8D6E0, false);
             ty += 40;
         }
-        for (Component c : lines) {
-            g.drawString(font, c, left + 148, ty, 0xFFC8D6E0, false);
-            ty += 12;
+        if (!kind.equals("MICROSCOPE")) { // el microscopio solo habla de células; las estadísticas son del analizador
+            for (Component c : lines) {
+                g.drawString(font, c, left + 148, ty, 0xFFC8D6E0, false);
+                ty += 12;
+            }
         }
         super.render(g, mx, my, pt);
     }

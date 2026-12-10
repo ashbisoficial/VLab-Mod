@@ -82,7 +82,7 @@ public class BigDecorPartBlock extends HorizontalDirectionalBlock {
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moving) {
         if (!state.is(newState.getBlock()) && !level.isClientSide) {
             BlockPos ctrl = controllerOf(level, pos, state);
-            if (ctrl != null) {
+            if (ctrl != null && !BigDecorBlock.isDismantling(ctrl)) {
                 BlockState cs = level.getBlockState(ctrl);
                 Block.dropResources(cs, level, ctrl, null); // explosión u otra causa
                 ((BigDecorBlock) controllerBlock()).dismantle(level, ctrl, cs, pos);

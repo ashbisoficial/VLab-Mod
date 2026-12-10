@@ -33,19 +33,57 @@ public class ContainmentChamberBlock extends BaseEntityBlock implements WireConn
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     /** Hay un mob dentro. Va en el estado del bloque para que el cliente SIEMPRE se actualice. */
     public static final BooleanProperty FILLED = BooleanProperty.create("filled");
+    /** Puertas abiertas (se cierran solas). */
+    public static final BooleanProperty OPEN = BooleanProperty.create("open");
 
     public ContainmentChamberBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false).setValue(POWERED, false).setValue(FILLED, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(ACTIVE, false).setValue(POWERED, false).setValue(FILLED, false).setValue(OPEN, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(ACTIVE, POWERED, FILLED);
+        builder.add(ACTIVE, POWERED, FILLED, OPEN);
     }
 
     protected StructureType structureType() {
         return StructureType.CHAMBER;
+    }
+
+    /** Segundos (en ticks) que quedan abiertas las puertas. */
+    protected int openTicks() {
+        return 100;
+    }
+
+    /** Un botón de la pared fue pulsado: abre las puertas para entrar / salir. */
+    public void pressButton(Level level, BlockPos pos, Player player) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getValue(ACTIVE)) {
+            player.displayClientMessage(Component.translatable("msg.madlab.doors_locked"), true);
+            level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.5F, 0.6F);
+            return;
+        }
+        if (state.getValue(OPEN)) return;
+        level.setBlock(pos, state.setValue(OPEN, true), 3);
+        structureType().setOpen(level, pos, true);
+        level.playSound(null, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS, 0.6F, 1.0F);
+        level.playSound(null, pos, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.9F, 1.3F);
+        onDoorsOpened(level, pos, player);
+        level.scheduleTick(pos, this, openTicks());
+    }
+
+    /** Gancho: la cápsula de salida suelta aquí al mob. */
+    protected void onDoorsOpened(Level level, BlockPos pos, Player player) {
+    }
+
+    @Override
+    public void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+                     net.minecraft.util.RandomSource random) {
+        if (state.getValue(OPEN)) {
+            level.setBlock(pos, state.setValue(OPEN, false), 3);
+            structureType().setOpen(level, pos, false);
+            level.playSound(null, pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.9F, 1.3F);
+        }
     }
 
     @Override

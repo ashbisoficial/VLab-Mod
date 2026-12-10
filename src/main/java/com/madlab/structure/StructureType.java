@@ -53,7 +53,8 @@ public enum StructureType {
         boolean edgeX = Math.abs(dx) == RADIUS;
         boolean edgeZ = Math.abs(dz) == RADIUS;
         switch (this) {
-            case OUTPUT: {
+            case OUTPUT:
+            case CHAMBER: {
                 if (edgeX && edgeZ) return PartKind.PILLAR;
                 boolean ns = edgeZ; // cara norte/sur: el eje de la pared es X
                 int off = ns ? dx : dz;
@@ -62,12 +63,6 @@ public enum StructureType {
                 if (dy == 2 && off == 1) return PartKind.PORT;
                 return PartKind.GLASS;
             }
-            case CHAMBER:
-                if (edgeX && edgeZ) return PartKind.PILLAR;
-                if (edgeX || edgeZ) {
-                    return (dy == 2 && (dx == 0 || dz == 0)) ? PartKind.PORT : PartKind.GLASS;
-                }
-                return null;
             case CORE:
             default:
                 if (edgeX && edgeZ) return PartKind.PILLAR;
@@ -118,7 +113,8 @@ public enum StructureType {
                     if (kind == null || (dx == 0 && dy == 0 && dz == 0)) continue;
                     BlockPos p = controller.offset(dx, dy, dz);
                     if (!level.getBlockState(p).canBeReplaced()) continue;
-                    level.setBlock(p, partState.setValue(StructurePartBlock.KIND, kind), 3);
+                    level.setBlock(p, partState.setValue(StructurePartBlock.KIND, kind)
+                            .setValue(StructurePartBlock.OUT, this == OUTPUT), 3);
                     if (level.getBlockEntity(p) instanceof StructurePartBlockEntity part) {
                         part.setController(controller);
                     }

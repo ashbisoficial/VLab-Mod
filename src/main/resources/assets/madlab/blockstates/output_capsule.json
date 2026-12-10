@@ -1,52 +1,52 @@
 {
  "variants": {
   "active=false,filled=false,open=false,powered=false": {
-   "model": "madlab:block/containment_chamber"
+   "model": "madlab:block/containment_chamber_o"
   },
   "active=false,filled=false,open=false,powered=true": {
-   "model": "madlab:block/containment_chamber_powered"
+   "model": "madlab:block/containment_chamber_powered_o"
   },
   "active=false,filled=false,open=true,powered=false": {
-   "model": "madlab:block/containment_chamber"
+   "model": "madlab:block/containment_chamber_o"
   },
   "active=false,filled=false,open=true,powered=true": {
-   "model": "madlab:block/containment_chamber_powered"
+   "model": "madlab:block/containment_chamber_powered_o"
   },
   "active=false,filled=true,open=false,powered=false": {
-   "model": "madlab:block/containment_chamber"
+   "model": "madlab:block/containment_chamber_o"
   },
   "active=false,filled=true,open=false,powered=true": {
-   "model": "madlab:block/containment_chamber_powered"
+   "model": "madlab:block/containment_chamber_powered_o"
   },
   "active=false,filled=true,open=true,powered=false": {
-   "model": "madlab:block/containment_chamber"
+   "model": "madlab:block/containment_chamber_o"
   },
   "active=false,filled=true,open=true,powered=true": {
-   "model": "madlab:block/containment_chamber_powered"
+   "model": "madlab:block/containment_chamber_powered_o"
   },
   "active=true,filled=false,open=false,powered=false": {
-   "model": "madlab:block/containment_chamber_active"
+   "model": "madlab:block/containment_chamber_active_o"
   },
   "active=true,filled=false,open=false,powered=true": {
-   "model": "madlab:block/containment_chamber_active"
+   "model": "madlab:block/containment_chamber_active_o"
   },
   "active=true,filled=false,open=true,powered=false": {
-   "model": "madlab:block/containment_chamber_active"
+   "model": "madlab:block/containment_chamber_active_o"
   },
   "active=true,filled=false,open=true,powered=true": {
-   "model": "madlab:block/containment_chamber_active"
+   "model": "madlab:block/containment_chamber_active_o"
   },
   "active=true,filled=true,open=false,powered=false": {
-   "model": "madlab:block/containment_chamber_active"
+   "model": "madlab:block/containment_chamber_active_o"
   },
   "active=true,filled=true,open=false,powered=true": {
-   "model": "madlab:block/containment_chamber_active"
+   "model": "madlab:block/containment_chamber_active_o"
   },
   "active=true,filled=true,open=true,powered=false": {
-   "model": "madlab:block/containment_chamber_active"
+   "model": "madlab:block/containment_chamber_active_o"
   },
   "active=true,filled=true,open=true,powered=true": {
-   "model": "madlab:block/containment_chamber_active"
+   "model": "madlab:block/containment_chamber_active_o"
   }
  }
 }

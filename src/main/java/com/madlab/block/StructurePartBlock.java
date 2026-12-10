@@ -35,16 +35,18 @@ public class StructurePartBlock extends BaseEntityBlock implements WireConnectab
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
     /** Puerta abierta / botón hundido (cápsula de salida). */
+    /** Estilo verde de la cápsula de salida (la cámara de contención es celeste). */
+    public static final BooleanProperty OUT = BooleanProperty.create("out");
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
 
     public StructurePartBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.stateDefinition.any().setValue(KIND, PartKind.BASE).setValue(ACTIVE, false).setValue(POWERED, false).setValue(OPEN, false));
+        this.registerDefaultState(this.stateDefinition.any().setValue(KIND, PartKind.BASE).setValue(ACTIVE, false).setValue(POWERED, false).setValue(OPEN, false).setValue(OUT, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(KIND, ACTIVE, POWERED, OPEN);
+        builder.add(KIND, ACTIVE, POWERED, OPEN, OUT);
     }
 
     @Override
@@ -97,7 +99,7 @@ public class StructurePartBlock extends BaseEntityBlock implements WireConnectab
         if (ctrl == null) return InteractionResult.PASS;
         PartKind kind = state.getValue(KIND);
         if ((kind == PartKind.BUTTON_NS || kind == PartKind.BUTTON_EW)
-                && level.getBlockState(ctrl).getBlock() instanceof OutputCapsuleBlock capsule) {
+                && level.getBlockState(ctrl).getBlock() instanceof ContainmentChamberBlock capsule) {
             if (!level.isClientSide) capsule.pressButton(level, ctrl, player);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

@@ -1,0 +1,60 @@
+{
+ "textures": {
+  "metal": "madlab:block/metal_o",
+  "dark": "madlab:block/metal_dark_o",
+  "glow": "madlab:block/core_glow",
+  "glass": "madlab:block/chamber_glass_o",
+  "ctop": "madlab:block/chamber_top_o",
+  "cable": "madlab:block/cable",
+  "ccore": "madlab:block/cable_core",
+  "ptop": "madlab:block/panel_top",
+  "pfront": "madlab:block/panel_front",
+  "pscreen": "madlab:block/panel_screen",
+  "green": "madlab:block/btn_green",
+  "yellow": "madlab:block/btn_yellow",
+  "red": "madlab:block/btn_red",
+  "lbase": "madlab:block/lever_base",
+  "lstick": "madlab:block/lever_stick",
+  "kred": "madlab:block/lever_knob_red",
+  "kblue": "madlab:block/lever_knob_blue",
+  "lampoff": "madlab:block/lamp_off",
+  "lampon": "madlab:block/lamp_on",
+  "lamppoff": "madlab:block/lamp_power_off",
+  "lamppon": "madlab:block/lamp_power_on",
+  "particle": "madlab:block/metal_o"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#metal"
+    },
+    "south": {
+     "texture": "#metal"
+    },
+    "east": {
+     "texture": "#metal"
+    },
+    "west": {
+     "texture": "#metal"
+    },
+    "up": {
+     "texture": "#metal"
+    },
+    "down": {
+     "texture": "#metal"
+    }
+   }
+  }
+ ]
+}

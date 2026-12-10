@@ -45,6 +45,10 @@ public class BigDecorBlock extends HorizontalDirectionalBlock {
         return spec.shape(0, state.getValue(FACING));
     }
 
+    public static boolean isDismantling(BlockPos ctrl) {
+        return DISMANTLING.contains(ctrl);
+    }
+
     /** ¿Caben todas las celdas? (el controlador se comprueba aparte) */
     public boolean hasSpace(Level level, BlockPos ctrl, Direction facing) {
         for (int c = 1; c < spec.count(); c++) {

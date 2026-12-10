@@ -54,9 +54,9 @@ d.text((150, 178), "naranja = cable de laboratorio", fill=ORANGE, font=F10, anch
 imgs["layout"] = save(im, "layout.png")
 
 # 2) estructura de lado (cámara / núcleo / salida)
-def structure(name, outcap):
+def structure(name, outcap, glass=(150, 210, 230), title="VISTA DE FRENTE (5 de ancho x 7 de alto)"):
     im, d = newimg(300, 214)
-    d.text((150, 12), "VISTA DE FRENTE (5 de ancho x 7 de alto)", fill=INK, font=F12, anchor="mm")
+    d.text((150, 12), title, fill=INK, font=F12, anchor="mm")
     x0, y0, c = 80, 24, 22
     for row in range(7):
         for col in range(5):
@@ -65,11 +65,10 @@ def structure(name, outcap):
             if row == 0: kind = "base"
             elif row == 6: kind = "top"
             elif col in (0, 4): kind = "pillar"
-            col_ = {"base": DARK, "top": GREY, "pillar": (90, 96, 108), "glass": (150, 210, 230)}[kind]
+            col_ = {"base": DARK, "top": GREY, "pillar": (90, 96, 108), "glass": glass}[kind]
             if col in (0, 4) and 0 < row < 6: col_ = (90, 96, 108)
-            if 0 < row < 6 and col in (1, 2, 3): col_ = (150, 210, 230)
+            if 0 < row < 6 and col in (1, 2, 3): col_ = glass
             if row == 0 and col == 2: col_ = PURPLE
-            if (not outcap) and row == 2 and col == 2: col_ = ORANGE
             if outcap:
                 if col == 2 and 1 <= row <= 3: col_ = (170, 176, 188)
                 if col == 1 and row == 2: col_ = GREEN
@@ -84,8 +83,8 @@ def structure(name, outcap):
         num(d, x0 + 2 * c + 10, y0 + 3 * c + 10, 2); num(d, x0 + c + 10, y0 + 4 * c + 10, 3); num(d, x0 + 3 * c + 10, y0 + 4 * c + 10, 4)
         d.text((10, 198), "1 controlador  2 puerta  3 boton  4 puerto de cable", fill=INK, font=F10)
     return save(im, name)
-imgs["struct_chamber"] = structure("struct_chamber.png", False)
-imgs["struct_output"] = structure("struct_output.png", True)
+imgs["struct_chamber"] = structure("struct_chamber.png", True, (150, 210, 230), "CAMARA DE CONTENCION (celeste)")
+imgs["struct_output"] = structure("struct_output.png", True, (150, 225, 160), "CAPSULA DE SALIDA (verde)")
 
 # 3) panel de control
 im, d = newimg(300, 170)
@@ -175,8 +174,8 @@ li("Armar el laboratorio paso a paso.", "Usar el panel de control.", "Capturar m
 chapter("2. Los ítems y cómo conseguirlos")
 p("Todos están en la pestaña creativa. Si preferí comandos, usa /give @s madlab:<nombre> (los nombres van entre paréntesis).")
 items(("madlab:fusion_core", "Núcleo de Fusión (fusion_core). El cerebro: hace la fusión. Estructura de 5x5x7."),
-      ("madlab:containment_chamber", "Cámara de Contención (containment_chamber). Aquí se mete cada mob. Necesitai 2. También 5x5x7."),
-      ("madlab:output_capsule", "Cápsula de Salida (output_capsule). Aquí nace el híbrido. Tiene puertas corredizas y botones."),
+      ("madlab:containment_chamber", "Cámara de Contención (containment_chamber). CELESTE. Es la ENTRADA: aquí se mete cada mob. Necesitai 2. Tiene puertas pa' entrar."),
+      ("madlab:output_capsule", "Cápsula de Salida (output_capsule). VERDE. Es la SALIDA: aquí nace el híbrido. Su botón abre las puertas y suelta al mob."),
       ("madlab:control_panel", "Panel de Control (control_panel). Botones y palancas pa' manejar todo."),
       ("madlab:lab_cable", "Cable de Laboratorio (lab_cable). Une las máquinas entre sí."),
       ("madlab:mob_capsule", "Cápsula de Captura (mob_capsule). Atrapa mobs vivos y los lleva guardados."),
@@ -202,7 +201,8 @@ li("Un cable puede tocar CUALQUIER pieza de una estructura grande (no solo el bl
    "Los cables que se tocan entre sí forman una sola red.",
    "Máquinas pegadas unas con otras también quedan conectadas.",
    "Si algo no responde, casi siempre es un cable que no está tocando.")
-img("struct_chamber", "Cámara o Núcleo visto de frente. El cable se enchufa en el puerto naranja.")
+img("struct_chamber", "Cámara de contención (celeste) vista de frente: 1 controlador, 2 puerta, 3 botón, 4 puerto de cable. La cápsula de salida es igual pero verde.")
+p("Ojo con los colores: CELESTE es entrada (aquí van los 2 mobs) y VERDE es salida (aquí nace el híbrido). No los confundai.")
 note("Ojo: los bloques se rompen de a uno, pero la estructura completa se desarma. Si rompes una pieza, se cae todo el montaje (y te devuelve el ítem).")
 
 # ---- cap 4
@@ -257,9 +257,10 @@ h("Si algo falla")
 li("\"Se necesitan 2 cámaras con mob\": faltan mobs o falta un cable.", "\"Sistema apagado\": sube la palanca de ENERGÍA.", "La fusión no termina: puede que no haya espacio libre al lado del núcleo.", "Los mobs siguen en las cámaras: se canceló. Aprieta INICIAR de nuevo.")
 
 # ---- cap 7
-chapter("7. La Cápsula de Salida")
-p("Es igual de grande que la Cámara de Contención (5x5x7), pero con puertas corredizas y botones. Se conecta con cable al núcleo.")
-img("struct_output", "1 controlador, 2 puerta, 3 botón, 4 puerto de cable. Hay puertas y botones en las 4 caras.")
+chapter("7. Puertas, botones y entrar a las cápsulas")
+p("Tanto la Cámara de Contención (celeste) como la Cápsula de Salida (verde) son salas de 3x3x5 por dentro y se puede entrar caminando. Cada una tiene una puerta corrediza en sus 4 caras y un botón al lado de cada puerta.")
+li("Cámara de contención: el botón solo abre las puertas (5 segundos) pa' que entrís o salgai. Con una fusión en marcha quedan bloqueadas.", "Cápsula de salida: el botón abre las puertas Y suelta al mob que está adentro (3 segundos abiertas).")
+img("struct_output", "Cápsula de salida (verde): 1 controlador, 2 puerta, 3 botón, 4 puerto de cable. Hay puertas y botones en las 4 caras.")
 steps("Cuando termina la fusión, el híbrido aparece adentro y lo ves a través del cristal.",
       "Aprieta cualquier botón de las paredes (clic derecho).",
       "Las puertas se abren y el mob sale. A los 3 segundos se cierran solas.")
@@ -268,6 +269,8 @@ li("Si la cápsula está vacía, el botón te lo avisa.", "También le podís me
 # ---- cap 8
 chapter("8. Las máquinas con pantalla")
 p("Las cuatro funcionan igual: clic derecho con una Cápsula con mob o una Muestra de ADN en la mano, y se abre la pantalla con el mob (o híbrido) dibujado y sus características. Las muestras de jugador salen como una hélice de ADN.")
+h("Cuál es cuál (resumen)")
+li("Analizador = NÚMEROS: vida, velocidad, daño, padres y mutaciones. No cambia nada.", "Microscopio = SALUD: células sanas e infectadas y el agente. No cambia nada.", "Mutador = CAMBIA al mob (mutación al azar, máx. 3).", "Clonadora = COPIA una cápsula o crea un mob desde una muestra.")
 h("Analizador de ADN")
 p("Muestra especie, vida, velocidad, daño y mutaciones. Si es un híbrido, también sus padres y si es útil u hostil. El botón \"Enviar al chat\" te copia el informe pa' pegarlo donde quieras.")
 h("Mutador")
@@ -275,7 +278,7 @@ p("Botón \"Mutar\": le da una mutación al azar: más vida, más velocidad, má
 h("Clonadora")
 p("Botón \"Clonar\": con una cápsula llena te da una copia; con una muestra de ADN te da una cápsula con ese mob.")
 h("Microscopio")
-p("Te muestra el campo de células: las rosadas son sanas y las verdes con manchas están infectadas. Ves el porcentaje y el nombre del agente. Cada mutación empeora la infección. Botones: Tinción (resalta colores) y Zoom (x100 / x400).")
+p("Solo habla de salud celular, no de estadísticas (eso es del Analizador). Te muestra el campo de células: las rosadas son sanas y las verdes con manchas están infectadas. Ves el porcentaje y el nombre del agente. Cada mutación empeora la infección. Botones: Tinción (resalta colores) y Zoom (x100 / x400).")
 img("cells", "A la izquierda, un campo sano; a la derecha, con células infectadas.")
 
 # ---- cap 9 (combos)
@@ -315,7 +318,7 @@ items(("madlab:honey_milk_bucket", "Cubo de Leche con Miel. Dulce, regenera un p
 # ---- cap 11
 chapter("11. Decoración y planos")
 p("Pa' ambientar el laboratorio hay un montón de bloques de tamaño real: mesas, estantes, jaulas, tanques, armarios y más. Todos se colocan de un viaje, miran hacia ti y si no caben te avisa.")
-items(("madlab:mutation_tank", "Tanque de Mutación (3x3x4)."), ("madlab:lab_cage", "Jaula de Laboratorio (2x2x2)."),
+items(("madlab:mutation_tank", "Tanque de Mutación (3x3x4). SOLO DECORACIÓN: la máquina de verdad es el Mutador."), ("madlab:lab_cage", "Jaula de Laboratorio (2x2x2)."),
       ("madlab:lab_cabinet", "Armario (2x2)."), ("madlab:lab_table", "Mesa de Trabajo (2 de largo)."),
       ("madlab:tesla_coil", "Bobina Tesla (3 de alto)."), ("madlab:lab_chair", "Silla y taburete de laboratorio."),
       ("madlab:lab_tile", "Azulejos y rejilla pa' el piso."))
@@ -333,7 +336,7 @@ li("No se coloca la estructura: falta espacio libre. Despeja 5x5x7.",
    "El híbrido no sale: revisa que la Cápsula de Salida esté conectada y apretá un botón de la pared.",
    "Un jefe no aparece: no hay espacio al lado del núcleo. Despeja el área.",
    "Una pantalla no abre: tení que tener en la mano una cápsula con mob o una muestra de ADN.",
-   "Una máquina quedó mal puesta: rómpela (se desarma entera) y colócala de nuevo.")
+   "Una máquina quedó mal puesta: rómpela (se desarma entera y suelta un solo ítem) y colócala de nuevo.", "Las puertas no abren: hay una fusión en marcha. Espera que termine o aprieta EMERGENCIA.")
 
 # ---- cap 13
 chapter("13. Chuleta rápida")
