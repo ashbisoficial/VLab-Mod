@@ -1,42 +1,88 @@
 {
  "textures": {
+  "bare": "madlab:block/decor/bare",
+  "cable_yellow": "madlab:block/decor/cable_yellow",
+  "console": "madlab:block/decor/console",
   "dark": "madlab:block/decor/dark",
+  "led_amber": "madlab:block/decor/led_amber",
+  "led_green": "madlab:block/decor/led_green",
+  "liquid_blue": "madlab:block/decor/liquid_blue",
   "liquid_green": "madlab:block/decor/liquid_green",
+  "liquid_red": "madlab:block/decor/liquid_red",
+  "pipe": "madlab:block/decor/pipe",
+  "rubber": "madlab:block/decor/rubber",
   "screen": "madlab:block/decor/screen",
+  "spark": "madlab:block/decor/spark",
   "steel": "madlab:block/decor/steel",
+  "vent": "madlab:block/decor/vent",
   "particle": "madlab:block/decor/steel"
  },
  "elements": [
   {
    "from": [
     0,
-    0,
+    0.0,
     0
    ],
    "to": [
     16,
-    2.0,
-    10.0
+    14.0,
+    14.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
+    },
+    "south": {
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    15,
+    8
+   ],
+   "to": [
+    9.0,
+    16,
+    14
    ],
    "faces": {
     "up": {
      "texture": "#steel"
     },
+    "down": {
+     "texture": "#steel"
+    },
+    "north": {
+     "texture": "#steel"
+    },
     "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
      "texture": "#steel"
     }
    }
   },
   {
    "from": [
-    0,
-    9,
-    0.0
+    5.0,
+    15.3,
+    10
    ],
    "to": [
-    16,
-    15,
-    4.0
+    7.0,
+    15.98,
+    12
    ],
    "faces": {
     "up": {
@@ -46,9 +92,15 @@
      "texture": "#dark"
     },
     "north": {
-     "texture": "#screen"
+     "texture": "#dark"
     },
     "south": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    },
+    "west": {
      "texture": "#dark"
     }
    }

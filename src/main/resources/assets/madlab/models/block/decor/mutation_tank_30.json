@@ -1,8 +1,18 @@
 {
  "textures": {
+  "bare": "madlab:block/decor/bare",
+  "cable_blue": "madlab:block/decor/cable_blue",
+  "cable_red": "madlab:block/decor/cable_red",
   "dark": "madlab:block/decor/dark",
+  "gauges": "madlab:block/decor/gauges",
+  "led_amber": "madlab:block/decor/led_amber",
+  "led_green": "madlab:block/decor/led_green",
+  "pipe": "madlab:block/decor/pipe",
+  "rubber": "madlab:block/decor/rubber",
+  "spark": "madlab:block/decor/spark",
   "steel": "madlab:block/decor/steel",
   "tank": "madlab:block/decor/tank",
+  "vent": "madlab:block/decor/vent",
   "particle": "madlab:block/decor/tank"
  },
  "elements": [

@@ -1,9 +1,20 @@
 {
  "textures": {
+  "bare": "madlab:block/decor/bare",
+  "cable_yellow": "madlab:block/decor/cable_yellow",
+  "console": "madlab:block/decor/console",
   "dark": "madlab:block/decor/dark",
+  "led_amber": "madlab:block/decor/led_amber",
+  "led_green": "madlab:block/decor/led_green",
+  "liquid_blue": "madlab:block/decor/liquid_blue",
   "liquid_green": "madlab:block/decor/liquid_green",
+  "liquid_red": "madlab:block/decor/liquid_red",
+  "pipe": "madlab:block/decor/pipe",
+  "rubber": "madlab:block/decor/rubber",
   "screen": "madlab:block/decor/screen",
+  "spark": "madlab:block/decor/spark",
   "steel": "madlab:block/decor/steel",
+  "vent": "madlab:block/decor/vent",
   "particle": "madlab:block/decor/steel"
  },
  "elements": [
@@ -14,9 +25,9 @@
     0
    ],
    "to": [
-    14,
-    2,
-    13
+    15,
+    3,
+    15
    ],
    "faces": {
     "up": {
@@ -26,25 +37,28 @@
      "texture": "#dark"
     },
     "south": {
-     "texture": "#dark"
+     "texture": "#vent"
     },
     "east": {
-     "texture": "#dark"
+     "texture": "#vent"
     }
    }
   },
   {
    "from": [
     0,
-    4.0,
+    11.0,
     0
    ],
    "to": [
-    13,
-    16,
-    10.0
+    15,
+    16.0,
+    15
    ],
    "faces": {
+    "up": {
+     "texture": "#steel"
+    },
     "down": {
      "texture": "#steel"
     },
@@ -53,6 +67,70 @@
     },
     "east": {
      "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    14.200000000000003,
+    0.02,
+    0.0
+   ],
+   "to": [
+    15.200000000000003,
+    2.98,
+    1.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#rubber"
+    },
+    "down": {
+     "texture": "#rubber"
+    },
+    "north": {
+     "texture": "#rubber"
+    },
+    "south": {
+     "texture": "#rubber"
+    },
+    "east": {
+     "texture": "#rubber"
+    },
+    "west": {
+     "texture": "#rubber"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    3.02,
+    14
+   ],
+   "to": [
+    14,
+    4,
+    15.5
+   ],
+   "faces": {
+    "up": {
+     "texture": "#cable_yellow"
+    },
+    "down": {
+     "texture": "#cable_yellow"
+    },
+    "north": {
+     "texture": "#cable_yellow"
+    },
+    "south": {
+     "texture": "#cable_yellow"
+    },
+    "east": {
+     "texture": "#cable_yellow"
+    },
+    "west": {
+     "texture": "#cable_yellow"
     }
    }
   }

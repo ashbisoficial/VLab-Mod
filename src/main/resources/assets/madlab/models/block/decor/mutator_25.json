@@ -1,10 +1,22 @@
 {
  "textures": {
+  "bare": "madlab:block/decor/bare",
+  "cable_blue": "madlab:block/decor/cable_blue",
+  "cable_red": "madlab:block/decor/cable_red",
+  "console": "madlab:block/decor/console",
   "copper": "madlab:block/decor/copper",
   "dark": "madlab:block/decor/dark",
   "glow": "madlab:block/decor/glow",
+  "hazard": "madlab:block/decor/hazard",
+  "led_amber": "madlab:block/decor/led_amber",
+  "led_green": "madlab:block/decor/led_green",
+  "led_red": "madlab:block/decor/led_red",
   "liquid_purple": "madlab:block/decor/liquid_purple",
+  "pipe": "madlab:block/decor/pipe",
+  "rubber": "madlab:block/decor/rubber",
+  "spark": "madlab:block/decor/spark",
   "steel": "madlab:block/decor/steel",
+  "vent": "madlab:block/decor/vent",
   "particle": "madlab:block/decor/steel"
  },
  "elements": [
@@ -17,7 +29,7 @@
    "to": [
     16,
     7.0,
-    13
+    4.0
    ],
    "faces": {
     "up": {
@@ -36,7 +48,7 @@
    ],
    "to": [
     16,
-    16,
+    15,
     14
    ],
    "faces": {

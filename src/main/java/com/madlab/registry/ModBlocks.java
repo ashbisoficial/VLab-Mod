@@ -101,6 +101,16 @@ public final class ModBlocks {
                         .sound(SoundType.METAL).noOcclusion().lightLevel(s -> light), boxes)));
     }
 
+    /** Cables y ductos decorativos: sin colisión; los rotos sueltan chispas. */
+    private static void cable(String name, int light, double sparkY, double[]... boxes) {
+        DECOR.put(name, BLOCKS.register(name, () -> {
+            BlockBehaviour.Properties pr = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.6F, 2.0F)
+                    .sound(SoundType.WOOL).noOcclusion().noCollission().lightLevel(s -> light);
+            return sparkY < 0 ? new com.madlab.block.DecorBlock(pr, boxes)
+                    : new com.madlab.block.SparkDecorBlock(pr, boxes, sparkY);
+        }));
+    }
+
     private static void machine(String name, int light, com.madlab.block.MachineBlock.Kind kind, double[]... boxes) {
         big(name, light, kind, 2.0F, 8.0F);
     }
@@ -149,6 +159,14 @@ public final class ModBlocks {
         machine("mutator", 8, com.madlab.block.MachineBlock.Kind.MUTATOR, new double[]{0, 0, 0, 16, 16, 16});
         machine("cloner", 7, com.madlab.block.MachineBlock.Kind.CLONER, new double[]{0, 0, 0, 16, 16, 16});
         machine("dna_analyzer", 4, com.madlab.block.MachineBlock.Kind.ANALYZER, new double[]{2, 0, 3, 14, 15, 13});
+        cable("cable_bundle", 0, -1, new double[]{0, 0, 2, 16, 3.5, 14});
+        cable("cable_floor", 0, -1, new double[]{0, 0, 2, 16, 2, 14});
+        cable("cable_wall", 0, -1, new double[]{0, 0, 13.8, 16, 11, 16});
+        cable("cable_hanging", 0, -1, new double[]{1, 1, 3, 15, 16, 13});
+        cable("cable_broken", 5, 0.12, new double[]{0, 0, 2, 16, 3, 14});
+        cable("cable_broken_hanging", 5, 0.2, new double[]{1, 2.6, 3, 15, 16, 13});
+        cable("wall_duct", 0, -1, new double[]{0, 0, 10, 16, 13.5, 16});
+        cable("fuse_box", 5, 0.08, new double[]{2, 0, 9.5, 15, 14, 16});
         for (String n : new String[]{"lab_tile", "lab_tile_dark", "lab_grate"}) {
             final boolean grate = n.equals("lab_grate");
             DECOR.put(n, BLOCKS.register(n, () -> {

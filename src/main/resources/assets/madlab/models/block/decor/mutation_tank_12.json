@@ -1,8 +1,18 @@
 {
  "textures": {
+  "bare": "madlab:block/decor/bare",
+  "cable_blue": "madlab:block/decor/cable_blue",
+  "cable_red": "madlab:block/decor/cable_red",
   "dark": "madlab:block/decor/dark",
+  "gauges": "madlab:block/decor/gauges",
+  "led_amber": "madlab:block/decor/led_amber",
+  "led_green": "madlab:block/decor/led_green",
+  "pipe": "madlab:block/decor/pipe",
+  "rubber": "madlab:block/decor/rubber",
+  "spark": "madlab:block/decor/spark",
   "steel": "madlab:block/decor/steel",
   "tank": "madlab:block/decor/tank",
+  "vent": "madlab:block/decor/vent",
   "particle": "madlab:block/decor/tank"
  },
  "elements": [
@@ -20,6 +30,87 @@
    "faces": {
     "west": {
      "texture": "#tank"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    14.0,
+    0
+   ],
+   "to": [
+    16,
+    15.0,
+    16
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0.02,
+    11.0,
+    5.0
+   ],
+   "to": [
+    1,
+    16,
+    7.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#cable_red"
+    },
+    "north": {
+     "texture": "#cable_red"
+    },
+    "south": {
+     "texture": "#cable_red"
+    },
+    "east": {
+     "texture": "#cable_red"
+    },
+    "west": {
+     "texture": "#cable_red"
+    }
+   }
+  },
+  {
+   "from": [
+    0.02,
+    11.0,
+    9.0
+   ],
+   "to": [
+    1,
+    16,
+    11.0
+   ],
+   "faces": {
+    "down": {
+     "texture": "#cable_blue"
+    },
+    "north": {
+     "texture": "#cable_blue"
+    },
+    "south": {
+     "texture": "#cable_blue"
+    },
+    "east": {
+     "texture": "#cable_blue"
+    },
+    "west": {
+     "texture": "#cable_blue"
     }
    }
   }

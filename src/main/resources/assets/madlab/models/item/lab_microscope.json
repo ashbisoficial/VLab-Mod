@@ -1,24 +1,29 @@
 {
  "textures": {
+  "console": "madlab:block/decor/console",
   "dark": "madlab:block/decor/dark",
+  "led_green": "madlab:block/decor/led_green",
+  "liquid_blue": "madlab:block/decor/liquid_blue",
+  "rubber": "madlab:block/decor/rubber",
   "steel": "madlab:block/decor/steel",
+  "vent": "madlab:block/decor/vent",
   "particle": "madlab:block/decor/steel"
  },
  "elements": [
   {
    "from": [
-    4.0,
+    3.0,
     0.0,
-    4.0
+    3.0
    ],
    "to": [
-    12.0,
+    13.0,
     2.0,
-    12.0
+    13.0
    ],
    "faces": {
     "north": {
-     "texture": "#dark"
+     "texture": "#vent"
     },
     "south": {
      "texture": "#dark"
@@ -39,12 +44,12 @@
   },
   {
    "from": [
-    6.0,
+    5.0,
     2.0,
     9.0
    ],
    "to": [
-    10.0,
+    9.0,
     12.0,
     12.0
    ],
@@ -71,17 +76,81 @@
   },
   {
    "from": [
-    6.0,
-    6.0,
+    4.0,
+    2.0,
     4.0
    ],
    "to": [
+    12.0,
+    3.0,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    3.0,
+    5.0
+   ],
+   "to": [
     10.0,
-    14.0,
+    3.8,
     8.0
    ],
    "faces": {
     "north": {
+     "texture": "#liquid_blue"
+    },
+    "south": {
+     "texture": "#liquid_blue"
+    },
+    "east": {
+     "texture": "#liquid_blue"
+    },
+    "west": {
+     "texture": "#liquid_blue"
+    },
+    "up": {
+     "texture": "#liquid_blue"
+    },
+    "down": {
+     "texture": "#liquid_blue"
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    12.0,
+    7.0
+   ],
+   "to": [
+    9.0,
+    14.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
      "texture": "#steel"
     },
     "south": {
@@ -103,14 +172,14 @@
   },
   {
    "from": [
-    7.0,
+    6.0,
     14.0,
     5.0
    ],
    "to": [
-    9.0,
-    16.0,
-    7.0
+    8.0,
+    15.0,
+    8.0
    ],
    "faces": {
     "north": {
@@ -135,17 +204,49 @@
   },
   {
    "from": [
-    7.0,
-    3.0,
+    6.0,
+    5.0,
     4.0
    ],
    "to": [
-    9.0,
-    5.98,
+    8.0,
+    11.0,
     6.0
    ],
    "faces": {
     "north": {
+     "texture": "#steel"
+    },
+    "south": {
+     "texture": "#steel"
+    },
+    "east": {
+     "texture": "#steel"
+    },
+    "west": {
+     "texture": "#steel"
+    },
+    "up": {
+     "texture": "#steel"
+    },
+    "down": {
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    4.0,
+    6.0
+   ],
+   "to": [
+    8.0,
+    5.0,
+    8.0
+   ],
+   "faces": {
+    "north": {
      "texture": "#dark"
     },
     "south": {
@@ -167,33 +268,97 @@
   },
   {
    "from": [
-    4.0,
-    5.0,
-    3.0
+    10.0,
+    2.02,
+    3.2
    ],
    "to": [
-    12.0,
-    6.0,
-    10.0
+    11.98,
+    3.4,
+    4.6
    ],
    "faces": {
     "north": {
-     "texture": "#steel"
+     "texture": "#led_green"
     },
     "south": {
-     "texture": "#steel"
+     "texture": "#led_green"
     },
     "east": {
-     "texture": "#steel"
+     "texture": "#led_green"
     },
     "west": {
-     "texture": "#steel"
+     "texture": "#led_green"
     },
     "up": {
-     "texture": "#steel"
+     "texture": "#led_green"
     },
     "down": {
-     "texture": "#steel"
+     "texture": "#led_green"
+    }
+   }
+  },
+  {
+   "from": [
+    9.0,
+    0.02,
+    12.0
+   ],
+   "to": [
+    10.0,
+    1.98,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#rubber"
+    },
+    "south": {
+     "texture": "#rubber"
+    },
+    "east": {
+     "texture": "#rubber"
+    },
+    "west": {
+     "texture": "#rubber"
+    },
+    "up": {
+     "texture": "#rubber"
+    },
+    "down": {
+     "texture": "#rubber"
+    }
+   }
+  },
+  {
+   "from": [
+    11.0,
+    5.0,
+    10.0
+   ],
+   "to": [
+    13.0,
+    10.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#console"
+    },
+    "south": {
+     "texture": "#dark"
+    },
+    "east": {
+     "texture": "#dark"
+    },
+    "west": {
+     "texture": "#dark"
+    },
+    "up": {
+     "texture": "#dark"
+    },
+    "down": {
+     "texture": "#dark"
     }
    }
   }

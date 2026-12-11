@@ -215,6 +215,60 @@ def t_leather(img, rnd):
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, 15, 15), outline=(70, 26, 24, 255))
 
+def _wire(base, band):
+    def f(img, rnd):
+        fill(img, rnd, base, 6)
+        d = ImageDraw.Draw(img)
+        for x in (0, 5, 10):
+            d.line((x, 0, x, 15), fill=band)
+        d.line((3, 0, 3, 15), fill=tuple(min(255, c + 40) for c in base) + (255,))
+    return f
+
+
+def t_vent(img, rnd):
+    fill(img, rnd, (52, 56, 64), 5)
+    d = ImageDraw.Draw(img)
+    for y in (2, 5, 8, 11, 14):
+        d.line((2, y, 13, y), fill=(14, 16, 20, 255))
+        d.line((2, y + 1 if y < 15 else y, 13, y + 1 if y < 15 else y), fill=(86, 92, 104, 255))
+    d.rectangle((0, 0, 15, 15), outline=(30, 32, 38, 255))
+
+
+def _led(base, hi):
+    def f(img, rnd):
+        fill(img, rnd, base, 10)
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, 15, 15), outline=tuple(int(c * 0.6) for c in base) + (255,))
+        d.rectangle((5, 5, 10, 10), fill=hi + (255,))
+    return f
+
+
+def t_spark(img, rnd):
+    fill(img, rnd, (255, 240, 150), 12)
+    d = ImageDraw.Draw(img)
+    d.rectangle((4, 4, 11, 11), fill=(255, 255, 255, 255))
+
+
+def t_bare(img, rnd):
+    fill(img, rnd, (214, 138, 80), 14)
+    d = ImageDraw.Draw(img)
+    for x in range(1, 16, 3):
+        d.line((x, 0, x, 15), fill=(150, 86, 46, 255))
+    for x in range(2, 16, 3):
+        d.line((x, 0, x, 15), fill=(240, 180, 120, 255))
+
+
+def t_console(img, rnd):
+    fill(img, rnd, (34, 38, 46), 4)
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 15, 15), outline=(80, 86, 98, 255))
+    for i, c in enumerate(((70, 230, 100), (240, 170, 40), (230, 60, 50), (70, 160, 240))):
+        x = 2 + i * 3
+        d.rectangle((x, 3, x + 1, 4), fill=c + (255,))
+        d.rectangle((x, 8, x + 1, 9), fill=tuple(int(v * 0.55) for v in c) + (255,))
+    d.line((2, 12, 13, 12), fill=(110, 116, 128, 255))
+
+
 TEXTURES = {
     "wood": t_wood, "steel": t_steel, "dark": t_dark, "copper": t_copper,
     "liquid_green": liquid((70, 220, 90), (200, 255, 200)),
@@ -226,6 +280,13 @@ TEXTURES = {
     "lamp": t_lamp, "pipe": t_pipe, "specimen": t_specimen, "glow": t_glow,
     "tank": t_tank, "blueprint": t_blueprint, "gauges": t_gauges, "cabinet": t_cabinet, "bone": t_bone,
     "tile": t_tile, "tile_dark": t_tile_dark, "grate": t_grate, "crate": t_crate, "leather": t_leather,
+    "rubber": _wire((26, 26, 30), (10, 10, 12, 255)),
+    "cable_red": _wire((176, 40, 40), (110, 20, 20, 255)),
+    "cable_blue": _wire((50, 96, 196), (28, 56, 130, 255)),
+    "cable_yellow": _wire((214, 184, 44), (140, 116, 20, 255)),
+    "vent": t_vent, "led_green": _led((50, 190, 80), (170, 255, 190)),
+    "led_red": _led((200, 50, 44), (255, 170, 160)), "led_amber": _led((220, 150, 36), (255, 230, 150)),
+    "spark": t_spark, "bare": t_bare, "console": t_console,
 }
 for i, (n, f) in enumerate(TEXTURES.items()):
     tex(n, f, i + 1)
@@ -379,18 +440,139 @@ M["lab_sink"] = [box((0, 0, 2), (16, 9, 16), "steel", north="cabinet"), box((1, 
 M["cable_spool"] = [box((2, 0, 2), (14, 2, 14), "wood"), box((2, 10, 2), (14, 12, 14), "wood"), box((4, 2, 4), (12, 10, 12), "copper")]
 M["lab_crate"] = [box((1, 0, 1), (15, 14, 15), "crate"), box((0.5, 5, 0.5), (15.5, 8, 15.5), "hazard")]
 M["skull_specimen"] = [box((4, 0, 4), (12, 3, 12), "dark"), box((7, 3, 7), (9, 8, 9), "steel"), box((5, 8, 5), (11, 14, 11), "bone")]
-M["mutator"] = [box((0, 0, 0), (16, 3, 16), "dark"), box((1, 3, 1), (15, 4, 15), "steel"), box((3, 4, 3), (13, 13, 13), "liquid_purple"),
-                box((2, 13, 2), (14, 16, 14), "steel"), box((0, 3, 6), (3, 13, 10), "copper"), box((13, 3, 6), (16, 13, 10), "copper"),
-                box((7, 16, 7), (9, 16, 9), "glow") if False else box((6, 13, 1), (10, 15, 2), "glow")]
-M["cloner"] = [box((0, 0, 0), (16, 2, 16), "dark"), box((1, 2, 1), (15, 14, 15), "tank"), box((0, 14, 0), (16, 16, 16), "dark"),
-               box((0, 2, 0), (2, 14, 2), "steel"), box((14, 2, 0), (16, 14, 2), "steel"),
-               box((0, 2, 14), (2, 14, 16), "steel"), box((14, 2, 14), (16, 14, 16), "steel"), box((6, 15, -0.5), (10, 16, 0), "glow")]
-M["dna_analyzer"] = [box((2, 0, 3), (14, 2, 13), "dark"), box((3, 2, 6), (13, 9, 13), "steel"),
-                     box((3, 9, 8), (13, 15, 12), "dark", north="screen"), box((11, 2, 3), (13, 5, 5), "liquid_green")]
+def corner_posts(x0, z0, x1, z1, y0, y1, w, t):
+    return [box((x0, y0, z0), (x0 + w, y1, z0 + w), t), box((x1 - w, y0, z0), (x1, y1, z0 + w), t),
+            box((x0, y0, z1 - w), (x0 + w, y1, z1), t), box((x1 - w, y0, z1 - w), (x1, y1, z1), t)]
+
+
+def broken_cable(x, z, ytop, ybottom, base="rubber"):
+    """Cable colgante cortado: funda, punta de cobre pelada, hilos sueltos y chispa."""
+    return [box((x, ybottom + 2, z), (x + 1, ytop, z + 1), base),
+            box((x - 0.1, ybottom + 0.8, z - 0.1), (x + 1.1, ybottom + 2, z + 1.1), "bare"),
+            box((x - 0.8, ybottom + 0.2, z + 0.2), (x - 0.4, ybottom + 1.6, z + 0.6), "bare"),
+            box((x + 1.4, ybottom + 0.4, z + 0.3), (x + 1.8, ybottom + 1.5, z + 0.7), "bare"),
+            box((x + 0.2, ybottom - 0.4 if ybottom >= 0.4 else ybottom, z + 0.2), (x + 0.8, ybottom + 0.8, z + 0.8), "spark")]
+
+
+M["mutator"] = [
+    box((0, 0, 0), (16, 3, 16), "dark", north="vent", south="vent", east="vent", west="vent"),
+    box((1, 3, 1), (15, 4, 15), "steel"),
+    box((4, 4, 4), (12, 13, 12), "liquid_purple"),
+    box((6, 12, 5), (10, 13, 6), "glow"),
+    *corner_posts(3, 3, 13, 13, 4, 13, 1, "steel"),
+    box((3, 6, 3), (13, 7, 13), "steel"), box((3, 10, 3), (13, 11, 13), "steel"),
+    box((2, 13, 2), (14, 15, 14), "steel"), box((5, 15, 5), (11, 16, 11), "dark"),
+    box((4, 15, 4), (6, 16, 6), "pipe"), box((10, 15, 10), (12, 16, 12), "pipe"),
+    box((0.5, 4, 5), (3, 13, 11), "copper"), box((0, 6, 4.5), (3.5, 7, 11.5), "steel"), box((0, 10, 4.5), (3.5, 11, 11.5), "steel"),
+    box((13, 4, 5), (15.5, 13, 11), "copper"), box((12.5, 6, 4.5), (16, 7, 11.5), "steel"), box((12.5, 10, 4.5), (16, 11, 11.5), "steel"),
+    box((1, 13, 7), (3, 14, 9), "pipe"), box((13, 13, 7), (15, 14, 9), "pipe"),
+    box((3, 14, 7), (4, 15, 9), "pipe"), box((12, 14, 7), (13, 15, 9), "pipe"),
+    box((4, 3, 0), (12, 6, 3), "dark", up="console", north="console"),
+    box((5, 6, 1), (6.2, 6.8, 2.2), "led_green"), box((7.4, 6, 1), (8.6, 6.8, 2.2), "led_amber"), box((9.8, 6, 1), (11, 6.8, 2.2), "led_red"),
+    box((3.2, 4, 7.5), (3.8, 13, 8.5), "cable_red"), box((12.2, 4, 7.5), (12.8, 13, 8.5), "cable_blue"),
+    box((13, 3, 1), (14.2, 5, 4), "rubber"), box((13, 3, 1), (16, 4, 2.2), "rubber"),
+    box((0, 0, 2), (1, 3, 6), "hazard"),
+] + broken_cable(13, 14, 15, 4, "rubber")
+M["cloner"] = [
+    box((0, 0, 0), (16, 2, 16), "dark", north="vent", south="vent", east="vent", west="vent"),
+    box((3, 2, 3), (13, 14, 13), "tank"),
+    *corner_posts(2, 2, 14, 14, 2, 14, 2, "steel"),
+    box((2, 5, 2), (14, 6, 14), "steel"), box((2, 10, 2), (14, 11, 14), "steel"),
+    box((0, 14, 0), (16, 15, 16), "dark"),
+    box((3, 15, 3), (5, 16, 13), "pipe"), box((11, 15, 3), (13, 16, 13), "pipe"), box((5, 15, 7), (11, 16, 9), "pipe"),
+    box((7, 15, 3), (9, 16, 5), "steel"),
+    box((14, 2, 4), (16, 11, 12), "dark", east="screen", north="console"),
+    box((14.2, 11, 5), (15.8, 12, 11), "steel"),
+    box((4, 2, 0.5), (5.2, 3.2, 1.7), "led_green"), box((6.4, 2, 0.5), (7.6, 3.2, 1.7), "led_amber"), box((8.8, 2, 0.5), (10, 3.2, 1.7), "led_red"),
+    box((7, 2, 13), (9, 9, 15), "pipe"), box((7, 8, 13), (9, 10, 15), "copper"),
+    box((11, 2, 1), (13, 3, 2.2), "rubber"), box((13, 2, 1), (14.2, 3, 8), "cable_yellow"),
+    box((1, 2, 6), (2, 9, 8), "cable_blue"),
+] + broken_cable(0.5, 0.5, 14, 5, "rubber")
+M["dna_analyzer"] = [
+    box((1, 0, 1), (15, 3, 15), "dark", north="vent", south="vent", east="vent", west="vent"),
+    box((1, 3, 3), (15, 8, 15), "steel"),
+    box((1, 8, 6), (15, 15, 15), "dark", north="screen"),
+    box((2, 8, 2), (14, 9.5, 6), "dark", up="console", north="console"),
+    box((1, 3, 0), (15, 4, 3), "steel"),
+    box((3, 4, 0.8), (5, 8, 2.2), "liquid_green"), box((7, 4, 0.8), (9, 8, 2.2), "liquid_blue"), box((11, 4, 0.8), (13, 8, 2.2), "liquid_red"),
+    box((3, 8, 0.8), (5, 8.4, 2.2), "steel"), box((7, 8, 0.8), (9, 8.4, 2.2), "steel"), box((11, 8, 0.8), (13, 8.4, 2.2), "steel"),
+    box((3, 15, 8), (9, 16, 14), "steel"), box((5, 15.3, 10), (7, 16, 12), "dark"),
+    box((13, 15, 13), (14, 16, 14), "dark"),
+    box((2, 9.6, 3), (3.4, 10.2, 4.4), "led_green"), box((4.4, 9.6, 3), (5.8, 10.2, 4.4), "led_amber"),
+    box((14.2, 0, 8), (15.2, 3, 9), "rubber"), box((13, 3, 14), (14, 4, 15.5), "cable_yellow"),
+    box((11, 8, 14), (12, 12, 15), "pipe"),
+] + broken_cable(3, 14.5, 15, 3, "rubber")
+M["lab_microscope"] = [
+    box((3, 0, 3), (13, 2, 13), "dark", north="vent"), box((5, 2, 9), (9, 12, 12), "steel"),
+    box((4, 2, 4), (12, 3, 9), "steel"), box((6, 3, 5), (10, 3.8, 8), "glass_slide") if False else box((6, 3, 5), (10, 3.8, 8), "liquid_blue"),
+    box((5, 12, 7), (9, 14, 12), "steel"), box((6, 14, 5), (8, 15, 8), "dark"),
+    box((6, 5, 4), (8, 11, 6), "steel"), box((6, 4, 6), (8, 5, 8), "dark"),
+    box((10, 2, 3.2), (12, 3.4, 4.6), "led_green"), box((9, 0, 12), (10, 2, 14), "rubber"),
+    box((11, 5, 10), (13, 10, 12), "dark", north="console"),
+]
+M["mutation_tank"] = [
+    box((0, 0, 0), (16, 3, 16), "dark", north="vent", south="vent", east="vent", west="vent"),
+    box((0, 13, 0), (16, 16, 16), "dark"),
+    box((1, 3, 1), (15, 13, 15), "tank"),
+    *corner_posts(0, 0, 16, 16, 3, 13, 2, "steel"),
+    box((0, 6, 0), (16, 7, 16), "steel"), box((0, 10, 0), (16, 11, 16), "steel"),
+    box((5, 5, 0), (11, 9, 1), "dark", north="gauges"),
+    box((14, 4, 6), (16, 6, 10), "pipe"), box((14, 11.5, 6), (16, 13, 10), "pipe"), box((15, 6, 7), (16, 11.5, 9), "pipe"),
+    box((3, 15.5, 3), (6, 16, 6), "led_red") if False else box((3, 14, 3), (6, 16, 6), "pipe"),
+    box((10, 14, 10), (13, 16, 13), "pipe"),
+    box((2, 3, 0), (4, 5, 1), "led_green"), box((12, 3, 0), (14, 5, 1), "led_amber"),
+    box((0, 3, 5), (1, 9, 7), "cable_red"), box((0, 3, 9), (1, 9, 11), "cable_blue"),
+] + broken_cable(6.5, 14.5, 13, 8, "rubber")
+
+# ---- cables decorativos (cubo suelto)
+M["cable_bundle"] = [box((1, 0, 2), (15, 2, 4), "rubber"), box((13, 0, 3.5), (15, 1.8, 10), "rubber"),
+                     box((3, 0, 7), (15, 1.6, 9), "cable_red"), box((2, 0, 9.5), (13, 1.4, 11.5), "cable_blue"),
+                     box((1, 1.6, 5), (11, 3, 6.5), "cable_yellow"), box((1, 0, 12), (15, 2.2, 14), "rubber"),
+                     box((0, 0, 3), (2, 1.5, 5.5), "cable_blue"), box((5, 2, 2.5), (7, 3.5, 3.5), "steel")]
+M["cable_floor"] = [box((0, 0, 2), (9, 1.5, 3.5), "cable_yellow"), box((7.5, 0, 3.5), (9, 1.5, 12.5), "cable_yellow"),
+                    box((7.5, 0, 11), (16, 1.5, 12.5), "cable_yellow"),
+                    box((0, 0, 5), (6, 1.5, 6.5), "rubber"), box((4.5, 0, 6.5), (6, 1.5, 14), "rubber"),
+                    box((4.5, 0, 12.5), (6, 1.5, 14), "rubber"),
+                    box((1, 1.5, 1.5), (2, 2, 4), "steel"), box((8, 1.5, 6), (9.8, 2, 7)  , "steel")]
+M["cable_wall"] = [box((0, 9, 14.5), (16, 10.5, 16), "rubber"), box((0, 6.5, 14.5), (16, 8, 16), "cable_red"),
+                   box((0, 4, 14.5), (16, 5.5, 16), "cable_blue"),
+                   box((3, 3.5, 13.8), (4.5, 11, 14.5), "steel"), box((11, 3.5, 13.8), (12.5, 11, 14.5), "steel"),
+                   box((7, 0, 14.5), (8.5, 4.5, 16), "cable_yellow"), box((6.5, 4.5, 13.8), (9, 6, 16), "dark")]
+M["cable_hanging"] = [box((1, 14.5, 3), (15, 16, 13), "dark"),
+                      box((4, 5, 7), (5.5, 14.5, 8.5), "rubber"), box((3.8, 4, 6.8), (5.7, 5.2, 8.7), "steel"),
+                      box((8, 2, 5), (9.5, 14.5, 6.5), "cable_red"), box((7.8, 1, 4.8), (9.7, 2.2, 6.7), "steel"),
+                      box((11, 8, 9), (12.5, 14.5, 10.5), "cable_yellow"), box((10.8, 7, 8.8), (12.7, 8.2, 10.7), "steel"),
+                      box((2, 10, 10), (3.2, 14.5, 11.2), "cable_blue")]
+M["cable_broken"] = [box((0, 0, 6), (8, 2, 8), "rubber"), box((8, 0.3, 6.3), (10.8, 1.7, 7.7), "bare"),
+                     box((10.5, 0.3, 5.4), (13, 0.9, 6), "bare"), box((10.5, 0.4, 8), (12.5, 1, 8.6), "bare"),
+                     box((10.2, 1, 6.4), (11.4, 2.4, 7.6), "spark"),
+                     box((0, 0, 11), (16, 2, 13), "cable_red"), box((6, 0, 2), (8, 1.6, 6), "cable_blue"),
+                     box((2.5, 2, 5.5), (4, 3, 8.5), "steel")]
+M["cable_broken_hanging"] = [box((1, 14.5, 3), (15, 16, 13), "dark"),
+                             box((7, 6.5, 7), (9, 14.5, 9), "rubber"), box((7.2, 4.5, 7.2), (8.8, 6.5, 8.8), "bare"),
+                             box((6, 3.5, 7.5), (6.6, 5.2, 8.1), "bare"), box((9.4, 3.8, 7.9), (10, 5.4, 8.5), "bare"),
+                             box((7.3, 2.6, 7.3), (8.7, 4, 8.7), "spark"),
+                             box((3, 0, 3), (4.5, 14.5, 4.5), "cable_blue"), box((11.5, 6, 10), (13, 14.5, 11.5), "cable_yellow")]
+M["wall_duct"] = [box((0, 4, 14.5), (16, 12, 16), "dark"), box((0, 12, 10), (16, 13.5, 16), "steel"),
+                  box((0, 2.5, 10), (9, 4, 16), "steel"),
+                  box((0, 5.5, 12.5), (16, 7, 14.5), "rubber"), box((0, 8, 12.5), (16, 9.5, 14.5), "cable_red"),
+                  box((0, 10, 12.5), (16, 11.2, 14.5), "cable_blue"),
+                  box((0, 4, 10), (7, 12, 11), "steel"),
+                  box((11, 0, 11), (12.5, 6, 12.5), "cable_yellow"), box((10.8, 0, 10.8), (12.7, 1.4, 12.7), "bare")]
+M["fuse_box"] = [box((2, 3, 11), (14, 14, 16), "dark"), box((3, 4, 10), (13, 13, 11), "steel"),
+                 box((14, 3, 6), (15, 14, 10.5), "steel"),
+                 box((4.5, 5, 9.5), (6, 9, 10), "steel"), box((7.3, 5, 9.5), (8.7, 9, 10), "steel"), box((10, 5, 9.5), (11.5, 9, 10), "steel"),
+                 box((4.5, 9, 9.5), (6, 10.5, 10), "led_green"), box((7.3, 9, 9.5), (8.7, 10.5, 10), "led_red"), box((10, 9, 9.5), (11.5, 10.5, 10), "led_amber"),
+                 box((5, 0, 12), (6.5, 3, 13.5), "cable_red"), box((8, 0, 12), (9.5, 3, 13.5), "cable_blue"),
+                 box((11, 1.8, 12.5), (12.5, 3, 14), "rubber"), box((11.2, 1, 12.7), (12.3, 1.9, 13.8), "bare"),
+                 box((11.4, 0, 12.9), (12.1, 1.2, 13.6), "spark"),
+                 box((7, 12, 9.5), (9, 13, 10), "hazard")]
 PART.update({"mutation_tank": "tank", "lab_cage": "steel", "lab_chair": "leather", "lab_stool": "leather",
              "blueprint_board": "blueprint", "hazard_sign": "hazard", "gauge_panel": "gauges", "lab_cabinet": "cabinet",
              "lab_sink": "steel", "cable_spool": "copper", "lab_crate": "crate", "skull_specimen": "bone",
-             "mutator": "steel", "cloner": "tank", "dna_analyzer": "steel"})
+             "mutator": "steel", "cloner": "tank", "dna_analyzer": "steel",
+             "cable_bundle": "rubber", "cable_floor": "cable_yellow", "cable_wall": "rubber", "cable_hanging": "rubber",
+             "cable_broken": "rubber", "cable_broken_hanging": "rubber", "wall_duct": "dark", "fuse_box": "dark"})
 
 for n, els in M.items():
     if n not in ("lab_table",) or True:
@@ -568,6 +750,14 @@ NAMES = {
     "mutator": ("Mutador", "Mutator"),
     "cloner": ("Clonadora", "Cloner"),
     "dna_analyzer": ("Analizador de ADN", "DNA Analyzer"),
+    "cable_bundle": ("Manojo de Cables", "Cable Bundle"),
+    "cable_floor": ("Cables por el Suelo", "Floor Cables"),
+    "cable_wall": ("Cables en la Pared", "Wall Cables"),
+    "cable_hanging": ("Cables Colgantes", "Hanging Cables"),
+    "cable_broken": ("Cable Roto con Chispas", "Broken Sparking Cable"),
+    "cable_broken_hanging": ("Cable Colgante Roto con Chispas", "Broken Hanging Cable"),
+    "wall_duct": ("Ducto Abierto de Cables", "Open Cable Duct"),
+    "fuse_box": ("Caja de Fusibles Dañada", "Damaged Fuse Box"),
     "lab_tile": ("Azulejo de Laboratorio", "Lab Tile"),
     "lab_tile_dark": ("Azulejo Oscuro de Laboratorio", "Dark Lab Tile"),
     "lab_grate": ("Rejilla Metálica", "Metal Grate"),

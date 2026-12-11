@@ -720,6 +720,43 @@
   },
   {
    "t": "h",
+   "x": "Cables y ruinas"
+  },
+  {
+   "t": "p",
+   "x": "Pa' que se vea como laboratorio abandonado hay cables decorativos: manojos en el piso, cables por la pared, colgando del techo, ductos abiertos y cajas de fusibles dañadas. Los cables ROTOS (en el piso, colgando y la caja de fusibles) sueltan chispas, pero no hacen daño. Los cables decorativos se pueden pisar."
+  },
+  {
+   "t": "items",
+   "list": [
+    {
+     "id": "madlab:cable_bundle",
+     "x": "Manojo de Cables."
+    },
+    {
+     "id": "madlab:cable_broken",
+     "x": "Cable Roto con Chispas."
+    },
+    {
+     "id": "madlab:cable_broken_hanging",
+     "x": "Cable Colgante Roto."
+    },
+    {
+     "id": "madlab:fuse_box",
+     "x": "Caja de Fusibles Dañada."
+    },
+    {
+     "id": "madlab:wall_duct",
+     "x": "Ducto Abierto."
+    },
+    {
+     "id": "madlab:cable_hanging",
+     "x": "Cables Colgantes."
+    }
+   ]
+  },
+  {
+   "t": "h",
    "x": "Los planos"
   },
   {

@@ -322,6 +322,10 @@ items(("madlab:mutation_tank", "Tanque de Mutación (3x3x4). SOLO DECORACIÓN: l
       ("madlab:lab_cabinet", "Armario (2x2)."), ("madlab:lab_table", "Mesa de Trabajo (2 de largo)."),
       ("madlab:tesla_coil", "Bobina Tesla (3 de alto)."), ("madlab:lab_chair", "Silla y taburete de laboratorio."),
       ("madlab:lab_tile", "Azulejos y rejilla pa' el piso."))
+h("Cables y ruinas")
+p("Pa' que se vea como laboratorio abandonado hay cables decorativos: manojos en el piso, cables por la pared, colgando del techo, ductos abiertos y cajas de fusibles dañadas. Los cables ROTOS (en el piso, colgando y la caja de fusibles) sueltan chispas, pero no hacen daño. Los cables decorativos se pueden pisar.")
+items(("madlab:cable_bundle", "Manojo de Cables."), ("madlab:cable_broken", "Cable Roto con Chispas."), ("madlab:cable_broken_hanging", "Cable Colgante Roto."),
+      ("madlab:fuse_box", "Caja de Fusibles Dañada."), ("madlab:wall_duct", "Ducto Abierto."), ("madlab:cable_hanging", "Cables Colgantes."))
 h("Los planos")
 p("Hay un plano por máquina (mutador, clonadora, analizador, microscopio, tanque, jaula, bobina, cámara, núcleo, panel y cápsula de salida). Se cuelgan en cualquier pared, o se apoyan sobre una mesa si le haces clic derecho a la parte de arriba.")
 items(("madlab:blueprint_mutator", "Plano del Mutador. Receta: papel, tinte azul y un ojo de araña."),

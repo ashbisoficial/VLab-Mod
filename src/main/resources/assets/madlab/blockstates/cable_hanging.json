@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "madlab:block/decor/cable_hanging",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "madlab:block/decor/cable_hanging",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "madlab:block/decor/cable_hanging",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "madlab:block/decor/cable_hanging",
+   "y": 270
+  }
+ }
+}
